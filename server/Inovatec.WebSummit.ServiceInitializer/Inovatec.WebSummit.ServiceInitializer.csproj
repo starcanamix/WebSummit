@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.5" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.9" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Inovatec.WebSummit.BL\Inovatec.WebSummit.BL.csproj" />
+    <ProjectReference Include="..\Inovatec.WebSummit.Common\Inovatec.WebSummit.Common.csproj" />
+    <ProjectReference Include="..\Inovatec.WebSummit.DAL\Inovatec.WebSummit.DAL.csproj" />
+    <ProjectReference Include="..\Inovatec.WebSummit.IDAL\Inovatec.WebSummit.IDAL.csproj" />
+    <ProjectReference Include="..\Inovatec.WebSummit.InterfacesBL\Inovatec.WebSummit.InterfacesBL.csproj" />
+    <ProjectReference Include="..\Inovatec.WebSummit.IUI\Inovatec.WebSummit.IUI.csproj" />
+    <ProjectReference Include="..\Inovatec.WebSummit.Models\Inovatec.WebSummit.Models.csproj" />
+    <ProjectReference Include="..\Inovatec.WebSummit.UI\Inovatec.WebSummit.UI.csproj" />
+  </ItemGroup>
+
+</Project>

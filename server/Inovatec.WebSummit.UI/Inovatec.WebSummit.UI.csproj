@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Inovatec.WebSummit.Common\Inovatec.WebSummit.Common.csproj" />
+    <ProjectReference Include="..\Inovatec.WebSummit.InterfacesBL\Inovatec.WebSummit.InterfacesBL.csproj" />
+    <ProjectReference Include="..\Inovatec.WebSummit.IUI\Inovatec.WebSummit.IUI.csproj" />
+    <ProjectReference Include="..\Inovatec.WebSummit.Models\Inovatec.WebSummit.Models.csproj" />
+  </ItemGroup>
+
+</Project>

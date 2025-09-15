@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Inovatec.WebSummit.Common\Inovatec.WebSummit.Common.csproj" />
+    <ProjectReference Include="..\Inovatec.WebSummit.IUI\Inovatec.WebSummit.IUI.csproj" />
+    <ProjectReference Include="..\Inovatec.WebSummit.Models\Inovatec.WebSummit.Models.csproj" />
+    <ProjectReference Include="..\Inovatec.WebSummit.ServiceInitializer\Inovatec.WebSummit.ServiceInitializer.csproj" />
+  </ItemGroup>
+
+</Project>
