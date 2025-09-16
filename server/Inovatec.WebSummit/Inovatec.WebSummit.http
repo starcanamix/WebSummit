@@ -1,6 +1,6 @@
 @Inovatec.WebSummit_HostAddress = http://localhost:5245
 
-GET {{Inovatec.WebSummit_HostAddress}}/weatherforecast/
+GET {{Inovatec.WebSummit_HostAddress}}/api/Ping/ping
 Accept: application/json
 
 ###

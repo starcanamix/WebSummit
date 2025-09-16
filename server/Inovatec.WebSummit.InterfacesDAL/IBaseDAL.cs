@@ -1,6 +1,6 @@
 ﻿using System.Linq.Expressions;
 
-namespace Inovatec.WebSummit.IDAL
+namespace Inovatec.WebSummit.InterfacesDAL
 {
     public interface IBaseDAL<T> : IDisposable where T : class
     {

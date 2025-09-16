@@ -27,13 +27,13 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Inovatec.WebSummit.ServiceI
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Inovatec.WebSummit.DAL", "..\Inovatec.WebSummit.DAL\Inovatec.WebSummit.DAL.csproj", "{B77A8943-6C7B-4DDA-B239-08D1AD3710B0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Inovatec.WebSummit.IDAL", "..\Inovatec.WebSummit.IDAL\Inovatec.WebSummit.IDAL.csproj", "{E16EB654-4A19-4506-B73D-3D323E2BEE71}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Inovatec.WebSummit.InterfacesDAL", "..\Inovatec.WebSummit.InterfacesDAL\Inovatec.WebSummit.InterfacesDAL.csproj", "{E16EB654-4A19-4506-B73D-3D323E2BEE71}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Inovatec.WebSummit.Models", "..\Inovatec.WebSummit.Models\Inovatec.WebSummit.Models.csproj", "{3D17D1E3-B6BD-4F50-BEE6-CD51051FBD67}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Inovatec.WebSummit.UI", "..\Inovatec.WebSummit.UI\Inovatec.WebSummit.UI.csproj", "{D871A42B-879B-4D4F-8BAD-867112CE752E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Inovatec.WebSummit.IUI", "..\Inovatec.WebSummit.IUI\Inovatec.WebSummit.IUI.csproj", "{2FB12F57-162C-409C-9440-174F3187F8F7}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Inovatec.WebSummit.InterfacesUI", "..\Inovatec.WebSummit.InterfacesUI\Inovatec.WebSummit.InterfacesUI.csproj", "{2FB12F57-162C-409C-9440-174F3187F8F7}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

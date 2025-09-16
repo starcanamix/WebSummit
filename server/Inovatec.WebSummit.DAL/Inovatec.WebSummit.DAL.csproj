@@ -8,7 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Inovatec.WebSummit.Common\Inovatec.WebSummit.Common.csproj" />
-    <ProjectReference Include="..\Inovatec.WebSummit.IDAL\Inovatec.WebSummit.IDAL.csproj" />
+    <ProjectReference Include="..\Inovatec.WebSummit.InterfacesDAL\Inovatec.WebSummit.InterfacesDAL.csproj" />
     <ProjectReference Include="..\Inovatec.WebSummit.Models\Inovatec.WebSummit.Models.csproj" />
   </ItemGroup>
 

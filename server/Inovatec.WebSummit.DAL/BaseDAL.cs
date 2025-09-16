@@ -1,5 +1,5 @@
 ﻿using Inovatec.WebSummit.DAL.Context;
-using Inovatec.WebSummit.IDAL;
+using Inovatec.WebSummit.InterfacesDAL;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
