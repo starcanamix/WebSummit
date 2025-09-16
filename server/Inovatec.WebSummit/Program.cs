@@ -1,3 +1,4 @@
+using Inovatec.WebSummit.Common.Config;
 using Inovatec.WebSummit.ServiceInitializer;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,11 +9,12 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Configuration.ConfigurationSetup();
 builder.Services.InitializeServices();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Configure the HTTP request pipeline
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
