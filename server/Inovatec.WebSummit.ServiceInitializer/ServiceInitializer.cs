@@ -10,8 +10,9 @@ using Inovatec.WebSummit.InterfacesUI;
 using Inovatec.WebSummit.UI;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using AutoMapper;
 using Inovatec.WebSummit.ServiceInitializer;
+using AutoMapper;
+
 
 namespace Inovatec.WebSummit.ServiceInitializer
 {
@@ -45,7 +46,10 @@ namespace Inovatec.WebSummit.ServiceInitializer
 
         private static void InitializeOtherServices(IServiceCollection services)
         {
-            //services.AddAutoMapper(typeof(AutoMapping));
+            services.AddAutoMapper(cfg =>
+            {
+                cfg.AddProfile<AutoMapping>();
+            }, typeof(AutoMapping));
             services.AddCors(options =>
             {
                 options.AddPolicy(ConfigConst.MyAllowSpecificOrigins,

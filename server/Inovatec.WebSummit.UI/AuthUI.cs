@@ -15,12 +15,12 @@ namespace Inovatec.WebSummit.UI
     public class AuthUI : IAuthUI
     {
         private readonly IAuthBL _authBL;
-        //private readonly IMapper _mapper;
+        private readonly IMapper _mapper;
 
-        public AuthUI(IAuthBL authBL/*, IMapper mapper*/)
+        public AuthUI(IAuthBL authBL, IMapper mapper)
         {
             _authBL = authBL;
-            //_mapper = mapper;
+            _mapper = mapper;
         }
 
         public async Task<Models.ViewModels.Response<LoginResponse>> LoginAsync(string email, string password)
@@ -45,8 +45,8 @@ namespace Inovatec.WebSummit.UI
                 Data = new LoginResponse
                 {
                     //Token = TokenHelper.CreateToken(user),
-                    //User = _mapper.Map<UserViewModel>(user)
-                    User = new UserViewModel { Email = user.Email, FirstName = user.FirstName, LastName = user.LastName, Id = user.Id }
+                    User = _mapper.Map<UserViewModel>(user)
+                    //User = new UserViewModel { Email = user.Email, FirstName = user.FirstName, LastName = user.LastName, Id = user.Id }
                 }
             };
         }
