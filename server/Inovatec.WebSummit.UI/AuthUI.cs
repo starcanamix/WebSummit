@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using AutoMapper;
+using Inovatec.WebSummit.Common.Helper;
 
 namespace Inovatec.WebSummit.UI
 {
@@ -44,11 +45,11 @@ namespace Inovatec.WebSummit.UI
                 Success = true,
                 Data = new LoginResponse
                 {
-                    //Token = TokenHelper.CreateToken(user),
+                    Token = TokenHelper.CreateToken(user),
                     User = _mapper.Map<UserViewModel>(user)
-                    //User = new UserViewModel { Email = user.Email, FirstName = user.FirstName, LastName = user.LastName, Id = user.Id }
                 }
             };
         }
+
     }
 }

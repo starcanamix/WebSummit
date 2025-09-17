@@ -10,6 +10,12 @@ namespace Inovatec.WebSummit.Common.Config
 
         #endregion
 
+        #region JWT
+
+        public static string JwtKey { get; private set; } = string.Empty;
+
+        #endregion
+
         #region CORS
 
         public static string AllowUrl { get; private set; } = string.Empty;
@@ -28,6 +34,13 @@ namespace Inovatec.WebSummit.Common.Config
             #region ConnectionStrings
 
             ConnectionString = configuration.GetConnectionString("DefaultConnection") ?? string.Empty;
+
+            #endregion
+
+
+            #region JWT
+
+            JwtKey = configuration["JWT:Key"] ?? string.Empty;
 
             #endregion
 
