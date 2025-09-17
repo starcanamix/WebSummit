@@ -8,6 +8,6 @@ namespace Inovatec.WebSummit.InterfacesDAL.UnitOfWork
 {
     public interface IUnitOfWorkProvider
     {
-        IIntakeUnitOfWork Begin();
+        IWebSummitUnitOfWork Begin();
     }
 }

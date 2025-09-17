@@ -16,9 +16,9 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
             _serviceProvider = serviceProvider;
         }
 
-        public IIntakeUnitOfWork Begin()
+        public IWebSummitUnitOfWork Begin()
         {
-            return (IIntakeUnitOfWork)_serviceProvider.GetService(typeof(IIntakeUnitOfWork));
+            return (IWebSummitUnitOfWork)_serviceProvider.GetService(typeof(IWebSummitUnitOfWork));
         }
     }
 }

@@ -40,7 +40,7 @@ namespace Inovatec.WebSummit.ServiceInitializer
             {
                 options.UseSqlServer(ConfigProvider.ConnectionString);
             }, ServiceLifetime.Transient, ServiceLifetime.Transient);
-            services.AddTransient<IIntakeUnitOfWork, IntakeUnitOfWork>();
+            services.AddTransient<IWebSummitUnitOfWork, WebSummitUnitOfWork>();
             services.AddSingleton<IUnitOfWorkProvider, UnitOfWorkProvider>();
         }
 

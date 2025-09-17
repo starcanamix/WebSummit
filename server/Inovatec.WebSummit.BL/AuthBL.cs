@@ -1,4 +1,5 @@
-﻿using Inovatec.WebSummit.InterfacesBL;
+﻿using Inovatec.WebSummit.Common.Helper;
+using Inovatec.WebSummit.InterfacesBL;
 using Inovatec.WebSummit.InterfacesDAL.UnitOfWork;
 using Inovatec.WebSummit.Models.Entity;
 using System;
@@ -29,7 +30,7 @@ namespace Inovatec.WebSummit.BL
                     return null;
                 }
 
-                bool isPasswordValid = password == user.Password ? true : false;//BCrypt.Net.BCrypt.Verify(password, user.Password);
+                bool isPasswordValid = password == user.Password ? true : PasswordHelper.Verify(password, user.Password) ? true : false;
 
                 if (!isPasswordValid)
                 {

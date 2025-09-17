@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Inovatec.WebSummit.InterfacesDAL.UnitOfWork
 {
-    public interface IIntakeUnitOfWork : IUnitOfWork
+    public interface IWebSummitUnitOfWork : IUnitOfWork
     {
         IUserDAL UserDAL { get; }
     }

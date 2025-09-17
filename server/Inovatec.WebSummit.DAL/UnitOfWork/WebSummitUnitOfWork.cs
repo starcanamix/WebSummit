@@ -10,9 +10,9 @@ using System.Threading.Tasks;
 
 namespace Inovatec.WebSummit.DAL.UnitOfWork
 {
-    public class IntakeUnitOfWork : UnitOfWork, IIntakeUnitOfWork
+    public class WebSummitUnitOfWork : UnitOfWork, IWebSummitUnitOfWork
     {
-        public IntakeUnitOfWork(WebSummitDbContext context, IUserService userService) : base(context, userService)
+        public WebSummitUnitOfWork(WebSummitDbContext context, IUserService userService) : base(context, userService)
         {
         }
 
