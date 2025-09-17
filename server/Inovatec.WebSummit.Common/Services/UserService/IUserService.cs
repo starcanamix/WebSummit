@@ -2,10 +2,8 @@
 {
     public interface IUserService
     {
-        /*
         int GetCurrentUserId();
         string? GetUserFullName();
         string? GetEmail();
-        */
     }
 }

@@ -1,6 +1,7 @@
 ﻿using Inovatec.WebSummit.Common.Services.UserService;
 using Inovatec.WebSummit.DAL.Context;
 using Inovatec.WebSummit.InterfacesDAL.UnitOfWork;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,7 +27,7 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
 
         public async Task SaveChangesAsync()
         {
-            /*int userId = _userService.GetCurrentUserId();
+            int userId = _userService.GetCurrentUserId();
             foreach (var entry in _context.ChangeTracker.Entries())
             {
                 switch (entry.State)
@@ -43,7 +44,7 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
 
                         break;
                 }
-            }*/
+            }
 
             await _context.SaveChangesAsync();
         }

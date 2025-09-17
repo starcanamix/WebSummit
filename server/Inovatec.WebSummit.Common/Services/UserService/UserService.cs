@@ -1,13 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using Microsoft.AspNetCore.Http;
 using System.Security.Claims;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Shared;
-using System.Security.Claims;
-
 
 namespace Inovatec.WebSummit.Common.Services.UserService
 {
@@ -19,19 +11,17 @@ namespace Inovatec.WebSummit.Common.Services.UserService
         {
             _httpContextAccessor = httpContextAccessor;
         }
-
-        /*
+        
         public string? GetEmail()
         {
-            return _httpContextAccessor?.HttpContext?.User.FindFirstValue(ClaimTypes.Email);
-
+            return _httpContextAccessor?.HttpContext?.User.FindFirst(ClaimTypes.Email).Value;
         }
 
         public int GetCurrentUserId()
         {
             if (_httpContextAccessor.HttpContext != null)
             {
-                var id = _httpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
+                var id = _httpContextAccessor.HttpContext.User.FindFirst(ClaimTypes.NameIdentifier).Value;
                 if (id != null)
                     return int.Parse(id);
             }
@@ -41,8 +31,8 @@ namespace Inovatec.WebSummit.Common.Services.UserService
 
         public string? GetUserFullName()
         {
-            return _httpContextAccessor?.HttpContext?.User.FindFirstValue(ClaimTypes.Name);
+            return _httpContextAccessor?.HttpContext?.User.FindFirst(ClaimTypes.Name).Value;
         }
-        */
+        
     }
 }
