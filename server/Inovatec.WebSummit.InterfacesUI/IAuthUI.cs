@@ -1,16 +1,21 @@
-﻿using Azure;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Inovatec.WebSummit.Models.Response.Auth;
+﻿using Inovatec.WebSummit.Models.Response.Auth;
+using Inovatec.WebSummit.Models.ViewModels;
 
 
 namespace Inovatec.WebSummit.InterfacesUI
 {
     public interface IAuthUI
     {
-        Task<Models.ViewModels.Response<LoginResponse>> LoginAsync(string email, string password);
+
+
+        /// <summary>
+        /// Authenticates a user based on the provided email and password.
+        /// </summary>
+        /// <param name="email">The user's email address.</param>
+        /// <param name="password">The user's password.</param>
+        /// <returns>
+        /// A <see cref="Response{LoginResponse}"/> containing user information and a JWT token if authentication is successful.
+        /// </returns>
+        Task<Response<LoginResponse>> LoginAsync(string email, string password);
     }
 }

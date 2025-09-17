@@ -24,6 +24,11 @@ namespace Inovatec.WebSummit.Common.Config
 
         private static bool _isConfigurationSetUp = false;
 
+        /// <summary>
+        /// Extension method for <see cref="IConfiguration"/> that initializes application-wide configuration values,
+        /// including connection strings, JWT settings, and CORS policies.
+        /// </summary>
+        /// <param name="configuration">The <see cref="IConfiguration"/> instance containing configuration data.</param>
         public static void ConfigurationSetup(this IConfiguration configuration)
         {
             if (_isConfigurationSetUp)
@@ -53,7 +58,6 @@ namespace Inovatec.WebSummit.Common.Config
             #endregion
 
             _isConfigurationSetUp = true;
-
         }
     }
 }
