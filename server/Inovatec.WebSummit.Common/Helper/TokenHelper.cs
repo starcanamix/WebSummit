@@ -9,6 +9,11 @@ namespace Inovatec.WebSummit.Common.Helper
 {
     public class TokenHelper
     {
+        /// <summary>
+        /// Creates a JWT token for a sepcified user, containing identity claims and a criptographic signature.
+        /// </summary>
+        /// <param name="user">The user for whom the token is being generated.</param>
+        /// <returns>A signed JWT token containing user claims such as ID, name and email.</returns>
         public static string CreateToken(User user)
         {
             var tokenHandler = new JwtSecurityTokenHandler();
@@ -29,7 +34,5 @@ namespace Inovatec.WebSummit.Common.Helper
             return tokenHandler.WriteToken(token);
         }
 
-      
     }
-
 }

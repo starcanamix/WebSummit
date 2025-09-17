@@ -12,5 +12,6 @@ namespace Inovatec.WebSummit.Controllers
         {
             return this.Ok(new { result = "pong" });
         }
+
     }
 }

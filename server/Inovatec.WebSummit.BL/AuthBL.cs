@@ -2,11 +2,6 @@
 using Inovatec.WebSummit.InterfacesBL;
 using Inovatec.WebSummit.InterfacesDAL.UnitOfWork;
 using Inovatec.WebSummit.Models.Entity;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Inovatec.WebSummit.BL
 {
@@ -19,6 +14,7 @@ namespace Inovatec.WebSummit.BL
             _unitOfWorkProvider = unitOfWorkProvider;
         }
 
+        /// <inheritdoc cref="IAuthBL.LoginAsync" />
         public async Task<User?> LoginAsync(string email, string password)
         {
             using (var unitOfWork = _unitOfWorkProvider.Begin())
@@ -40,5 +36,6 @@ namespace Inovatec.WebSummit.BL
                 return user;
             }
         }
+
     }
 }
