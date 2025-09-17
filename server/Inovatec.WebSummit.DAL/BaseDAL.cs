@@ -9,6 +9,11 @@ namespace Inovatec.WebSummit.DAL
     {
         protected DbSet<T> _dbSet { get; private set; }
 
+        /// <summary>
+        /// Sets the database context and initializes the DbSet for the specified entity type.
+        /// This method is called once to avoid reinitialization.
+        /// </summary>
+        /// <param name="context">The database context to be used for data operations.</param>
         public override void SetContext(WebSummitDbContext context)
         {
             if (_isSetContextIsExecuted)
@@ -22,6 +27,9 @@ namespace Inovatec.WebSummit.DAL
 
         #region Implementation of IDisposable
 
+        /// <summary>
+        /// Releases the database context and any resources used by the DAL.
+        /// </summary>
         public void Dispose()
         {
             _context?.Dispose();
@@ -31,16 +39,19 @@ namespace Inovatec.WebSummit.DAL
 
         #region Find
 
+        /// <inheritdoc cref="IBaseDAL{T}.FindAllAsync"/>
         public virtual async Task<List<T>> FindAllAsync()
         {
             return await _dbSet.ToListAsync();
         }
 
+        /// <inheritdoc cref="IBaseDAL{T}.FindByIdAsync(long)"/>
         public virtual async Task<T?> FindByIdAsync(long id)
         {
             return await _dbSet.FindAsync(id);
         }
 
+        /// <inheritdoc cref="IBaseDAL{T}.FindItemsByListOfIdsAsync(List{long})"/>
         public virtual async Task<List<T>> FindItemsByListOfIdsAsync(List<long> ids)
         {
             ParameterExpression entityParametar = Expression.Parameter(typeof(T), "x");
@@ -54,6 +65,7 @@ namespace Inovatec.WebSummit.DAL
                 .ToListAsync();
         }
 
+        /// <inheritdoc cref="IBaseDAL{T}.FindAllBySpecificPropertiesAsync(Expression{Func{T, bool}})"/>
         public virtual async Task<List<T>> FindAllBySpecificPropertiesAsync(Expression<Func<T, bool>> filter)
         {
             return await _dbSet.Where(filter).ToListAsync();
@@ -63,11 +75,13 @@ namespace Inovatec.WebSummit.DAL
 
         #region Insert
 
+        /// <inheritdoc cref="IBaseDAL{T}.InsertAsync(T)"/>
         public virtual async Task InsertAsync(T item)
         {
             await _dbSet.AddAsync(item);
         }
 
+        /// <inheritdoc cref="IBaseDAL{T}.InsertMultipleItemsAsync(List{T})"/>
         public virtual async Task InsertMultipleItemsAsync(List<T> items)
         {
             await _dbSet.AddRangeAsync(items);
@@ -77,11 +91,13 @@ namespace Inovatec.WebSummit.DAL
 
         #region Update
 
+        /// <inheritdoc cref="IBaseDAL{T}.Update(T)"/>
         public virtual void Update(T item)
         {
             _dbSet.Update(item);
         }
 
+        /// <inheritdoc cref="IBaseDAL{T}.UpdateSpecificProperties(T, Expression{Func{T, object}}[])"/>
         public virtual void UpdateSpecificProperties(T entity, params Expression<Func<T, object>>[] modifiedProperties)
         {
             _context.Attach(entity);
@@ -95,6 +111,7 @@ namespace Inovatec.WebSummit.DAL
 
         #region Delete
 
+        /// <inheritdoc cref="IBaseDAL{T}.DeleteAsync(long)"/>
         public virtual async Task DeleteAsync(long id)
         {
             var entity = await FindByIdAsync(id);

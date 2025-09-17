@@ -1,11 +1,6 @@
 ﻿using Inovatec.WebSummit.Common.Services.UserService;
 using Inovatec.WebSummit.DAL.Context;
 using Inovatec.WebSummit.InterfacesDAL.UnitOfWork;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Inovatec.WebSummit.DAL.UnitOfWork
 {
@@ -24,6 +19,7 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
 
         #region IUnitOfWork implementation
 
+        /// <inheritdoc cref="IUnitOfWork.SaveChangesAsync"/>
         public async Task SaveChangesAsync()
         {
             /*int userId = _userService.GetCurrentUserId();
@@ -48,6 +44,12 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
             await _context.SaveChangesAsync();
         }
 
+        /// <summary>
+        /// Retrieves an existing instance of the specified DAL type from the internal repository cache,
+        /// or initializes a new one if it doesn't exist. The new instance is configured with the current database context.
+        /// </summary>
+        /// <typeparam name="TDAL">The type of the data access layer to retrieve or initialize.</typeparam>
+        /// <returns>An instance of the specified <typeparamref name="TDAL"/>.</returns>
         protected TDAL GetOrInitDAL<TDAL>() where TDAL : BaseDAL, new()
         {
             var type = typeof(TDAL);
@@ -67,6 +69,9 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
 
         #region IDisposable implementation
 
+        /// <summary>
+        /// Releases resources used by the unit of work, including the database context and cached repositories.
+        /// </summary>
         public void Dispose()
         {
             _repositories = null;

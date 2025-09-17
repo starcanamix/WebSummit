@@ -2,11 +2,6 @@
 using Inovatec.WebSummit.DAL.Context;
 using Inovatec.WebSummit.InterfacesDAL;
 using Inovatec.WebSummit.InterfacesDAL.UnitOfWork;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Inovatec.WebSummit.DAL.UnitOfWork
 {
@@ -16,6 +11,10 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
         {
         }
 
+        /// <summary>
+        /// Gets an instance of <see cref="IUserDAL"/> used for accessing user-related data operations.
+        /// The instance is initialized lazily using the <c>GetOrInitDAL</c> method.
+        /// </summary>
         public IUserDAL UserDAL => GetOrInitDAL<UserDAL>();
     }
 }
