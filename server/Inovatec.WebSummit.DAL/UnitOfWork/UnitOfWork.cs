@@ -1,6 +1,7 @@
 ﻿using Inovatec.WebSummit.Common.Services.UserService;
 using Inovatec.WebSummit.DAL.Context;
 using Inovatec.WebSummit.InterfacesDAL.UnitOfWork;
+using Microsoft.EntityFrameworkCore;
 
 namespace Inovatec.WebSummit.DAL.UnitOfWork
 {
