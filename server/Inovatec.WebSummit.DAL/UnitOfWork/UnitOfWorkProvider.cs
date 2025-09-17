@@ -1,9 +1,4 @@
 ﻿using Inovatec.WebSummit.InterfacesDAL.UnitOfWork;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Inovatec.WebSummit.DAL.UnitOfWork
 {
@@ -16,6 +11,7 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
             _serviceProvider = serviceProvider;
         }
 
+        /// <inheritdoc cref="IUnitOfWorkProvider.Begin"/>
         public IWebSummitUnitOfWork Begin()
         {
             return (IWebSummitUnitOfWork)_serviceProvider.GetService(typeof(IWebSummitUnitOfWork));
