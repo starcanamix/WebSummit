@@ -1,13 +1,10 @@
 ﻿using Inovatec.WebSummit.Models.Response.Auth;
 using Inovatec.WebSummit.Models.ViewModels;
 
-
 namespace Inovatec.WebSummit.InterfacesUI
 {
     public interface IAuthUI
     {
-
-
         /// <summary>
         /// Authenticates a user based on the provided email and password.
         /// </summary>
