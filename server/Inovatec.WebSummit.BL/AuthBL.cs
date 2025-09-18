@@ -26,7 +26,15 @@ namespace Inovatec.WebSummit.BL
                     return null;
                 }
 
-                bool isPasswordValid = password == user.Password ? true : PasswordHelper.Verify(password, user.Password) ? true : false;
+                bool isPasswordValid = false;
+                try
+                {
+                     isPasswordValid = password == user.Password ? true : PasswordHelper.Verify(password, user.Password) ? true : false;
+                }
+                catch (BCrypt.Net.SaltParseException)
+                {
+                    Console.WriteLine("Invalid bcrypt password.");
+                }
 
                 if (!isPasswordValid)
                 {
