@@ -2,6 +2,7 @@ using Inovatec.WebSummit.Common.Config;
 using Inovatec.WebSummit.ServiceInitializer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using System.Security.Claims;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -44,6 +45,7 @@ builder.Services.AddAuthentication("Bearer")
     {
         options.TokenValidationParameters = new TokenValidationParameters
         {
+            NameClaimType = ClaimTypes.NameIdentifier,
             ValidateIssuer = false,
             ValidateAudience = false,
             ValidateLifetime = true,
