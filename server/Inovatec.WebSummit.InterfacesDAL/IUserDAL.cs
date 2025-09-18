@@ -2,7 +2,7 @@
 
 namespace Inovatec.WebSummit.InterfacesDAL
 {
-    public interface IUserDAL
+    public interface IUserDAL: IBaseDAL<User>
     {
         /// <summary>
         /// Retrieves a user entity from the database based on the provided email address.
