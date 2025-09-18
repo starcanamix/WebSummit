@@ -13,7 +13,7 @@ namespace Inovatec.WebSummit.Common.Config
         #region JWT
 
         public static string JwtKey { get; private set; } = string.Empty;
-
+        public static int JwtExpire { get; private set; } = 0;
         #endregion
 
         #region CORS
@@ -46,7 +46,7 @@ namespace Inovatec.WebSummit.Common.Config
             #region JWT
 
             JwtKey = configuration["JWT:Key"] ?? string.Empty;
-
+            JwtExpire = int.Parse(configuration["JWT:TokenLifetimeHours"]!);
             #endregion
 
             #region CORS

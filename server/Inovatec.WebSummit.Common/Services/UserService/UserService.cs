@@ -14,14 +14,14 @@ namespace Inovatec.WebSummit.Common.Services.UserService
         
         public string? GetEmail()
         {
-            return _httpContextAccessor?.HttpContext?.User.FindFirst(ClaimTypes.Email).Value;
+            return _httpContextAccessor?.HttpContext?.User.FindFirst(ClaimTypes.Email)?.Value;
         }
 
         public int GetCurrentUserId()
         {
             if (_httpContextAccessor.HttpContext != null)
             {
-                var id = _httpContextAccessor.HttpContext.User.FindFirst(ClaimTypes.NameIdentifier).Value;
+                var id = _httpContextAccessor.HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 if (id != null)
                     return int.Parse(id);
             }
@@ -31,7 +31,7 @@ namespace Inovatec.WebSummit.Common.Services.UserService
 
         public string? GetUserFullName()
         {
-            return _httpContextAccessor?.HttpContext?.User.FindFirst(ClaimTypes.Name).Value;
+            return _httpContextAccessor?.HttpContext?.User.FindFirst(ClaimTypes.Name)?.Value;
         }
         
     }
