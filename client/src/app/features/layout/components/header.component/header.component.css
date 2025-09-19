@@ -1,0 +1,40 @@
+#logo{
+    width: 150px;
+}
+
+header{
+    display: flex;
+    padding: 12px;
+    padding-left: 15px;
+    padding-right: 15px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(233, 233, 233);
+    font-size: 18px;
+}
+
+#pfp{
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+}
+
+#leftside, #rightside{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap:20px;
+}
+#menu{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+}
+
+#menu p{
+    margin: 0;
+    margin-top: 4px;
+}
