@@ -1,0 +1,20 @@
+﻿using Inovatec.WebSummit.Common.Services.UserService;
+using Inovatec.WebSummit.DAL.Context;
+using Inovatec.WebSummit.InterfacesDAL;
+using Inovatec.WebSummit.InterfacesDAL.UnitOfWork;
+
+namespace Inovatec.WebSummit.DAL.UnitOfWork
+{
+    public class WebSummitUnitOfWork : UnitOfWork, IWebSummitUnitOfWork
+    {
+        public WebSummitUnitOfWork(WebSummitDbContext context, IUserService userService) : base(context, userService)
+        {
+        }
+
+        /// <summary>
+        /// Gets an instance of <see cref="IUserDAL"/> used for accessing user-related data operations.
+        /// The instance is initialized lazily using the <c>GetOrInitDAL</c> method.
+        /// </summary>
+        public IUserDAL UserDAL => GetOrInitDAL<UserDAL>();
+    }
+}

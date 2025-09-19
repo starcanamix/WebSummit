@@ -10,14 +10,27 @@ namespace Inovatec.WebSummit.Common.Config
 
         #endregion
 
+        #region JWT
+
+        public static string JwtKey { get; private set; } = string.Empty;
+        public static int JwtExpire { get; private set; } = 0;
+
+        #endregion
+
         #region CORS
 
         public static string AllowUrl { get; private set; } = string.Empty;
         public static string[] AllowUrls { get; private set; } = new string[1];
+
         #endregion
 
         private static bool _isConfigurationSetUp = false;
 
+        /// <summary>
+        /// Extension method for <see cref="IConfiguration"/> that initializes application-wide configuration values,
+        /// including connection strings, JWT settings, and CORS policies.
+        /// </summary>
+        /// <param name="configuration">The <see cref="IConfiguration"/> instance containing configuration data.</param>
         public static void ConfigurationSetup(this IConfiguration configuration)
         {
             if (_isConfigurationSetUp)
@@ -31,6 +44,14 @@ namespace Inovatec.WebSummit.Common.Config
 
             #endregion
 
+
+            #region JWT
+
+            JwtKey = configuration["JWT:Key"] ?? string.Empty;
+            JwtExpire = int.Parse(configuration["JWT:TokenLifetimeInHours"]!);
+
+            #endregion
+
             #region CORS
 
             IConfigurationSection UrlsSection = configuration.GetSection("CORS:Urls");
@@ -40,7 +61,6 @@ namespace Inovatec.WebSummit.Common.Config
             #endregion
 
             _isConfigurationSetUp = true;
-
         }
     }
 }
