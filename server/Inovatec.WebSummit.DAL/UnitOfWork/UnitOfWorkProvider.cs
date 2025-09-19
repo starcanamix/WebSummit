@@ -4,7 +4,11 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
 {
     public class UnitOfWorkProvider : IUnitOfWorkProvider
     {
+        #region Injected services
+
         private IServiceProvider _serviceProvider;
+
+        #endregion
 
         public UnitOfWorkProvider(IServiceProvider serviceProvider)
         {

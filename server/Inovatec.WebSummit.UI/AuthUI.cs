@@ -9,14 +9,20 @@ namespace Inovatec.WebSummit.UI
 {
     public class AuthUI : IAuthUI
     {
+        #region Injected services
+
         private readonly IAuthBL _authBL;
         private readonly IMapper _mapper;
+
+        #endregion
 
         public AuthUI(IAuthBL authBL, IMapper mapper)
         {
             _authBL = authBL;
             _mapper = mapper;
         }
+
+        #region Implementation of IAuthUI
 
         ///<inheritdoc cref="IAuthUI.LoginAsync">
         public async Task<Response<LoginResponse>> LoginAsync(string email, string password)
@@ -46,5 +52,6 @@ namespace Inovatec.WebSummit.UI
             };
         }
 
+        #endregion
     }
 }

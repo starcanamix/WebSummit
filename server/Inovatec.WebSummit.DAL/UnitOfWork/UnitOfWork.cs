@@ -7,9 +7,18 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
 {
     public class UnitOfWork : IUnitOfWork
     {
+        #region Injected services
+
         private readonly WebSummitDbContext _context;
-        private Dictionary<Type, object>? _repositories;
         private readonly IUserService _userService;
+
+        #endregion
+
+        #region Repository Storage
+
+        private Dictionary<Type, object>? _repositories;
+
+        #endregion
 
         protected UnitOfWork(WebSummitDbContext context, IUserService userService)
         {

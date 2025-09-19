@@ -16,7 +16,6 @@ namespace Inovatec.WebSummit.ServiceInitializer
 {
     public static class ServiceInitializer
     {
-
         /// <summary>
         /// Registers all application services including UI, BL, DAL, and other shared services.
         /// </summary>
