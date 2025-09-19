@@ -7,7 +7,11 @@ namespace Inovatec.WebSummit.BL
 {
     public class AuthBL : IAuthBL
     {
+        #region UnitOfWork services
+
         private readonly IUnitOfWorkProvider _unitOfWorkProvider;
+
+        #endregion
 
         public AuthBL(IUnitOfWorkProvider unitOfWorkProvider)
         {
@@ -31,9 +35,9 @@ namespace Inovatec.WebSummit.BL
                 {
                      isPasswordValid = password == user.Password ? true : PasswordHelper.Verify(password, user.Password) ? true : false;
                 }
-                catch (BCrypt.Net.SaltParseException)
+                catch (BCrypt.Net.SaltParseException ex)
                 {
-                    Console.WriteLine("Invalid bcrypt password.");
+                
                 }
 
                 if (!isPasswordValid)

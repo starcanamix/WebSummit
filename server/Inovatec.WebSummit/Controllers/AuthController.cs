@@ -8,7 +8,11 @@ namespace Inovatec.WebSummit.Controllers
     [ApiController]
     public class AuthController : ControllerBase
     {
+        #region UI services
+
         private readonly IAuthUI _authUI;
+
+        #endregion
 
         public AuthController(IAuthUI authUI)
         {

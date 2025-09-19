@@ -7,7 +7,7 @@ using System.Text;
 
 namespace Inovatec.WebSummit.Common.Helper
 {
-    public class TokenHelper
+    public static class TokenHelper
     {
         /// <summary>
         /// Creates a JWT token for a sepcified user, containing identity claims and a criptographic signature.

@@ -1,6 +1,6 @@
 ﻿namespace Inovatec.WebSummit.Common.Helper
 {
-    public class PasswordHelper
+    public static class PasswordHelper
     {
         /// <summary>
         /// Verifies whether the provided plain-text password matches the hashed password stored for the user.

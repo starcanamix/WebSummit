@@ -5,7 +5,11 @@ namespace Inovatec.WebSummit.Common.Services.UserService
 {
     public class UserService : IUserService
     {
+        #region Injected services
+
         private readonly IHttpContextAccessor _httpContextAccessor;
+
+        #endregion
 
         public UserService(IHttpContextAccessor httpContextAccessor)
         {
