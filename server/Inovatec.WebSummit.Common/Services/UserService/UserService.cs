@@ -11,12 +11,14 @@ namespace Inovatec.WebSummit.Common.Services.UserService
         {
             _httpContextAccessor = httpContextAccessor;
         }
-        
+
+        /// <inheritdoc cref="IUserService.GetEmail"/>
         public string? GetEmail()
         {
             return _httpContextAccessor?.HttpContext?.User.FindFirst(ClaimTypes.Email)?.Value;
         }
 
+        /// <inheritdoc cref="IUserService.GetCurrentUserId"
         public int GetCurrentUserId()
         {
             if (_httpContextAccessor.HttpContext != null)
@@ -29,10 +31,10 @@ namespace Inovatec.WebSummit.Common.Services.UserService
             return -1;
         }
 
+        /// <inheritdoc cref="IUserService.GetUserFullName"/>
         public string? GetUserFullName()
         {
             return _httpContextAccessor?.HttpContext?.User.FindFirst(ClaimTypes.Name)?.Value;
         }
-        
     }
 }

@@ -11,8 +11,8 @@ namespace Inovatec.WebSummit.InterfacesUI
         /// <param name="email">The user's email address.</param>
         /// <param name="password">The user's password.</param>
         /// <returns>
-        /// A <see cref="Response{LoginResponse}"/> containing user information and a JWT token if authentication is successful.
+        /// A <see cref="ActionResultResponse{LoginResponse}"/> containing user information and a JWT token if authentication is successful.
         /// </returns>
-        Task<Response<LoginResponse>> LoginAsync(string email, string password);
+        Task<ActionResultResponse<LoginResponse>> LoginAsync(string email, string password);
     }
 }

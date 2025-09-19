@@ -1,6 +1,6 @@
 ﻿namespace Inovatec.WebSummit.Models.ViewModels
 {
-    public class Response<T>
+    public class ActionResultResponse<T>
     {
         public T? Data { get; set; }
         public bool Success { get; set; }

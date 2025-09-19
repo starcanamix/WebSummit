@@ -19,13 +19,13 @@ namespace Inovatec.WebSummit.UI
         }
 
         ///<inheritdoc cref="IAuthUI.LoginAsync">
-        public async Task<Response<LoginResponse>> LoginAsync(string email, string password)
+        public async Task<ActionResultResponse<LoginResponse>> LoginAsync(string email, string password)
         {
             var user = await _authBL.LoginAsync(email, password);
 
             if (user == null)
             {
-                return new Response<LoginResponse>
+                return new ActionResultResponse<LoginResponse>
                 {
                     Success = false,
                     Errors = new List<string>()
@@ -35,7 +35,7 @@ namespace Inovatec.WebSummit.UI
                 };
             }
 
-            return new Response<LoginResponse>
+            return new ActionResultResponse<LoginResponse>
             {
                 Success = true,
                 Data = new LoginResponse
@@ -45,6 +45,5 @@ namespace Inovatec.WebSummit.UI
                 }
             };
         }
-
     }
 }

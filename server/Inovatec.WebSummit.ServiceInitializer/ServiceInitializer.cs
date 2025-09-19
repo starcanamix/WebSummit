@@ -57,6 +57,7 @@ namespace Inovatec.WebSummit.ServiceInitializer
             {
                 options.UseSqlServer(ConfigProvider.ConnectionString);
             }, ServiceLifetime.Transient, ServiceLifetime.Transient);
+
             services.AddTransient<IWebSummitUnitOfWork, WebSummitUnitOfWork>();
             services.AddSingleton<IUnitOfWorkProvider, UnitOfWorkProvider>();
         }
@@ -82,6 +83,7 @@ namespace Inovatec.WebSummit.ServiceInitializer
                                         .AllowCredentials();
                                  });
             });
+
             services.AddHttpContextAccessor();
             services.AddTransient<IUserService, UserService>();
         }
