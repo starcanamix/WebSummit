@@ -3,10 +3,10 @@ import { AbstractControl, FormBuilder, FormControl, FormGroup, ReactiveFormsModu
 import { LoginRequest } from '../../models/loginResponse.model';
 import { AuthService } from '../../services/auth.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { RouteConstants } from '../../../../shared/constants/routeConstants.constant';
 import { MatFormField, MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
-import { CommonModule, NgIf } from '@angular/common';
+import { CommonModule } from '@angular/common';
+import { NavigationService } from '../../../../core/services/navigation.service';
 
 @Component({
   selector: 'app-login-page',
@@ -25,6 +25,7 @@ export class LoginPage {
   private readonly formBuilder: FormBuilder = inject(FormBuilder);
   private readonly authService: AuthService = inject(AuthService);
   private readonly snackBar: MatSnackBar = inject(MatSnackBar);
+  private readonly router: NavigationService = inject(NavigationService);
 
   private readonly profileForm = this.formBuilder.group({
       email: new FormControl("", [Validators.required, Validators.pattern('^[^@\\s]+@inovatec+\\.(ca)$')]),
@@ -41,7 +42,7 @@ export class LoginPage {
       password: this.profileForm.value.password
     };
 
-    
+
     this.authService.login(loginRequest).subscribe({
       next: response => {
         if (response?.success) {
@@ -50,7 +51,7 @@ export class LoginPage {
         horizontalPosition: 'center',
         verticalPosition: 'top'
         });
-        // setTimeout(() => this.router.navigate([RouteConstants.homeRoute]), 300);
+        this.router.goToHome();
         } else {
         this.snackBar.open('Invalid credentials', 'Close', {
           duration: 3000,
@@ -68,7 +69,7 @@ export class LoginPage {
   get email(): AbstractControl | null {
     return this.profileForm.get('email');
   }
-  
+
   get password(): AbstractControl | null {
     return this.profileForm.get('password');
   }

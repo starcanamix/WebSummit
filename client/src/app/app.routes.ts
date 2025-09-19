@@ -1,14 +1,16 @@
 import { Routes } from '@angular/router';
-import { LayoutComponent } from './features/layout/pages/layout.component/layout.component';
-import { HomePageComponent } from './features/home/pages/homePage.component/homePage.component';
 
 export const routes: Routes = [
-{
-  path: '',
-  component: LayoutComponent,
-  children: [
-      { path: '', redirectTo: 'home', pathMatch: 'full' },
-      { path: 'home', component: HomePageComponent }
-  ]
-}
+    {
+        path: '',
+        loadComponent: () => import('./features/layout/pages/layout/layout.component').then(m => m.LayoutComponent),
+        children: [
+            { path: '', redirectTo: 'home', pathMatch: 'full' },
+            { path: 'home', loadComponent: () => import('./features/home/pages/homePage.component/homePage.component').then(m => m.HomePageComponent)},
+        ],
+    },
+    {
+        path: 'login',
+        loadComponent: () => import('./features/login/pages/login.page/login.page').then(m => m.LoginPage),
+    },
 ];
