@@ -1,9 +1,9 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { LoginPage } from './features/login/pages/login.page/login.page';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [LoginPage],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
