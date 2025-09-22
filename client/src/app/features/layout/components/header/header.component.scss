@@ -12,6 +12,7 @@ header{
     align-items: center;
     background-color: rgb(233, 233, 233);
     font-size: 18px;
+    flex-wrap: wrap;
 }
 
 #pfp{
@@ -43,5 +44,13 @@ header{
     cursor: pointer;
 }
 #rightside img:hover{
+    cursor: pointer;
+}
+
+.logoutButton .mat-mdc-button-base {
+  margin: 8px 8px 8px 0;
+}
+
+#leftside img:hover, #leftside p:hover{
     cursor: pointer;
 }
