@@ -10,7 +10,8 @@ export class LocalStorageService {
     localStorage.setItem(LocalStorageConstants.jwt, userData.token);
     localStorage.setItem(LocalStorageConstants.userData, JSON.stringify(userData.user))
   }
-  isLoggedIn()
+
+  isLoggedIn(): boolean
   {
     if(localStorage.getItem("Jwt-token"))
     {
@@ -19,7 +20,7 @@ export class LocalStorageService {
     return false;
   }
 
-  logout()
+  logout(): void
   {
     localStorage.removeItem("Jwt-token");
   }

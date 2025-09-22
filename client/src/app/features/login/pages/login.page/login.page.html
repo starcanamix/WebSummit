@@ -5,7 +5,7 @@
                 class="logo"
                 src="assets/images/company-logo.png"
                 alt="inovatec-logo"
-                (click)="toHome()"
+                (click)="goToHome()"
                 style="cursor: pointer;"
             />
             <h3 class="label-title">Login</h3>
@@ -19,7 +19,7 @@
             <mat-error class="text-danger">Email is required</mat-error>
             } @if (email?.hasError('email')) {
             <mat-error class="text-danger">Invalid email format</mat-error>
-            } @if (this.validation.isPattern(email)) {
+            } @if (this.validationService.isPattern(email)) {
             <mat-error class="text-danger">Email must be in format example@inovatec.ca</mat-error>
             }
         </mat-form-field>
@@ -37,7 +37,7 @@
         </button>
 
         <small>
-            @if (!this.credentialsValid()) {
+            @if (!this.isCredentialsValid()) {
                 <mat-error class="text-danger">Invalid credentials</mat-error>
             }
 

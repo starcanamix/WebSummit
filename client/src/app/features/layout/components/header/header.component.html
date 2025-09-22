@@ -1,8 +1,8 @@
 <header>
     <div id="leftside">
-        <img src="assets/images/company-logo.png" alt="" id="logo" (click)="toHome()">
+        <img src="assets/images/company-logo.png" alt="" id="logo" (click)="goToHome()">
         <div id="menu">
-            <p (click)="toHome()">Home</p>
+            <p (click)="goToHome()">Home</p>
         </div>
     </div>
     <div id="rightside">
@@ -13,7 +13,7 @@
             <img src="assets/images/profile-placeholder.jpg" alt="" id="pfp">
         }
         @else {
-            <p (click)="toLogin()">Login/Register</p>
+            <p (click)="goToLogin()">Login/Register</p>
         }
 
     </div>

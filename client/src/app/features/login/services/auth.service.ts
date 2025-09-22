@@ -9,27 +9,32 @@ import { environment } from '../../../../environments/environment';
 import { RouteConstants } from '../../../shared/constants/routeConstants.constant';
 
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root',
 })
 export class AuthService {
-  private readonly apiUrl = `${environment.API_URL}/auth`;
+    private readonly apiUrl = `${environment.API_URL}/auth`;
 
-  private readonly http: HttpClient = inject(HttpClient);
-  private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
+    private readonly http: HttpClient = inject(HttpClient);
+    private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
 
-  login(loginRequest: LoginRequest): Observable<Response<LoginResponse>> {
-    return this.http.post<Response<LoginResponse>>(`${this.apiUrl}/${RouteConstants.loginRoute}`, loginRequest).pipe(
-      map((response) => {
-        if(response && response.success && response.data) {
-          this.localStorageService.setUserCredentials(response.data);
-        }
+    login(loginRequest: LoginRequest): Observable<Response<LoginResponse>> {
+        return this.http
+            .post<Response<LoginResponse>>(
+                `${this.apiUrl}/${RouteConstants.loginRoute}`,
+                loginRequest
+            )
+            .pipe(
+                map((response) => {
+                    if (response && response.success && response.data) {
+                        this.localStorageService.setUserCredentials(response.data);
+                    }
 
-        return response;
-      })
-    )
-  }
+                    return response;
+                })
+            );
+    }
 
-  logout(): void {
-    localStorage.clear();
-  }
+    logout(): void {
+        localStorage.clear();
+    }
 }
