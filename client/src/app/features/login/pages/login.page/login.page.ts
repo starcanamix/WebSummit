@@ -76,4 +76,9 @@ export class LoginPage {
     get credentialsValid(): Signal<boolean> {
         return this.isCredentialsValid;
     }
+
+    toHome()
+    {
+        this.router.goToHome();
+    }
 }
