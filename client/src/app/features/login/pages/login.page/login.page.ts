@@ -48,7 +48,7 @@ export class LoginPage {
       next: response => {
         if (response?.success) {
             this.isCredentialsValid.set(true);
-            this.router.Home();
+            this.router.goToHome();
         } else {
             this.profileForm.get('password')?.reset();
             this.isCredentialsValid.set(false);

@@ -5,7 +5,7 @@ import { LoginRequest } from '../models/loginResponse.model';
 import { map, Observable } from 'rxjs';
 import { LoginResponse } from '../models/loginRequest.model';
 import { Response } from '../../../shared/models/response.model';
-import { environment } from '../../../environment';
+import { environment } from '../../../../environments/environment';
 import { RouteConstants } from '../../../shared/constants/routeConstants.constant';
 
 @Injectable({
