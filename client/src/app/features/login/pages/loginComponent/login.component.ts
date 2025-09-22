@@ -25,10 +25,10 @@ export class LoginPage {
     private readonly formBuilder: FormBuilder = inject(FormBuilder);
     private readonly authService: AuthService = inject(AuthService);
     private readonly router: NavigationService = inject(NavigationService);
-    private readonly validationService: ValidationService = inject(ValidationService);
     private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
 
-    private readonly isCredentialsValid: WritableSignal<boolean> = signal(true);
+    public readonly validationService: ValidationService = inject(ValidationService);
+    public readonly isCredentialsValid: WritableSignal<boolean> = signal(true);
 
     private readonly profileForm = this.formBuilder.group({
         email: new FormControl('', [
@@ -62,10 +62,6 @@ export class LoginPage {
         });
     }
 
-    get validation(): ValidationService {
-        return this.validationService;
-    }
-
     get form(): FormGroup {
         return this.profileForm;
     }
@@ -78,11 +74,7 @@ export class LoginPage {
         return this.profileForm.get('password');
     }
 
-    get credentialsValid(): Signal<boolean> {
-        return this.isCredentialsValid;
-    }
-
-    toHome() {
+    goToHome(): void {
         this.router.goToHome();
     }
 }

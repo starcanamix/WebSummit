@@ -12,14 +12,14 @@ export class LocalStorageService {
     }
 
     isLoggedIn(): boolean {
-        if (localStorage.getItem('Jwt-token')) {
+        if (localStorage.getItem(LocalStorageConstants.jwt)) {
             return true;
         }
+
         return false;
     }
 
     logout(): void {
-        localStorage.removeItem('Jwt-token');
-        localStorage.clear();
+        localStorage.removeItem(LocalStorageConstants.jwt);
     }
 }

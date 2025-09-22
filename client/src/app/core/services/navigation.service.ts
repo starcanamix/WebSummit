@@ -7,11 +7,13 @@ import { Router } from '@angular/router';
 export class NavigationService {
     private readonly router: Router = inject(Router);
 
-    goToHome() {
-        this.router.navigate(['home']);
-    }
+  goToHome(): void
+  {
+    this.router.navigate(["home"]);
+  }
 
-    goToLogin() {
-        this.router.navigate(['login']);
-    }
+  goToLogin(): void
+  {
+    this.router.navigate(["login"]);
+  }
 }

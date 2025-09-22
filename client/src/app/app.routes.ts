@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
-import { unauthorizedGuard } from './core/guards/unauthorized-guard';
-import { authorizedGuard } from './core/guards/authorized-guard';
+import { unauthorizedGuard } from './core/guards/unauthorized.guard';
 
 export const routes: Routes = [
     {

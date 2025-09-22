@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, Signal, signal } from '@angular/core';
 import { NavigationService } from '../../../../core/services/navigation.service';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
@@ -13,22 +13,20 @@ import { LocalStorageService } from '../../../../shared/services/localStorage/lo
 })
 export class HeaderComponent {
     private readonly router: NavigationService = inject(NavigationService);
-    private readonly localStorage: LocalStorageService = inject(LocalStorageService);
+    private readonly localStorageService : LocalStorageService = inject(LocalStorageService);
 
-    logout() {
-        this.localStorage.logout();
+    isLoggedIn: Signal<boolean> = signal(this.localStorageService.isLoggedIn()).asReadonly();
+
+    logout(): void {
+        this.localStorageService.logout();
         this.router.goToLogin();
     }
 
-    toHome() {
+    goToHome(): void {
         this.router.goToHome();
     }
 
-    isLoggedIn() {
-        return this.localStorage.isLoggedIn();
-    }
-
-    toLogin() {
+    goToLogin(): void {
         this.router.goToLogin();
     }
 }
