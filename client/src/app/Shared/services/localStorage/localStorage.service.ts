@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { LocalStorageConstants } from '../constants/localStorageConstants';
-import { LoginResponse } from '../../features/login/models/loginRequest.model';
+import { LocalStorageConstants } from '../../constants/localStorageConstants';
+import { LoginResponse } from '../../../features/login/models/loginRequest.model';
 
 @Injectable({
   providedIn: 'root'
