@@ -31,6 +31,7 @@ h1 {
 #left {
     display: flex;
     flex-direction: column;
+    gap:10px;
 }
 main {
     display: flex;

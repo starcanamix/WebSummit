@@ -1,6 +1,6 @@
 import { LocalStorageService } from './../../../../shared/services/localStorage/localStorage.service';
 import { ValidationService } from '../../../../shared/services/validation/validation.service';
-import { Component, inject, Signal, signal, WritableSignal } from '@angular/core';
+import { Component, inject, signal, WritableSignal } from '@angular/core';
 import {
     AbstractControl,
     FormBuilder,

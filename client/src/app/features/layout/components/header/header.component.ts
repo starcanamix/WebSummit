@@ -13,7 +13,7 @@ import { LocalStorageService } from '../../../../shared/services/localStorage/lo
 })
 export class HeaderComponent {
     private readonly router: NavigationService = inject(NavigationService);
-    private readonly localStorageService : LocalStorageService = inject(LocalStorageService);
+    private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
 
     isLoggedIn: Signal<boolean> = signal(this.localStorageService.isLoggedIn()).asReadonly();
 

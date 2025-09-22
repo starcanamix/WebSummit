@@ -19,7 +19,8 @@
             }
             @if (email?.hasError('email')) {
             <mat-error class="text-danger">Invalid email format</mat-error>
-            } @if (this.validationService.isPattern(email)) {
+            }
+            @if (this.validationService.isPattern(email)) {
             <mat-error class="text-danger">Email must be in format example@inovatec.ca</mat-error>
             }
         </mat-form-field>
