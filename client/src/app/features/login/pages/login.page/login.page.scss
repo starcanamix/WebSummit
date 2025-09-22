@@ -2,8 +2,10 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    background: #53b5db;
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
     background: linear-gradient(148deg, rgba(83, 181, 219, 1) 0%, rgba(162, 184, 169, 1) 100%);
 }
 
@@ -17,6 +19,11 @@
     display: flex;
     flex-direction: column;
     gap: 18px;
+    max-width: 400px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: auto;
+    transition: 0.8s;
 }
 
 .text-danger {
@@ -31,21 +38,75 @@
     justify-content: center;
     align-items: center;
     padding-bottom: 20px;
-    gap: 5px;
+    gap: 30px;
 }
 
 .logo {
     width: 100%;
+    transition: 0.8s;
+}
+
+button {
+    transition: 0.8s;
 }
 
 .label-title {
-  font-size: 40px;
-  font-weight: 400;
-  color: #2c4262;
-  margin-bottom: 16px;
+    font-size: 40px;
+    font-weight: 400;
+    color: #2c4262;
+    margin-bottom: 16px;
+    transition: 0.8s;
 }
 
 .form-label h3 {
-    font-size: 35px;
-    font-weight: 600;
+    font-size: 30px;
+    font-weight: 500;
+    transition: 0.8s;
+}
+
+@media screen and (max-width: 480px) {
+    .login-form {
+        width: 90%;
+        padding-inline: 20px;
+        padding-block: 40px;
+        gap: 14px;
+        transition: 0.8s;
+    }
+
+    .label-title {
+        font-size: 32px;
+        transition: 0.8s;
+    }
+
+    .form-label h3 {
+        font-size: 28px;
+        transition: 0.8s;
+    }
+
+    .logo {
+        width: 80%;
+        transition: 0.8s;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 8px 16px;
+        transition: 0.8s;
+    }
+}
+
+
+@media screen and (max-width: 350px) {
+  .login-form {
+    padding-inline: 16px;
+    padding-block: 30px;
+    gap: 12px;
+    transition: 0.8s;
+  }
+
+  button {
+    font-size: 12px;
+    padding: 6px 12px;
+    transition: 0.8s;
+  }
 }
