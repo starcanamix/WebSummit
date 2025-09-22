@@ -3,7 +3,7 @@ import { NavigationService } from '../../../../core/services/navigation.service'
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
-import { LocalStorageService } from '../../../../shared/services/localStorage.service';
+import { LocalStorageService } from '../../../../shared/services/localStorage/localStorage.service';
 
 @Component({
   selector: 'app-header',

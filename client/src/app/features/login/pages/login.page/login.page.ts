@@ -6,7 +6,7 @@ import { AuthService } from '../../services/auth.service';
 import { MatFormField, MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { CommonModule } from '@angular/common';
-import { NavigationService } from '../../../../core/services/navigation-service';
+import { NavigationService } from './../../../../core/services/navigation.service';
 @Component({
   selector: 'app-login-page',
   imports: [
