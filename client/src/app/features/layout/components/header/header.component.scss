@@ -1,8 +1,8 @@
-#logo{
+#logo {
     width: 150px;
 }
 
-header{
+header {
     display: flex;
     padding: 3px;
     padding-left: 15px;
@@ -15,42 +15,43 @@ header{
     flex-wrap: wrap;
 }
 
-#pfp{
+#pfp {
     border-radius: 50%;
     width: 40px;
     height: 40px;
 }
 
-#leftside, #rightside{
+#leftside,
+#rightside {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap:20px;
+    gap: 20px;
 }
-#menu{
+#menu {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 15px;
-
 }
 
-#menu p{
+#menu p {
     margin: 0;
     margin-top: 4px;
 }
 
-#rightside p:hover{
+#rightside p:hover {
     cursor: pointer;
 }
-#rightside img:hover{
+#rightside img:hover {
     cursor: pointer;
 }
 
 .logoutButton .mat-mdc-button-base {
-  margin: 8px 8px 8px 0;
+    margin: 8px 8px 8px 0;
 }
 
-#leftside img:hover, #leftside p:hover{
+#leftside img:hover,
+#leftside p:hover {
     cursor: pointer;
 }

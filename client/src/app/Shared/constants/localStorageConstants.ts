@@ -1,4 +1,4 @@
 export const LocalStorageConstants = {
-    jwt : "Jwt-token",
-    userData : "User"
-}
+    jwt: 'Jwt-token',
+    userData: 'User',
+};

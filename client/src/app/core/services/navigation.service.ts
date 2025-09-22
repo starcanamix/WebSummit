@@ -5,15 +5,13 @@ import { Router } from '@angular/router';
     providedIn: 'root',
 })
 export class NavigationService {
-  private readonly router: Router = inject(Router);
+    private readonly router: Router = inject(Router);
 
-  goToHome()
-  {
-    this.router.navigate(["home"]);
-  }
+    goToHome() {
+        this.router.navigate(['home']);
+    }
 
-  goToLogin()
-  {
-    this.router.navigate(["login"]);
-  }
+    goToLogin() {
+        this.router.navigate(['login']);
+    }
 }

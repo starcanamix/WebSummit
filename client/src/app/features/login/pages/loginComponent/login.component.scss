@@ -90,18 +90,17 @@ button {
     }
 }
 
-
 @media screen and (max-width: 350px) {
-  .login-form {
-    padding-inline: 16px;
-    padding-block: 30px;
-    gap: 12px;
-    transition: 0.8s;
-  }
+    .login-form {
+        padding-inline: 16px;
+        padding-block: 30px;
+        gap: 12px;
+        transition: 0.8s;
+    }
 
-  button {
-    font-size: 12px;
-    padding: 6px 12px;
-    transition: 0.8s;
-  }
+    button {
+        font-size: 12px;
+        padding: 6px 12px;
+        transition: 0.8s;
+    }
 }

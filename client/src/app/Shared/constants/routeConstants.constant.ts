@@ -1,4 +1,4 @@
 export const RouteConstants = {
-    loginRoute: "login",
-    homeRoute: "home"
-}
+    loginRoute: 'login',
+    homeRoute: 'home',
+};

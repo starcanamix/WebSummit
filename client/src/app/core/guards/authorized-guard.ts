@@ -4,8 +4,7 @@ import { inject } from '@angular/core';
 
 export const authorizedGuard: CanActivateFn = (route, state) => {
     const router: NavigationService = inject(NavigationService);
-    if(!localStorage.getItem("Jwt-token"))
-    {
+    if (!localStorage.getItem('Jwt-token')) {
         router.goToLogin();
         return false;
     }
