@@ -1,0 +1,57 @@
+#logo {
+    width: 150px;
+}
+
+header {
+    display: flex;
+    padding: 3px;
+    padding-left: 15px;
+    padding-right: 15px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(233, 233, 233);
+    font-size: 18px;
+    flex-wrap: wrap;
+}
+
+#pfp {
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+}
+
+#leftside,
+#rightside {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+#menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+#menu p {
+    margin: 0;
+    margin-top: 4px;
+}
+
+#rightside p:hover {
+    cursor: pointer;
+}
+#rightside img:hover {
+    cursor: pointer;
+}
+
+.logoutButton .mat-mdc-button-base {
+    margin: 8px 8px 8px 0;
+}
+
+#leftside img:hover,
+#leftside p:hover {
+    cursor: pointer;
+}

@@ -1,0 +1,46 @@
+<div class="login-container">
+    <form [formGroup]="form" (ngSubmit)="submitForm()" class="login-form">
+        <div class="form-label">
+            <img
+                class="logo"
+                src="assets/images/company-logo.png"
+                alt="inovatec-logo"
+                (click)="goToHome()"
+                style="cursor: pointer;"
+            />
+            <h3 class="label-title">Login</h3>
+        </div>
+
+        <mat-form-field class="form-field" appearance="fill">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" type="email" />
+            @if (email?.hasError('required')) {
+            <mat-error class="text-danger">Email is required</mat-error>
+            }
+            @if (email?.hasError('email')) {
+            <mat-error class="text-danger">Invalid email format</mat-error>
+            }
+            @if (this.validationService.isPattern(email)) {
+            <mat-error class="text-danger">Email must be in format example@inovatec.ca</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field class="form-field" appearance="fill">
+            <mat-label>Password</mat-label>
+            <input matInput formControlName="password" type="password" />
+            @if (password?.hasError('required')) {
+            <mat-error class="text-danger">Password is required</mat-error>
+            }
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+            Login
+        </button>
+
+        <small>
+            @if (!this.isCredentialsValid()) {
+                <mat-error class="text-danger">Invalid credentials</mat-error>
+            }
+        </small>
+    </form>
+</div>
