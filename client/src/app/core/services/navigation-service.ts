@@ -2,19 +2,16 @@ import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root',
 })
 export class NavigationService {
+    constructor(private router: Router) {}
 
-  constructor(private router : Router) {}
+    Home() {
+        this.router.navigate(['home']);
+    }
 
-  Home()
-  {
-    this.router.navigate(["home"]);
-  }
-
-  Login()
-  {
-    this.router.navigate(["login"]);
-  }
+    Login() {
+        this.router.navigate(['login']);
+    }
 }
