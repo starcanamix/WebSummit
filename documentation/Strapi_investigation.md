@@ -1,5 +1,5 @@
 # Strapi investigation
-## What is Strapi?
+# What is Strapi?
 
 **Strapi** is the leading open-source **Headless CMS**. Strapi gives developers the freedom to use their favorite tools and frameworks while allowing editors to easily manage their content and distribute it anywhere.
 
@@ -7,7 +7,7 @@
 
   
 
-## Installation process and setup steps for Strapi
+# Installation process and setup steps for Strapi
 
 **Strapi** can be installed either locally on a computer or on a remote server. **Strapi CLI** (Command Line Interface) installation scripts are the fastest way to get Strapi running locally. The following guide is the installation option most recommended by Strapi.
 
@@ -62,7 +62,7 @@ An **administrator** in Strapi is a privileged user who has full **access** to t
 
 For self-hosted Strapi projects, all your **content** is saved in a database file (by default, SQLite) found in the **.tmp** subfolder in your project's folder.
 
-## Overview of how Strapi works as a headless CMS
+# Overview of how Strapi works as a headless CMS
 
 **Strapi** functions as a headless CMS by **separating** the content management **backend** from the content presentation **frontend**. This architectural design provides developers with significant flexibility and control.
 
@@ -89,7 +89,7 @@ In essence, **Strapi** acts as a centralized content repository and API provider
 
   
 
-## Supported databases
+# Supported databases
 
 According to the **Strapi 5 documentation**, Strapi supports the following databases:
 
@@ -141,7 +141,7 @@ For the **opposite way**, our backend could target **API endpoint of Strapi** wh
 
   
 
-## How to use Strapi
+# How to use Strapi
 
 ### 1. Create and Manage Content Types (Objects)
 
@@ -289,7 +289,7 @@ export default ({ env }) => ({
 });
 ```
 
-## Additional Features
+# Additional Features
 
 ### 1. Internationalization (i18n)
 
