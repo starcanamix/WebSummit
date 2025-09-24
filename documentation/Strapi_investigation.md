@@ -18,9 +18,9 @@ Before installing **Strapi**, the following requirements must be installed on yo
    "current" versions of Node.js, are not supported (e.g. v21, v23).
    
   - **Your preferred Node.js package manager**:
-	 - `npm (v6 and above)`
-	- `yarn`
-	- `pnpm`
+	 - **npm** (v6 and above)
+	- **yarn**
+	- **pnpm**
 
 - **A supported database** is also required for any Strapi project:
 	- MySQL
@@ -58,7 +58,7 @@ Create your first **administrator** by going to the administration panel at:
 
 [http://localhost:1337/admin](http://localhost:1337/admin)
 
-An **administrator** in Strapi is a privileged user who has full **access** to the administration panel. This role is responsible for managing the entire **CMS**, including creating and editing content types, configuring plugins, managing user roles and permissions, and overseeing system settings. The first administrator you create acts as the **super admin**, granting you complete control over the environment and enabling you to set up your project according to your needs.
+An **administrator** in Strapi is a privileged user who has full **access** to the administration panel. This role is responsible for managing the entire **CMS**, including creating and editing content types, configuring plugins, managing user roles and permissions, and overseeing system settings. The first administrator you create acts as the **super admin**, granting you **complete control** over the environment and enabling you to set up your project according to your needs.
 
 For self-hosted Strapi projects, all your **content** is saved in a database file (by default, SQLite) found in the **.tmp** subfolder in your project's folder.
 
@@ -199,23 +199,23 @@ There are multiple ways of applying filters and sort:
 
 - **Through REST API:**
 
-	- Field filters: filters[field][$eq]=value
+	- **Field filters**: filters[field][$eq]=value
 
-	- Logical operators: $and, $or, $not
+	- **Logical operators**: $and, $or, $not
 
-	- Relations: filters[relation][field][$eq]=value
+	- **Relations**: filters[relation][field][$eq]=value
 
-	- Date filters: filters[createdAt][$gt]=2025-01-01
+	- **Date filters**: filters[createdAt][$gt]=2025-01-01
 
-	- Pagination: pagination[page]=1&pagination[pageSize]=10
+	- **Pagination**: pagination[page]=1&pagination[pageSize]=10
 
-	- Sorting: sort=field:asc or sort=field:desc
+	- **Sorting**: sort=field:asc or sort=field:desc
 
 	Examples:
 
 	- `http://localhost:1337/api/users?filters[username][$contains]=john`
 
-	- `http://localhost:1337/api/users?filters[createdAt][$gt]=2025-09-01 (gt- greater than)`
+	- `http://localhost:1337/api/users?filters[createdAt][$gt]=2025-09-01 (gt - greater than)`
 
 	- `http://localhost:1337/api/users?filters[role][id][$eq] =3 (eq – equals)`
 
@@ -309,7 +309,7 @@ You can create custom controllers and services to extend Strapi’s backend logi
 
 ### 5. Swagger
 
-Swagger (OpenAPI) documentation in Strapi is enabled via the plugin, which you can install using: **npm install @strapi/plugin-documentation**. It automatically generates interactive API docs for all REST endpoints. This feature is especially useful for developers and teams working with external integrations, as it provides clear visibility into available routes, parameters, and models.
+Swagger (OpenAPI) documentation in Strapi is enabled via the plugin, which you can install using: `npm install @strapi/plugin-documentation`. It automatically generates interactive API docs for all REST endpoints. This feature is especially useful for developers and teams working with external integrations, as it provides clear visibility into available routes, parameters, and models.
 
 ### 6. Transfer Token
 
