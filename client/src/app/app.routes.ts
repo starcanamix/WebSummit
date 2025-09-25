@@ -34,4 +34,11 @@ export const routes: Routes = [
                 (m) => m.ErrorComponent
             ),
     },
+    {
+        path: 'forbidden',
+        loadComponent: () =>
+            import('./shared/pages/forbidden/forbidden.component').then(
+                (m) => m.ForbiddenComponent
+            ),
+    },
 ];

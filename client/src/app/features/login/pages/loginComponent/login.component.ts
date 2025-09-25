@@ -30,7 +30,6 @@ export class LoginPage {
     public readonly validationService: ValidationService = inject(ValidationService);
     public readonly isCredentialsValid: WritableSignal<boolean> = signal(true);
 
-
     private readonly profileForm = this.formBuilder.group({
         email: new FormControl('', [
             Validators.required,
