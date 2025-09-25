@@ -32,7 +32,7 @@
             }
             catch (Exception ex)
             {
-                if (_env.EnvironmentName == "Development")
+                if (_env.IsDevelopment())
                 {
                     throw;
                 }
