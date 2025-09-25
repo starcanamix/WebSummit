@@ -24,11 +24,12 @@ import { LoginRequest } from '../../models/loginRequest.model';
 export class LoginPage {
     private readonly formBuilder: FormBuilder = inject(FormBuilder);
     private readonly authService: AuthService = inject(AuthService);
-    private readonly router: NavigationService = inject(NavigationService);
+    private readonly navigationService: NavigationService = inject(NavigationService);
     private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
 
     public readonly validationService: ValidationService = inject(ValidationService);
     public readonly isCredentialsValid: WritableSignal<boolean> = signal(true);
+
 
     private readonly profileForm = this.formBuilder.group({
         email: new FormControl('', [
@@ -53,7 +54,7 @@ export class LoginPage {
                 if (response?.success && response.data) {
                     this.isCredentialsValid.set(true);
                     this.localStorageService.setUserCredentials(response.data);
-                    this.router.goToHome();
+                    this.navigationService.redirectAfterLogin();
                 } else {
                     this.profileForm.get('password')?.reset();
                     this.isCredentialsValid.set(false);
@@ -75,6 +76,6 @@ export class LoginPage {
     }
 
     goToHome(): void {
-        this.router.goToHome();
+        this.navigationService.goToHome();
     }
 }

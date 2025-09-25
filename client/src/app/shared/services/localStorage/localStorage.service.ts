@@ -22,4 +22,8 @@ export class LocalStorageService {
     logout(): void {
         localStorage.removeItem(LocalStorageConstants.jwt);
     }
+
+    getToken(): string | null {
+        return localStorage.getItem(LocalStorageConstants.jwt);
+    }
 }

@@ -1,4 +1,5 @@
 using Inovatec.WebSummit.Common.Config;
+using Inovatec.WebSummit.Middlewares;
 using Inovatec.WebSummit.ServiceInitializer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
@@ -78,6 +79,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 app.UseHttpsRedirection();
 
