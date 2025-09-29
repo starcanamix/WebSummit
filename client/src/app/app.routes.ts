@@ -27,4 +27,18 @@ export const routes: Routes = [
             ),
         canActivate: [unauthorizedGuard],
     },
+    {
+        path: 'error',
+        loadComponent: () =>
+            import('./shared/pages/error/error.component').then(
+                (m) => m.ErrorComponent
+            ),
+    },
+    {
+        path: 'forbidden',
+        loadComponent: () =>
+            import('./shared/pages/forbidden/forbidden.component').then(
+                (m) => m.ForbiddenComponent
+            ),
+    },
 ];

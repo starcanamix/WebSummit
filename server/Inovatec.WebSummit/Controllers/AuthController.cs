@@ -31,6 +31,5 @@ namespace Inovatec.WebSummit.Controllers
         {
             return Ok(await _authUI.LoginAsync(loginRequest.Email, loginRequest.Password));
         }
-
     }
 }

@@ -5,9 +5,9 @@ import { LocalStorageService } from '../../shared/services/localStorage/localSto
 
 export const authorizedGuard: CanActivateFn = (route, state) => {
     const router: NavigationService = inject(NavigationService);
-    const localStorage : LocalStorageService = inject(LocalStorageService);
+    const localStorageService: LocalStorageService = inject(LocalStorageService);
 
-    if(!localStorage.isLoggedIn()) {
+    if (!localStorageService.isLoggedIn()) {
         router.goToLogin();
         return false;
     }
