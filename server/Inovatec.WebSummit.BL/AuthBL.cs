@@ -33,7 +33,7 @@ namespace Inovatec.WebSummit.BL
                 bool isPasswordValid = false;
                 try
                 {
-                     isPasswordValid = password == user.Password ? true : PasswordHelper.Verify(password, user.Password) ? true : false;
+                     isPasswordValid = PasswordHelper.Verify(password, user.Password) ? true : false;
                 }
                 catch (BCrypt.Net.SaltParseException ex)
                 {
@@ -48,6 +48,5 @@ namespace Inovatec.WebSummit.BL
                 return user;
             }
         }
-
     }
 }

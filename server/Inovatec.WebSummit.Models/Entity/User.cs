@@ -25,6 +25,18 @@ public partial class User
 
     public DateTime? ModifiedOn { get; set; }
 
+    public string JobTitle { get; set; }
+
+    public string Company { get; set; }
+
+    public string Department { get; set; }
+
+    public string OfficeLocation { get; set; }
+
+    public string Position { get; set; }
+
+    public int? ProfilePicture { get; set; }
+
     public virtual User CreatedBy { get; set; }
 
     public virtual ICollection<User> InverseCreatedBy { get; set; } = new List<User>();
@@ -32,4 +44,6 @@ public partial class User
     public virtual ICollection<User> InverseModifiedBy { get; set; } = new List<User>();
 
     public virtual User ModifiedBy { get; set; }
+
+    public virtual FileStorage ProfilePictureNavigation { get; set; }
 }

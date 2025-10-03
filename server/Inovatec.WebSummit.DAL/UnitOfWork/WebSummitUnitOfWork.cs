@@ -16,5 +16,11 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
         /// The instance is initialized lazily using the <c>GetOrInitDAL</c> method.
         /// </summary>
         public IUserDAL UserDAL => GetOrInitDAL<UserDAL>();
+
+        /// <summary>
+        /// Gets an instance of <see cref="IFileStorageDAL"/> used for accessing File Storage-related data operations.
+        /// The instance is initialized lazily using the <c>GetOrInitDAL</c> method.
+        /// </summary>
+        public IFileStorageDAL FileStorageDAL => GetOrInitDAL<FileStorageDAL>();
     }
 }

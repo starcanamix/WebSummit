@@ -40,6 +40,11 @@ builder.Services.AddSwaggerGen(options =>
             Array.Empty<string>()
         }
     });
+
+    options.SwaggerDoc("v1", new OpenApiInfo { Title = "Inovatec WebSummit", Version = "v1" });
+
+    options.OperationFilter<SwaggerFileUploadOperationFilter>();
+
 });
 
 builder.Configuration.ConfigurationSetup();

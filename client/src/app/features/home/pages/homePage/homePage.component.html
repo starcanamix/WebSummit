@@ -1,5 +1,5 @@
 <main>
-    <div id="banner">
+    <!--<div id="banner">
         <div id="left">
             <h1>Welcome to WebSummit!</h1>
             <p>
@@ -21,5 +21,34 @@
         </div>
 
         <img src="assets/images/banner.jpg" alt="" />
+    </div>-->
+    <h1 class="mainTitle">Welcome to WebSummit!</h1>
+    <p class="mainDesc">
+        We're heading west for the Inovatec Summit 2026, landing in Victoria, BC on the southern tip
+        of Vancouver Island, in June🌲🌊
+    </p>
+    <div id="arrow" (click)="scrollToSection()">
+        <mat-icon>arrow_downward</mat-icon>
     </div>
 </main>
+<div id="agenda">
+    <div id="header">
+        <h1>Agenda</h1>
+    </div>
+    <div id="list">
+        @for (item of agenda; let last = $last; track item) {
+            <div class="item">
+                <p class="time">{{ item.time }}</p>
+                <div class="info">
+                    <p class="title">{{ item.title }}</p>
+                    <p class="desc">{{ item.desc }}</p>
+                </div>
+            </div>
+            @if (!last) {
+            <mat-divider></mat-divider>
+            }
+        } @empty {
+            <p>There is currently no agenda available.</p>
+        }
+    </div>
+</div>

@@ -9,6 +9,7 @@ namespace Inovatec.WebSummit.ServiceInitializer
         public AutoMapping()
         {
             CreateMap<User, UserViewModel>().ReverseMap();
+            CreateMap<User, UserProfileModel>().ReverseMap();
         }
     }
 }

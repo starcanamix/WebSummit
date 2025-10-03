@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { LocalStorageConstants } from '../../constants/localStorageConstants';
 import { LoginResponse } from '../../../features/login/models/loginResponse.model';
+import { jwtDecode, JwtPayload } from 'jwt-decode';
 
 @Injectable({
     providedIn: 'root',
@@ -19,11 +20,20 @@ export class LocalStorageService {
         return false;
     }
 
+
     logout(): void {
         localStorage.removeItem(LocalStorageConstants.jwt);
     }
 
     getToken(): string | null {
         return localStorage.getItem(LocalStorageConstants.jwt);
+    }
+
+    getUserId(): number {
+        const token = localStorage.getItem(LocalStorageConstants.jwt);
+        if (token) {
+            const decoded: any = jwtDecode(token);
+            return decoded.nameid;
+        } else return 0;
     }
 }

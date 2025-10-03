@@ -1,0 +1,228 @@
+<main>
+    @if (notFound()) {
+        <p>User not found</p>
+    } @else if(!user){
+        <mat-spinner></mat-spinner>
+    }
+    @if (pictureMode()) {
+        <div id="cover">
+            <div class="popup">
+                <h2>Edit profile photo</h2>
+                <div class="upload-area">
+                    @if (previewUrl) {
+                        <img [src]="previewUrl" alt="" id="preview">
+                    }
+                </div>
+                    <label for="inFile" class="custom-upload-button" id="inFile2">
+                        Upload a photo
+                    </label>
+                    <input type="file" id="inFile" (change)="onFileSelected($event)" hidden accept="image/*"/>
+                <div class="buttons">
+                    <button matButton="outlined" id="cancelButton" (click)="changePictureMode()" type="button">Cancel</button>
+                    <button matButton="filled" class="chatButton" (click)="uploadPicture()" type="button">Upload</button>
+                </div>
+            </div>
+        </div>
+
+    }
+    @if (passMode()) {
+        <div id="cover">
+            <div class="popup2">
+                <h2>Change Password</h2>
+                <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+                    <mat-form-field appearance="outline">
+                    <mat-label>Current Password</mat-label>
+                    <input
+                        type="password"
+                        matInput
+                        placeholder="Current Password"
+                        formControlName="currentPassword"
+                        required
+                    />
+                    @if (passwordForm.get("currentPassword")?.hasError('required')) {
+                        <mat-error class="text-danger">Current password is required</mat-error>
+                    }
+                    </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>New Password</mat-label>
+                    <input
+                        type="password"
+                        matInput
+                        placeholder="New Password"
+                        formControlName="newPassword"
+                        required
+                    />
+                    @if (passwordForm.get("newPassword")?.hasError('required')) {
+                        <mat-error class="text-danger">New password is required</mat-error>
+                    }
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Confirm Password</mat-label>
+                    <input
+                        type="password"
+                        matInput
+                        placeholder="Confirm Password"
+                        formControlName="confirmPassword"
+                        required
+                    />
+                    @if (passwordForm.get("confirmPassword")?.errors?.['passwordMismatch'] &&
+                        (passwordForm.get("confirmPassword")?.touched ||
+                        passwordForm.get("confirmPassword")?.dirty)) {
+                        <mat-error class="text-danger">Passwords do not match</mat-error>
+                    } @else if (passwordForm.get("confirmPassword")?.hasError('required')) {
+                        <mat-error class="text-danger">Confirm Password is required</mat-error>
+                    }
+                </mat-form-field>
+                <div class="buttons" style="margin-top: 10px;">
+                    <button matButton="outlined" id="cancelButton" (click)="changePassMode()" type="button">Cancel</button>
+                    <button matButton="filled" class="chatButton" type="submit" [disabled]="passwordForm.invalid">Change</button>
+                </div>
+                </form>
+
+            </div>
+        </div>
+
+    }
+    @if (profileForm && user) {
+        <form [formGroup]="profileForm" (ngSubmit)="submitForm()" class="login-form" id="form1">
+        <div id="profile" class="box">
+                @if (getLoggedUserId() == user.id) {
+                    <h1>My Profile</h1>
+                } @else if (user.firstName && user.lastName) {
+                    <h1>{{user.firstName}} {{user.lastName}}'s profile</h1>
+                }
+            <div id="image">
+                @if (getLoggedUserId() == user.id) {
+                    <div id="over" (click)="changePictureMode()">
+                    <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="camera_alt" id="camera"></mat-icon>
+                    @if (imageSrc) {
+                        <img id="pfp" class="onhover" [src]="imageSrc" />
+                    } @else {
+                        <img id="pfp" class="onhover" src="assets/images/profile-placeholder.jpg" />
+                    }
+                </div>
+                } @else {
+                    @if (imageSrc) {
+                        <img id="pfp" [src]="imageSrc" />
+                    } @else {
+                        <img id="pfp" src="assets/images/profile-placeholder.jpg" />
+                    }
+                }
+
+            </div>
+
+            @if (!editMode()) {
+                <h2 id="name">{{ user.firstName }} {{ user.lastName }}</h2>
+                <p style="display: flex; align-items: center; gap:3px;" id="email"><mat-icon>email</mat-icon> {{ user.email }}</p>
+                <mat-divider></mat-divider>
+                <p style="display: flex; align-items: center; gap:3px;"><mat-icon>work</mat-icon> {{ user.jobTitle || 'N/A' }}</p>
+            } @else {
+                <div id="fullName">
+                    <mat-form-field appearance="outline">
+                    <mat-label>First Name</mat-label>
+                    <input
+                        matInput
+                        placeholder="John"
+                        formControlName="firstName"
+                        required
+                    />
+                    @if (profileForm.get("firstName")?.hasError('required')) {
+                        <mat-error class="text-danger">First name is required</mat-error>
+                    }
+                </mat-form-field>
+                <mat-form-field  appearance="outline">
+                    <mat-label>Last Name</mat-label>
+                    <input
+                        matInput
+                        placeholder="Doe"
+                        formControlName="lastName"
+                        required
+                    />
+                    @if (profileForm.get("lastName")?.hasError('required')) {
+                        <mat-error class="text-danger">Last name is required</mat-error>
+                    }
+                </mat-form-field>
+                </div>
+                <mat-form-field appearance="outline">
+                    <mat-label>Job Title</mat-label>
+                    <input
+                        matInput
+                        placeholder="Software Engineer"
+                        formControlName="jobTitle"
+                    />
+                </mat-form-field>
+
+            }
+
+            @if (getLoggedUserId() == user.id) {
+                @if(!editMode()) {
+                    <div id="buttons">
+                        <button matButton="filled" class="chatButton" (click)="changeMode()" type="button">Edit Profile</button>
+                        <button matButton="filled" class="chatButton" (click)="changePassMode()" type="button">Change Password</button>
+                    </div>
+                } @else {
+                    <div class="buttons">
+                        <button matButton="outlined" id="cancelButton" (click)="changeMode()" type="button">Cancel</button>
+                        <button matButton="filled" class="chatButton" type="submit" [disabled]="profileForm.invalid">Save</button>
+                    </div>
+
+                }
+            } @else {
+                <button matButton="filled" class="chatButton" type="button">Chat</button>
+            }
+        </div>
+
+        <div id="sideinfo">
+            <div id="company" class="box">
+                <h1>Company Details</h1>
+                @if (!editMode()) {
+                    <p><strong>Name:</strong> {{ user.company || 'N/A' }}</p>
+                    <p><strong>Department:</strong> {{ user.department || 'N/A' }}</p>
+                    <p><strong>Office Location:</strong> {{ user.officeLocation || 'N/A' }}</p>
+                    <p><strong>Position in Company:</strong> {{ user.position || 'N/A' }}</p>
+                } @else {
+                    <mat-form-field appearance="outline">
+                        <mat-label>Company Name</mat-label>
+                        <input
+                            matInput
+                            placeholder="Inovatec"
+                            formControlName="companyName"
+                            required
+                        />
+                        @if (profileForm.get("companyName")?.hasError('required')) {
+                        <mat-error class="text-danger">Company name is required</mat-error>
+                        }
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Department</mat-label>
+                        <input
+                            matInput
+                            placeholder="Product"
+                            formControlName="department"
+                        />
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Office Location</mat-label>
+                        <input
+                            matInput
+                            placeholder="Belgrade"
+                            formControlName="office_location"
+                        />
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Position in Company</mat-label>
+                        <input
+                            matInput
+                            placeholder="CEO"
+                            formControlName="position"
+                        />
+                    </mat-form-field>
+                }
+            </div>
+            <div id="lectures" class="box">
+                <h1>Lectures</h1>
+            </div>
+        </div>
+    </form>
+    }
+</main>

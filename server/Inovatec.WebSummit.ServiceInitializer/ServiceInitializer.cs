@@ -35,6 +35,7 @@ namespace Inovatec.WebSummit.ServiceInitializer
         private static void InitializeUI(IServiceCollection services)
         {
             services.AddScoped<IAuthUI, AuthUI>();
+            services.AddScoped<IUserUI, UserUI>();
         }
 
         /// <summary>
@@ -44,6 +45,7 @@ namespace Inovatec.WebSummit.ServiceInitializer
         private static void InitializeBL(IServiceCollection services)
         {
             services.AddScoped<IAuthBL, AuthBL>();
+            services.AddScoped<IUserBL, UserBL>();
         }
 
         /// <summary>

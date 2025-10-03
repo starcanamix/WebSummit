@@ -38,15 +38,17 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
                 switch (entry.State)
                 {
                     case EntityState.Added:
-                        entry.Property("CreatedOn").CurrentValue = DateTime.UtcNow;
-                        entry.Property("CreatedById").CurrentValue = (long?)userId;
-
+                        if (entry.Metadata.FindProperty("CreatedOn") != null)
+                            entry.Property("CreatedOn").CurrentValue = DateTime.UtcNow;
+                        if (entry.Metadata.FindProperty("CreatedById") != null)
+                            entry.Property("CreatedById").CurrentValue = (long?)userId;
                         break;
 
                     case EntityState.Modified:
-                        entry.Property("ModifiedOn").CurrentValue = DateTime.UtcNow;
-                        entry.Property("ModifiedById").CurrentValue = (long?)userId;
-
+                        if (entry.Metadata.FindProperty("ModifiedOn") != null)
+                            entry.Property("ModifiedOn").CurrentValue = DateTime.UtcNow;
+                        if (entry.Metadata.FindProperty("ModifiedById") != null)
+                            entry.Property("ModifiedById").CurrentValue = (long?)userId;
                         break;
                 }
             }

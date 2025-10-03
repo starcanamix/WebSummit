@@ -4,7 +4,7 @@
    "ContextNamespace": "DAL.Context",
    "FilterSchemas": false,
    "IncludeConnectionString": false,
-   "MinimumProductVersion": "2.6.1130",
+   "MinimumProductVersion": "2.6.1166",
    "ModelNamespace": "Models.Entity",
    "OutputContextPath": "..\\Inovatec.WebSummit.DAL\\Context",
    "OutputPath": "Entity",
@@ -16,6 +16,17 @@
    "T4TemplatePath": null,
    "Tables": [
       {
+         "Name": "[dbo].[FileStorage]",
+         "ObjectType": 0
+      },
+      {
+         "ExcludedColumns": [
+            "ApprovalStatus",
+            "ResetPasswordToken",
+            "ResetPasswordTokenExpiry",
+            "Role",
+            "ResetPasswordTokenUsed"
+         ],
          "Name": "[dbo].[User]",
          "ObjectType": 0
       }

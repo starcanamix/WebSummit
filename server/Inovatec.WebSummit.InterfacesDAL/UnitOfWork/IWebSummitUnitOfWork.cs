@@ -3,5 +3,6 @@
     public interface IWebSummitUnitOfWork : IUnitOfWork
     {
         IUserDAL UserDAL { get; }
+        IFileStorageDAL FileStorageDAL { get; }
     }
 }

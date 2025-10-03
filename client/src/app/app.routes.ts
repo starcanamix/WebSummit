@@ -17,6 +17,14 @@ export const routes: Routes = [
                         (m) => m.HomePageComponent
                     ),
             },
+
+            {
+                path: 'user/:id',
+                loadComponent: () =>
+                    import('./features/profile/pages/profilePage/profilePage.component').then(
+                        (m) => m.ProfilePageComponent
+                    ),
+            },
         ],
     },
     {

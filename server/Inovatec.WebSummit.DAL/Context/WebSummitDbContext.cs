@@ -14,17 +14,42 @@ public partial class WebSummitDbContext : DbContext
     {
     }
 
+    public virtual DbSet<FileStorage> FileStorages { get; set; }
+
     public virtual DbSet<User> Users { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<FileStorage>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__FileStor__3214EC072DB74BD8");
+
+            entity.ToTable("FileStorage");
+
+            entity.Property(e => e.MimeType)
+                .IsRequired()
+                .HasMaxLength(255)
+                .IsUnicode(false);
+            entity.Property(e => e.ObjectData).IsRequired();
+            entity.Property(e => e.ObjectType)
+                .IsRequired()
+                .HasMaxLength(255)
+                .IsUnicode(false);
+        });
+
         modelBuilder.Entity<User>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PK_User_Id");
 
             entity.ToTable("User");
 
+            entity.Property(e => e.Company)
+                .HasMaxLength(255)
+                .IsUnicode(false);
             entity.Property(e => e.CreatedOn).HasColumnType("datetime");
+            entity.Property(e => e.Department)
+                .HasMaxLength(255)
+                .IsUnicode(false);
             entity.Property(e => e.Email)
                 .IsRequired()
                 .HasMaxLength(50)
@@ -33,14 +58,23 @@ public partial class WebSummitDbContext : DbContext
                 .IsRequired()
                 .HasMaxLength(50)
                 .IsUnicode(false);
+            entity.Property(e => e.JobTitle)
+                .HasMaxLength(255)
+                .IsUnicode(false);
             entity.Property(e => e.LastName)
                 .IsRequired()
                 .HasMaxLength(50)
                 .IsUnicode(false);
             entity.Property(e => e.ModifiedOn).HasColumnType("datetime");
+            entity.Property(e => e.OfficeLocation)
+                .HasMaxLength(255)
+                .IsUnicode(false);
             entity.Property(e => e.Password)
                 .IsRequired()
                 .HasMaxLength(200)
+                .IsUnicode(false);
+            entity.Property(e => e.Position)
+                .HasMaxLength(255)
                 .IsUnicode(false);
 
             entity.HasOne(d => d.CreatedBy).WithMany(p => p.InverseCreatedBy)
@@ -48,6 +82,10 @@ public partial class WebSummitDbContext : DbContext
                 .OnDelete(DeleteBehavior.ClientSetNull);
 
             entity.HasOne(d => d.ModifiedBy).WithMany(p => p.InverseModifiedBy).HasForeignKey(d => d.ModifiedById);
+
+            entity.HasOne(d => d.ProfilePictureNavigation).WithMany(p => p.Users)
+                .HasForeignKey(d => d.ProfilePicture)
+                .HasConstraintName("FK_Users_ProfilePicture");
         });
 
         OnModelCreatingPartial(modelBuilder);

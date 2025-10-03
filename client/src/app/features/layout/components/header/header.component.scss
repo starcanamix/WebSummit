@@ -1,18 +1,21 @@
+@use '@angular/material' as mat;
+
 #logo {
     width: 150px;
 }
 
 header {
     display: flex;
-    padding: 3px;
+    padding: 7px;
     padding-left: 15px;
     padding-right: 15px;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    background-color: rgb(233, 233, 233);
+    background-color: white;
     font-size: 18px;
     flex-wrap: wrap;
+    min-height: 40px;
 }
 
 #pfp {
@@ -54,4 +57,116 @@ header {
 #leftside img:hover,
 #leftside p:hover {
     cursor: pointer;
+}
+
+:root {
+    @include mat.menu-overrides(
+        (
+            container-color: rgb(202, 29, 29),
+        )
+    );
+}
+
+.pfp-right {
+    float: right;
+    margin-right: 0;
+}
+
+#rightside {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+#burger {
+    font-size: 28px;
+    cursor: pointer;
+    display: none;
+    z-index: 100;
+}
+
+/* Slide meni */
+#sideMenu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100dvh;
+    background-color: #ffffff;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+    display: none;
+    flex-direction: column;
+    padding: 10px;
+    padding-top: 50px;
+    z-index: 90;
+    transform: translateX(-100%);
+    transition: 2s;
+    align-items: center;
+    gap:5px;
+}
+
+#sideMenu #pfp{
+    width: 100px;
+    height: 100px;
+}
+
+#sideMenu p {
+    margin: 15px 0;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+#sideMenu button{
+    text-align: center;
+    align-self: center;
+}
+
+/* Aktivni meni */
+#sideMenu.active {
+    transform: translateX(0);
+    transition: 2s;
+}
+
+/* Responsive */
+@media (max-width: 660px) {
+    #burger {
+        display: block;
+        transition: 2s;
+    }
+    #menu {
+        display: none;
+        transition: 2s;
+    }
+    #logo {
+        align-self: center;
+        transition: 2s;
+    }
+    #rightside {
+        display: none;
+        transition: 2s;
+    }
+    #sideMenu{
+        display: flex;
+        transition: 2s;
+    }
+    header{
+        justify-content: space-between;
+    }
+}
+
+.details{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap:3px;
+    padding-bottom: 10px;
+}
+
+#lastItem{
+    position: absolute;
+    bottom: 70px;
+    z-index: 91;
+    left: 5px;
+    width:95%;
 }

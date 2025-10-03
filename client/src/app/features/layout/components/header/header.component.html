@@ -1,16 +1,49 @@
 <header>
+    <mat-icon id="burger" (click)="toggleMenu()">menu</mat-icon>
     <div id="leftside">
         <img src="assets/images/company-logo.png" alt="" id="logo" (click)="goToHome()">
         <div id="menu">
             <p (click)="goToHome()">Home</p>
         </div>
+        @if(menuVisible) {
+            <nav id="sideMenu" [class.active]="menuVisible">
+            @if (isLoggedIn()) {
+                    <div class="details">
+                        @if (imageSrc()) {
+                            <img [src]="imageSrc()" id="pfp" class="pfp-right">
+                        } @else {
+                            <img src="assets/images/profile-placeholder.jpg" id="pfp" >
+                        }
+                        <p style="margin: 0;">{{user.firstName}} {{user.lastName}}</p>
+                    </div>
+                    <button mat-menu-item (click)="goToHome()"><mat-icon>home</mat-icon>Home</button>
+                    <div style="height: 1px; background-color: rgb(189, 189, 189); width: 100%;"></div>
+                    <button mat-menu-item (click)="goToProfile()"><mat-icon>person</mat-icon> My Profile</button>
+                    <button mat-menu-item (click)="logout()" id="lastItem"><mat-icon>exit_to_app</mat-icon>Logout</button>
+
+
+            } @else {
+                <p (click)="goToLogin()">Login/Register</p>
+            }
+            </nav>
+        }
     </div>
+    <div></div>
     <div id="rightside">
         @if (isLoggedIn()) {
-        <div class="logoutButton">
-            <button matButton="tonal" (click)="logout()">Logout</button>
-        </div>
-        <img src="assets/images/profile-placeholder.jpg" alt="" id="pfp" />
+            @if (imageSrc()) {
+                <img matButton [matMenuTriggerFor]="menu" [src]="imageSrc()" id="pfp" class="pfp-right">
+                <mat-menu #menu="matMenu" xPosition="after">
+                    <button mat-menu-item (click)="goToProfile()"><mat-icon>person</mat-icon> My Profile</button>
+                    <button mat-menu-item (click)="logout()"><mat-icon>exit_to_app</mat-icon>Logout</button>
+                </mat-menu>
+            } @else {
+                <img matButton [matMenuTriggerFor]="menu" src="assets/images/profile-placeholder.jpg" id="pfp" >
+                <mat-menu #menu="matMenu" xPosition="after">
+                    <button mat-menu-item (click)="goToProfile()"><mat-icon>person</mat-icon> My Profile</button>
+                    <button mat-menu-item (click)="logout()"><mat-icon>exit_to_app</mat-icon>Logout</button>
+                </mat-menu>
+            }
         } @else {
         <p (click)="goToLogin()">Login/Register</p>
         }
