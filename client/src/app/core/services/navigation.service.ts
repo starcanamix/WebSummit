@@ -26,8 +26,20 @@ export class NavigationService {
         this.router.navigate(['forbidden']);
     }
 
+    goToResetPassword(): void {
+        this.router.navigate(['forgot-password']);
+    }
+
+    goToSignup(): void {
+        this.router.navigate(['signup']);
+    }
+
     goToErrorPage(): void {
         this.router.navigate(['error']);
+    }
+
+    gotToAdminDashboard(): void {
+        this.router.navigate(['admin-dashboard']);
     }
 
     redirectAfterLogin(): void {

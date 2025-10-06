@@ -58,4 +58,8 @@ export class HeaderComponent implements OnInit {
     toggleMenu(): void {
         this.menuVisible = !this.menuVisible;
     }
+
+    goToAdminDashboard(): void {
+        this.navigationService.gotToAdminDashboard();
+    }
 }

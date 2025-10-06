@@ -1,6 +1,7 @@
 ﻿using Inovatec.WebSummit.BL;
 using Inovatec.WebSummit.Common.Config;
 using Inovatec.WebSummit.Common.Constants;
+using Inovatec.WebSummit.Common.Services.EmailService;
 using Inovatec.WebSummit.Common.Services.UserService;
 using Inovatec.WebSummit.DAL.Context;
 using Inovatec.WebSummit.DAL.UnitOfWork;
@@ -87,6 +88,7 @@ namespace Inovatec.WebSummit.ServiceInitializer
 
             services.AddHttpContextAccessor();
             services.AddTransient<IUserService, UserService>();
+            services.AddTransient<IEmailService, EmailService>();
         }
     }
 }

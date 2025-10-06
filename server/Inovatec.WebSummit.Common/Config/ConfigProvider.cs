@@ -10,6 +10,16 @@ namespace Inovatec.WebSummit.Common.Config
 
         #endregion
 
+        #region EmailSettings
+
+        public static string Email { get; private set; } = string.Empty;
+        public static string Password { get; private set; } = string.Empty;
+        public static string SmtpUrl { get; private set; } = string.Empty;
+        public static int SmtpPort { get; private set; } = 0;
+        public static string FrontendUrl { get; private set; } = string.Empty;
+
+        #endregion
+
         #region JWT
 
         public static string JwtKey { get; private set; } = string.Empty;
@@ -44,6 +54,14 @@ namespace Inovatec.WebSummit.Common.Config
 
             #endregion
 
+            #region EmailSettings
+
+            Email = configuration["EmailSettings:Email"] ?? string.Empty;
+            Password = configuration["EmailSettings:Password"] ?? string.Empty;
+            SmtpUrl = configuration["EmailSettings:SmtpUrl"] ?? string.Empty;
+            SmtpPort = int.Parse(configuration["EmailSettings:SmtpPort"] ?? "0");
+            FrontendUrl = configuration["FrontendUrl"] ?? string.Empty;
+            #endregion
 
             #region JWT
 

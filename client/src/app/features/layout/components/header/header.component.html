@@ -4,6 +4,7 @@
         <img src="assets/images/company-logo.png" alt="" id="logo" (click)="goToHome()">
         <div id="menu">
             <p (click)="goToHome()">Home</p>
+            <p (click)="goToAdminDashboard()">Admin Dashboard</p>
         </div>
         @if(menuVisible) {
             <nav id="sideMenu" [class.active]="menuVisible">

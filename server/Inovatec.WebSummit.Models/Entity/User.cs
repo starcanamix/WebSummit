@@ -25,6 +25,14 @@ public partial class User
 
     public DateTime? ModifiedOn { get; set; }
 
+    public int ApprovalStatus { get; set; }
+
+    public string ResetPasswordToken { get; set; }
+
+    public DateTime? ResetPasswordTokenExpiry { get; set; }
+
+    public string Role { get; set; }
+
     public string JobTitle { get; set; }
 
     public string Company { get; set; }
@@ -35,7 +43,11 @@ public partial class User
 
     public string Position { get; set; }
 
+    public bool ResetPasswordTokenUsed { get; set; }
+
     public int? ProfilePicture { get; set; }
+
+    public virtual ICollection<Chat> Chats { get; set; } = new List<Chat>();
 
     public virtual User CreatedBy { get; set; }
 
@@ -43,7 +55,11 @@ public partial class User
 
     public virtual ICollection<User> InverseModifiedBy { get; set; } = new List<User>();
 
+    public virtual ICollection<Message> Messages { get; set; } = new List<Message>();
+
     public virtual User ModifiedBy { get; set; }
 
     public virtual FileStorage ProfilePictureNavigation { get; set; }
+
+    public virtual ICollection<Chat> ChatsNavigation { get; set; } = new List<Chat>();
 }

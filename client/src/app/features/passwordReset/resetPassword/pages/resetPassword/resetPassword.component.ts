@@ -1,0 +1,164 @@
+import { NavigationService } from '../../../../../core/services/navigation.service';
+import { Component, inject, signal, WritableSignal } from '@angular/core';
+import {
+    AbstractControl,
+    FormBuilder,
+    ValidationErrors,
+    Validators,
+} from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { AuthService } from '../../../../../shared/services/authService/auth.service';
+import { MatDialog } from '@angular/material/dialog';
+import { LoaderService } from '../../../../../shared/services/loaderService/loader.service';
+import { PopupComponent } from '../../../../../shared/components/popupComponent/popup.component';
+import { ConfirmationDialogComponent } from '../../../../../shared/components/confirmationDialog/confirmationDialog.component';
+import { SharedImportsModule } from '../../../../../shared/modules/sharedImports.module';
+
+@Component({
+    selector: 'app-reset-password.component',
+    imports: [SharedImportsModule],
+    templateUrl: './resetPassword.component.html',
+    styleUrl: './resetPassword.component.scss',
+})
+export class ResetPasswordComponent {
+    private readonly fb: FormBuilder = inject(FormBuilder);
+    private route: ActivatedRoute = inject(ActivatedRoute);
+    private matDialog: MatDialog = inject(MatDialog);
+    public authService: AuthService = inject(AuthService);
+    public navigationService: NavigationService = inject(NavigationService);
+    public loaderService: LoaderService = inject(LoaderService);
+
+    isLoading: WritableSignal<boolean> = signal(false);
+
+    private token: string = '';
+
+    constructor() {
+        this.loaderService.connectToSignal(this.isLoading);
+    }
+
+    ngOnInit(): void {
+        this.route.queryParams.subscribe((params) => {
+            this.token = params['token'];
+
+            this.authService.validateResetToken(this.token).subscribe({
+                next: (res) => {
+                    if (!res.data) {
+                        this.matDialog
+                            .open(PopupComponent, {
+                                data: {
+                                    title: 'Invalid or Expired Link',
+                                    message:
+                                        'Your password reset link has expired or is invalid. Please make a new request.',
+                                },
+                            })
+                            .afterClosed()
+                            .subscribe(() => {
+                                this.navigationService.goToLogin();
+                            });
+                    }
+                },
+                error: () => {
+                    this.matDialog
+                        .open(PopupComponent, {
+                            data: {
+                                title: 'Invalid or Expired Link',
+                                message:
+                                    'Your password reset link has expired or is invalid. Please make a new request.',
+                            },
+                        })
+                        .afterClosed()
+                        .subscribe(() => {
+                            this.navigationService.goToLogin();
+                        });
+                },
+            });
+        });
+    }
+
+    public form = this.fb.group(
+        {
+            password: ['', [Validators.required]],
+            confirmPassword: ['', [Validators.required]],
+        },
+        { validators: this.passwordMatchValidator }
+    );
+
+    submit(): void {
+        this.isLoading.set(true);
+
+        const { password } = this.form.value;
+
+        if (!this.token) {
+            return;
+        }
+
+        if (this.form.valid && this.token && password) {
+            this.authService.confirmPasswordReset(this.token, password).subscribe(() => {
+                this.matDialog
+                    .open(PopupComponent, {
+                        data: {
+                            title: 'Password Changed',
+                            message: `Your password has been changed succesfully.`,
+                        },
+                    })
+                    .afterClosed()
+                    .subscribe(() => {
+                        this.navigationService.goToLogin();
+                    });
+                this.isLoading.set(false);
+            });
+        }
+    }
+
+    private passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
+        const password = control.get('password');
+        const confirmPassword = control.get('confirmPassword');
+
+        if (!password || !confirmPassword) return null;
+
+        if (password.value !== confirmPassword.value) {
+            confirmPassword.setErrors({ passwordMismatch: true });
+            return { passwordMismatch: true };
+        } else {
+            if (confirmPassword.hasError('passwordMismatch')) {
+                confirmPassword.setErrors(null);
+            }
+            return null;
+        }
+    }
+
+    cancelRequest() {
+        const dialogRef = this.matDialog.open(ConfirmationDialogComponent, {
+            data: {
+                title: 'Cancel Request',
+                message: `Are you sure you want to return back to Login?`,
+            },
+        });
+
+        dialogRef.afterClosed().subscribe((result) => {
+            if (result) {
+                this.goToLogin();
+            }
+        });
+    }
+
+    get password(): AbstractControl | null {
+        return this.form.get('password');
+    }
+
+    get confirmPassword(): AbstractControl | null {
+        return this.form.get('confirmPassword');
+    }
+
+    goToHome(): void {
+        this.navigationService.goToHome();
+    }
+
+    goToLogin(): void {
+        this.navigationService.goToLogin();
+    }
+
+    ngOnDestroy(): void {
+        this.loaderService.disconnect();
+    }
+}

@@ -1,13 +1,15 @@
-﻿using AutoMapper;
-using Inovatec.WebSummit.InterfacesBL;
+﻿﻿using Inovatec.WebSummit.InterfacesBL;
 using Inovatec.WebSummit.InterfacesUI;
 using Inovatec.WebSummit.Models.Entity;
+using Inovatec.WebSummit.Models.Enum;
 using Inovatec.WebSummit.Models.ViewModels;
+using System.Globalization;
+﻿using AutoMapper;
 using Microsoft.AspNetCore.Http;
 
 namespace Inovatec.WebSummit.UI
 {
-    public class UserUI : IUserUI
+    public class UserUI: IUserUI
     {
         private readonly IUserBL _userBL;
         private readonly IMapper _mapper;
@@ -16,6 +18,16 @@ namespace Inovatec.WebSummit.UI
         {
             _userBL = userBL;
             _mapper = mapper;
+        }
+
+        public Task<PaginationResult<UserDto>> GetUsersAsync(string? firstName, string? lastName, string? email, string? role, int pageIndex, int pageSize, string? sortBy, bool? ascending)
+        {
+            return _userBL.GetUsersAsync(firstName, lastName, email, role, pageIndex, pageSize, sortBy, ascending);
+        }
+
+        public Task<bool> UpdateApprovalAsync(int id, ApprovalStatus approvalStatus)
+        {
+            return _userBL.UpdateApprovalAsync(id, approvalStatus);
         }
 
         public async Task<ActionResultResponse<UserProfileModel>> GetUserProfile(int id)

@@ -1,9 +1,15 @@
-import { UserProfileDTO } from '../../models/UserProfileDTO';
-import { UserProfile } from './../../models/userProfile.model';
-import { inject, Injectable, signal, WritableSignal } from '@angular/core';
+import { UpdateApprovalModel } from './../../models/updateApproval.model';
+import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../../environments/environment';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { catchError, map, Observable, throwError } from 'rxjs';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { User } from '../../models/user.model';
+import { UserQueryParams } from '../../../features/adminDashboard/models/userQueryParams';
+import { PaginationResult } from '../../models/paginationResultModel';
+import { UserProfileDTO } from '../../models/UserProfileDTO';
+import { signal, WritableSignal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { catchError, map, throwError } from 'rxjs';
 import { Response } from '../../models/response.model';
 import { ChangePasswordDTO } from '../../models/changePasswordDTO';
 
@@ -13,6 +19,52 @@ import { ChangePasswordDTO } from '../../models/changePasswordDTO';
 export class UserService {
     private readonly apiUrl = `${environment.API_URL}/user`;
     private readonly http: HttpClient = inject(HttpClient);
+
+    getUsers(params: UserQueryParams): Observable<PaginationResult<User>> {
+
+        let httpParams = new HttpParams();
+
+        if (params.firstName) {
+            httpParams = httpParams.set('firstName', params.firstName);
+        }
+
+        if (params.lastName) {
+            httpParams = httpParams.set('lastName', params.lastName);
+        }
+
+        if (params.email) {
+            httpParams = httpParams.set('email', params.email);
+        }
+
+        if (params.role) {
+            httpParams = httpParams.set('role', params.role);
+        }
+
+        if (params.sortBy) {
+            httpParams = httpParams.set('sortBy', params.sortBy);
+        }
+
+        if (params.ascending != null) {
+            httpParams = httpParams.set('ascending', params.ascending );
+        }
+
+        if (params.pageIndex) {
+            httpParams = httpParams.set('pageIndex', params.pageIndex);
+        }
+
+         if (params.pageSize) {
+            httpParams = httpParams.set('pageSize', params.pageSize);
+        }
+
+        console.log(httpParams);
+
+        return this.http.get<PaginationResult<User>>(`${this.apiUrl}/get-users`, { params: httpParams });
+    }
+
+    updateApproval(userId: number, updateApprovalModel: UpdateApprovalModel): Observable<void> {
+        return this.http.put<void>(`${this.apiUrl}/${userId}/approval`, updateApprovalModel);
+    }
+
     private imageSrcSignal: WritableSignal<string | null> = signal(null);
 
     getUser(id: number): Observable<UserProfileDTO> {

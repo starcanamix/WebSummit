@@ -1,3 +1,4 @@
+import { NavigationService } from './../../../../core/services/navigation.service';
 import { LocalStorageService } from './../../../../shared/services/localStorage/localStorage.service';
 import { ValidationService } from '../../../../shared/services/validation/validation.service';
 import { Component, inject, signal, WritableSignal } from '@angular/core';
@@ -6,18 +7,16 @@ import {
     FormBuilder,
     FormControl,
     FormGroup,
-    ReactiveFormsModule,
     Validators,
 } from '@angular/forms';
-import { AuthService } from '../../services/auth.service';
-import { MatFormField, MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
-import { CommonModule } from '@angular/common';
-import { NavigationService } from '../../../../core/services/navigation.service';
 import { LoginRequest } from '../../models/loginRequest.model';
+import { AuthService } from '../../../../shared/services/authService/auth.service';
+import { LoaderService } from '../../../../shared/services/loaderService/loader.service';
+import { SharedImportsModule } from '../../../../shared/modules/sharedImports.module';
+
 @Component({
     selector: 'app-login-page',
-    imports: [MatInputModule, MatButtonModule, MatFormField, CommonModule, ReactiveFormsModule],
+    imports: [SharedImportsModule],
     templateUrl: './login.component.html',
     styleUrl: './login.component.scss',
 })
@@ -26,20 +25,30 @@ export class LoginPage {
     private readonly authService: AuthService = inject(AuthService);
     private readonly navigationService: NavigationService = inject(NavigationService);
     private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
+    private readonly loaderService: LoaderService = inject(LoaderService);
 
-    public readonly validationService: ValidationService = inject(ValidationService);
-    public readonly isCredentialsValid: WritableSignal<boolean> = signal(true);
+    validationService: ValidationService = inject(ValidationService);
+
+    error: WritableSignal<string[] | null> = signal(null);
+    isLoading: WritableSignal<boolean> = signal(false);
+
+    constructor() {
+        this.loaderService.connectToSignal(this.isLoading);
+    }
 
     private readonly profileForm = this.formBuilder.group({
         email: new FormControl('', [
             Validators.required,
-            Validators.pattern('^[^@\\s]+@inovatec+\\.(ca)$'),
+            Validators.pattern('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'),
         ]),
         password: new FormControl('', [Validators.required]),
     });
 
     submitForm(): void {
+        this.isLoading.set(true);
+
         if (!this.profileForm.value.email || !this.profileForm.value.password) {
+            this.isLoading.set(false);
             return;
         }
 
@@ -50,14 +59,17 @@ export class LoginPage {
 
         this.authService.login(loginRequest).subscribe({
             next: (response) => {
+                this.isLoading.set(false);
                 if (response?.success && response.data) {
-                    this.isCredentialsValid.set(true);
+                    this.error.set(null);
                     this.localStorageService.setUserCredentials(response.data);
-                    this.navigationService.redirectAfterLogin();
+                    this.navigationService.goToHome();
                 } else {
                     this.profileForm.get('password')?.reset();
-                    this.isCredentialsValid.set(false);
+                    this.error.set(response.errors);
+                    this.isLoading.set(false);
                 }
+
             },
         });
     }
@@ -76,5 +88,17 @@ export class LoginPage {
 
     goToHome(): void {
         this.navigationService.goToHome();
+    }
+
+    goToResetPassword(): void {
+        this.navigationService.goToResetPassword();
+    }
+
+    goToSignup(): void {
+        this.navigationService.goToSignup();
+    }
+
+    ngOnDestroy(): void {
+        this.loaderService.disconnect();
     }
 }

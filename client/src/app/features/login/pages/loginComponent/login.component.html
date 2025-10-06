@@ -11,7 +11,7 @@
             <h3 class="label-title">Login</h3>
         </div>
 
-        <mat-form-field class="form-field" appearance="fill">
+        <mat-form-field class="form-field" appearance="outline">
             <mat-label>Email</mat-label>
             <input matInput formControlName="email" type="email" />
             @if (email?.hasError('required')) {
@@ -21,26 +21,36 @@
             <mat-error class="text-danger">Invalid email format</mat-error>
             }
             @if (this.validationService.isPattern(email)) {
-            <mat-error class="text-danger">Email must be in format example@inovatec.ca</mat-error>
+            <mat-error class="text-danger">Invalid email format</mat-error>
             }
         </mat-form-field>
 
-        <mat-form-field class="form-field" appearance="fill">
-            <mat-label>Password</mat-label>
+        <mat-form-field class="form-field" appearance="outline">
+            <mat-label class="form-field-label">Password</mat-label>
             <input matInput formControlName="password" type="password" />
             @if (password?.hasError('required')) {
             <mat-error class="text-danger">Password is required</mat-error>
             }
         </mat-form-field>
 
-        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+        <div class="forgot-password-link">
+        <a (click)="goToResetPassword()">Forgot password?</a>
+        </div>
+
+        <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid">
             Login
         </button>
 
         <small>
-            @if (!this.isCredentialsValid()) {
-                <mat-error class="text-danger">Invalid credentials</mat-error>
+            @if (this.error() !== null) {
+                <mat-error class="text-danger">{{ this.error() }}</mat-error>
             }
         </small>
+
+
+        <div class="signup-link">
+            Don't have an account? <a (click)="goToSignup()">Signup</a>
+        </div>
+
     </form>
 </div>

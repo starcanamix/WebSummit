@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { unauthorizedGuard } from './core/guards/unauthorized.guard';
+import { roleGuard } from './core/guards/role.guard';
 
 export const routes: Routes = [
     {
@@ -17,7 +18,14 @@ export const routes: Routes = [
                         (m) => m.HomePageComponent
                     ),
             },
-
+            {
+                path: 'admin-dashboard',
+                loadComponent: () =>
+                    import("./features/adminDashboard/pages/adminDashboardComponent/adminDashboard.component").then(
+                        (m) => m.AdminDashboardComponent
+                    ),
+                canActivate: [roleGuard(["Admin"])]
+            },
             {
                 path: 'user/:id',
                 loadComponent: () =>
@@ -36,6 +44,20 @@ export const routes: Routes = [
         canActivate: [unauthorizedGuard],
     },
     {
+        path: 'forgot-password',
+        loadComponent: () =>
+            import('./features/passwordReset/forgotPassword/pages/forgotPassword/forgotPassword.component').then(
+                (m) => m.ForgotPasswordComponent
+            ),
+    },
+    {
+        path: 'reset-password',
+        loadComponent: () =>
+            import('./features/passwordReset/resetPassword/pages/resetPassword/resetPassword.component').then(
+                (m) => m.ResetPasswordComponent
+            ),
+    },
+    {
         path: 'error',
         loadComponent: () =>
             import('./shared/pages/error/error.component').then(
@@ -47,6 +69,13 @@ export const routes: Routes = [
         loadComponent: () =>
             import('./shared/pages/forbidden/forbidden.component').then(
                 (m) => m.ForbiddenComponent
+            ),
+    },
+    {
+        path: 'signup',
+        loadComponent: () =>
+            import('./features/signup/pages/signupComponent/signup.component').then(
+                (m) => m.SignupComponent
             ),
     },
 ];

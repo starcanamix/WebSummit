@@ -1,0 +1,42 @@
+IF EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = 'User')
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS 
+        WHERE TABLE_NAME = 'User' AND COLUMN_NAME = 'ApprovalStatus'
+    )
+    BEGIN
+        ALTER TABLE [dbo].[User] ADD ApprovalStatus INT NOT NULL;
+    END
+
+    IF NOT EXISTS (
+        SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS 
+        WHERE TABLE_NAME = 'User' AND COLUMN_NAME = 'ResetPasswordToken'
+    )
+    BEGIN
+        ALTER TABLE [dbo].[User] ADD ResetPasswordToken NVARCHAR(100) NULL;
+    END
+
+    IF NOT EXISTS (
+        SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS 
+        WHERE TABLE_NAME = 'User' AND COLUMN_NAME = 'ResetPasswordTokenExpiry'
+    )
+    BEGIN
+        ALTER TABLE [dbo].[User] ADD ResetPasswordTokenExpiry DATETIME NULL;
+    END
+
+    IF NOT EXISTS (
+        SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS 
+        WHERE TABLE_NAME = 'User' AND COLUMN_NAME = 'Role'
+    )
+    BEGIN
+        ALTER TABLE [dbo].[User] ADD Role NVARCHAR(50) NOT NULL;
+    END
+
+    IF NOT EXISTS (
+        SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS 
+        WHERE TABLE_NAME = 'User' AND COLUMN_NAME = 'ResetPasswordTokenUsed'
+    )
+    BEGIN
+        ALTER TABLE [dbo].[User] ADD ResetPasswordTokenUsed BIT NOT NULL;
+    END
+END

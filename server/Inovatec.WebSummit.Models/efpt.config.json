@@ -16,17 +16,22 @@
    "T4TemplatePath": null,
    "Tables": [
       {
+         "Name": "[dbo].[Chat]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ChatParticipants]",
+         "ObjectType": 0
+      },
+      {
          "Name": "[dbo].[FileStorage]",
          "ObjectType": 0
       },
       {
-         "ExcludedColumns": [
-            "ApprovalStatus",
-            "ResetPasswordToken",
-            "ResetPasswordTokenExpiry",
-            "Role",
-            "ResetPasswordTokenUsed"
-         ],
+         "Name": "[dbo].[Message]",
+         "ObjectType": 0
+      },
+      {
          "Name": "[dbo].[User]",
          "ObjectType": 0
       }

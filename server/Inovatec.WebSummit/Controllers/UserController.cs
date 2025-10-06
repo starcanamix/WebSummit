@@ -1,5 +1,9 @@
-﻿using Inovatec.WebSummit.Common.Services.UserService;
+﻿﻿using Inovatec.WebSummit.Common.Constants;
 using Inovatec.WebSummit.InterfacesUI;
+using Inovatec.WebSummit.Models.Entity;
+using Inovatec.WebSummit.Models.Enum;
+using Microsoft.AspNetCore.Authorization;
+﻿using Inovatec.WebSummit.Common.Services.UserService;
 using Inovatec.WebSummit.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
@@ -20,6 +24,20 @@ namespace Inovatec.WebSummit.Controllers
         {
             _userUI = userUI;
             _userService = userService;
+        }
+
+        [HttpGet("get-users")]
+        [Authorize(Roles = RolesConst.Admin)]
+        public async Task<IActionResult> GetUsers([FromQuery] string? firstName, [FromQuery] string? lastName, [FromQuery] string? email, [FromQuery] string? role, [FromQuery] string? sortBy, [FromQuery] bool? ascending, [FromQuery] int pageIndex = 1, int pageSize = 10)
+        {
+            return Ok(await _userUI.GetUsersAsync(firstName, lastName, email, role, pageIndex, pageSize, sortBy, ascending));
+        }
+
+        [HttpPut("{id}/approval")]
+        [Authorize(Roles = RolesConst.Admin)]
+        public async Task<IActionResult> UpdateApproval(int id, [FromBody] UpdateApprovalDto dto)
+        {
+            return Ok(await _userUI.UpdateApprovalAsync(id, (ApprovalStatus)dto.ApprovalStatus));
         }
 
         [HttpGet("{id}")]

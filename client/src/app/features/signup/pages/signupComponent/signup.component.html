@@ -1,0 +1,70 @@
+<div class="signup-container">
+    <form [formGroup]="form" (ngSubmit)="submitForm()" class="signup-form">
+        <div class="form-label">
+            <img
+                class="logo"
+                src="assets/images/company-logo.png"
+                alt="inovatec-logo"
+                (click)="goToHome()"
+                style="cursor: pointer"
+            />
+            <h3 class="label-title">Sign Up</h3>
+        </div>
+
+        <mat-form-field class="form-field" appearance="outline">
+            <mat-label>First Name</mat-label>
+            <input matInput formControlName="firstName" type="text" />
+            @if (validationService.isErrorVisible(firstName)) {
+            <mat-error class="text-danger">First name is required</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field class="form-field" appearance="outline">
+            <mat-label>Last Name</mat-label>
+            <input matInput formControlName="lastName" type="text" />
+            @if (validationService.isErrorVisible(lastName)) {
+            <mat-error class="text-danger">Last name is required</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field class="form-field" appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" type="email" />
+            @if (validationService.isRequired(email)) {
+            <mat-error class="text-danger">Email is required</mat-error>
+            } @if (validationService.isPattern(email)) {
+            <mat-error class="text-danger">Invalid email format</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field class="form-field" appearance="outline">
+            <mat-label>Password</mat-label>
+            <input matInput formControlName="password" type="password" />
+            @if (validationService.isErrorVisible(password)) {
+            <mat-error class="text-danger">Password is required</mat-error>
+            }
+        </mat-form-field>
+
+
+        <mat-form-field class="form-field" appearance="outline">
+            <mat-label>Confirm Password</mat-label>
+            <input matInput formControlName="confirmPassword" type="password" />
+
+            @if (form.errors?.['passwordMismatch'] && (confirmPassword?.touched || confirmPassword?.dirty)) {
+                <mat-error class="text-danger">Passwords do not match</mat-error>
+            }
+            @else if (validationService.isErrorVisible(confirmPassword)) {
+                <mat-error class="text-danger">Confirm password is required</mat-error>
+            }
+        </mat-form-field>
+
+
+        <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid">
+            Signup
+        </button>
+
+        <div class="signup-link">
+            Alredy have an accout? <a (click)="goToLogin()">Login</a>
+        </div>
+    </form>
+</div>

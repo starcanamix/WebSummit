@@ -1,0 +1,14 @@
+IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'Chat' AND TABLE_SCHEMA = 'dbo')
+BEGIN
+
+    CREATE TABLE [dbo].[Chat]
+    (
+        Id BIGINT IDENTITY(1,1) PRIMARY KEY,
+        [IsGroup] BIT NOT NULL,
+        [Name] NVARCHAR(255) NULL,
+        [AdminId] BIGINT NULL
+    );
+
+    ALTER TABLE [dbo].[Chat] ADD CONSTRAINT FK_Chat_User_AdminId FOREIGN KEY ([AdminId])
+    REFERENCES [dbo].[User] ([Id]);
+END

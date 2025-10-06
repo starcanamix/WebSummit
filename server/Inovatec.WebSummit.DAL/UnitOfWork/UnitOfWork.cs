@@ -32,28 +32,32 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
         /// <inheritdoc cref="IUnitOfWork.SaveChangesAsync"/>
         public async Task SaveChangesAsync()
         {
-            int userId = _userService.GetCurrentUserId();
-            foreach (var entry in _context.ChangeTracker.Entries())
+            long userId = _userService.GetCurrentUserId();
+            if (userId != -1)
             {
-                switch (entry.State)
+                foreach (var entry in _context.ChangeTracker.Entries())
                 {
-                    case EntityState.Added:
-                        if (entry.Metadata.FindProperty("CreatedOn") != null)
-                            entry.Property("CreatedOn").CurrentValue = DateTime.UtcNow;
-                        if (entry.Metadata.FindProperty("CreatedById") != null)
-                            entry.Property("CreatedById").CurrentValue = (long?)userId;
-                        break;
+                    switch (entry.State)
+                    {
+                        case EntityState.Added:
+                            if (entry.Metadata.FindProperty("CreatedOn") != null)
+                                entry.Property("CreatedOn").CurrentValue = DateTime.UtcNow;
+                            if (entry.Metadata.FindProperty("CreatedById") != null)
+                                entry.Property("CreatedById").CurrentValue = (long?)userId;
 
-                    case EntityState.Modified:
-                        if (entry.Metadata.FindProperty("ModifiedOn") != null)
-                            entry.Property("ModifiedOn").CurrentValue = DateTime.UtcNow;
-                        if (entry.Metadata.FindProperty("ModifiedById") != null)
-                            entry.Property("ModifiedById").CurrentValue = (long?)userId;
-                        break;
+                            break;
+
+                        case EntityState.Modified:
+                            if (entry.Metadata.FindProperty("ModifiedOn") != null)
+                                entry.Property("ModifiedOn").CurrentValue = DateTime.UtcNow;
+                            if (entry.Metadata.FindProperty("ModifiedById") != null)
+                                entry.Property("ModifiedById").CurrentValue = (long?)userId;
+                            break;
+                    }
                 }
-            }
 
-            await _context.SaveChangesAsync();
+                await _context.SaveChangesAsync();
+            }
         }
 
         /// <summary>

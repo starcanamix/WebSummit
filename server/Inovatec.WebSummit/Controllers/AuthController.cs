@@ -31,5 +31,30 @@ namespace Inovatec.WebSummit.Controllers
         {
             return Ok(await _authUI.LoginAsync(loginRequest.Email, loginRequest.Password));
         }
+
+        [HttpPost("signup")]
+        public async Task<IActionResult> Signup([FromBody] SignupRequest signupRequest)
+        {
+            return Ok(await _authUI.SignupAsync(signupRequest));
+        }
+
+        [HttpPost("request-reset")]
+        public async Task<IActionResult> RequestReset([FromBody] ForgotPasswordRequest request)
+        {
+            return Ok(await _authUI.RequestPasswordResetAsync(request.Email));
+        }
+
+        [HttpPost("confirm-reset")]
+        public async Task<IActionResult> ConfirmReset([FromBody] ResetPasswordRequest request)
+        {
+            return Ok(await _authUI.ConfirmPasswordResetAsync(request.Token, request.Password));
+        }
+
+        [HttpGet("validate-reset-token")]
+        public async Task<IActionResult> ValidateResetToken([FromQuery] string token)
+        {
+            return Ok(await _authUI.ValidateResetToken(token));
+        }
+
     }
 }

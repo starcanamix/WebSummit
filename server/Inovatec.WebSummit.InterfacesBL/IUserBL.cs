@@ -1,10 +1,13 @@
 ﻿using Inovatec.WebSummit.Models.Entity;
+using Inovatec.WebSummit.Models.Enum;
 using Inovatec.WebSummit.Models.ViewModels;
 
 namespace Inovatec.WebSummit.InterfacesBL
 {
     public interface IUserBL
     {
+        Task<PaginationResult<UserDto>> GetUsersAsync(string? firstName, string? lastName, string? email, string? role, int pageIndex, int pageSize, string? sortBy, bool? ascending);
+        public Task<bool> UpdateApprovalAsync(int id, ApprovalStatus approvalStatus);
         /// <summary>
         /// Retrieves the user profile by user ID.
         /// </summary>

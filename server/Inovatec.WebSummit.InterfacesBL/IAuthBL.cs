@@ -1,4 +1,6 @@
 ﻿using Inovatec.WebSummit.Models.Entity;
+using Inovatec.WebSummit.Models.Response.Auth;
+using Inovatec.WebSummit.Models.ViewModels;
 
 namespace Inovatec.WebSummit.InterfacesBL
 {
@@ -12,6 +14,10 @@ namespace Inovatec.WebSummit.InterfacesBL
         /// <returns>
         /// A <see cref="User"/> object if the credentials are valid; otherwise, <c>null</c>.
         /// </returns>
-        Task<User?> LoginAsync(string email, string password);
+        Task<ActionResultResponse<LoginResponse>> LoginAsync(string email, string password);
+        Task<ActionResultResponse<SignupResponse>> SignupAsync(User user);
+        Task<ActionResultResponse<string>> GenerateResetTokenAsync(string email);
+        Task<bool> ResetPasswordAsync(string token, string newPassword);
+        Task<bool> ValidateResetToken(string token);
     }
 }

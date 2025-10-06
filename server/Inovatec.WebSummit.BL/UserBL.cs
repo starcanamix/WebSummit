@@ -1,24 +1,62 @@
 ﻿using Inovatec.WebSummit.Common.Helper;
+using Inovatec.WebSummit.Common.Services.EmailService;
 using Inovatec.WebSummit.InterfacesBL;
 using Inovatec.WebSummit.InterfacesDAL.UnitOfWork;
 using Inovatec.WebSummit.Models.Entity;
+using Inovatec.WebSummit.Models.Enum;
 using Inovatec.WebSummit.Models.ViewModels;
 
 namespace Inovatec.WebSummit.BL
 {
-    public class UserBL : IUserBL
+    public class UserBL: IUserBL
     {
-        #region UnitOfWork services
+        #region Declaring Services
 
         private readonly IUnitOfWorkProvider _unitOfWorkProvider;
+        private readonly IEmailService _emailService;
 
         #endregion
 
-        public UserBL(IUnitOfWorkProvider unitOfWorkProvider)
+        public UserBL(IUnitOfWorkProvider unitOfWorkProvider, IEmailService emailService)
         {
             _unitOfWorkProvider = unitOfWorkProvider;
+            _emailService = emailService;
         }
 
+        public async Task<PaginationResult<UserDto>> GetUsersAsync(string? firstName, string? lastName, string? email, string? role, int pageIndex, int pageSize, string? sortBy, bool? ascending)
+        {
+            using (var uow = _unitOfWorkProvider.Begin())
+            { 
+                return await uow.UserDAL.GetUsersAsync(firstName, lastName, email, role, pageIndex, pageSize, sortBy, ascending);
+            }
+        }
+
+        public async Task<bool> UpdateApprovalAsync(int id, ApprovalStatus approvalStatus)
+        {
+            using (var uow = _unitOfWorkProvider.Begin())
+            {
+                var user = await uow.UserDAL.FindByIdAsync(id);
+
+                if (user == null)
+                    return false;
+
+                user.ApprovalStatus = (int)approvalStatus;
+                await uow.SaveChangesAsync();
+
+
+                var template = EmailTemplateHelper.LoadTemplate("StatusChangeTemplate.html");
+
+                var body = EmailTemplateHelper.ReplacePlaceholders(template, new Dictionary<string, string>
+                {
+                    { "Status", approvalStatus.ToString() }
+                });
+
+                await _emailService.SendEmailAsync(user.Email, "Account Status Changed", body);
+
+                return true;
+            }
+        }
+        
         /// <inheritdoc cref="IUserBL.GetUserProfile"
         public async Task<ActionResultResponse<User?>> GetUserProfile(int id)
         {

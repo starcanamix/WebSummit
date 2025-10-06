@@ -1,0 +1,132 @@
+<div class="dashboard-container">
+
+  <mat-card class="filter-card">
+    <mat-card-title>Filter Users</mat-card-title>
+    <mat-card-content>
+      <div class="filters">
+        <mat-form-field appearance="outline">
+          <mat-label>Search By First Name</mat-label>
+          <input matInput [(ngModel)]="firstNameFilter" (ngModelChange)="updateFirstNameFilter($event)" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Search By Last Name</mat-label>
+          <input matInput [(ngModel)]="lastNameFilter" (ngModelChange)="updateLastNameFilter($event)" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Search By Email</mat-label>
+          <input matInput [(ngModel)]="emailFilter" (ngModelChange)="updateEmailFilter($event)" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Search By Role</mat-label>
+          <mat-select [formControl]="roleControl" (selectionChange)="updateRoleFilter($event.value)">
+            <mat-option value="">All</mat-option>
+            <mat-option value="Admin">Admin</mat-option>
+            <mat-option value="User">User</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+        <button mat-flat-button color="primary" (click)="loadUsers()">
+            Apply
+        </button>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="table-wrapper" #tableWrapper>
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th (click)="sortByColumn('name')" class="sortable">Name
+            @if(sortBy() === 'name') {
+                <mat-icon>{{ ascending() ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
+            }
+          </th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th></th>
+          <th (click)="sortByColumn('createdAt')" class="sortable">Created On
+            @if(sortBy() === 'createdAt') {
+                <mat-icon>{{ ascending() ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
+            }
+          </th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody class="scroll-body" #scrollBody>
+        @for (user of users(); track user.id) {
+        <tr>
+          <td>{{ user.firstName }} {{ user.lastName }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.role }}</td>
+          <td>
+            @if(!user?.editingStatus()) {
+                <div class="status-cell">
+                <span [ngClass]="{
+                    'dissaproved': user.approvalStatus === 0,
+                    'approved': user.approvalStatus === 1,
+                    'pending': user.approvalStatus === 2,
+                }">
+                    {{ getStatusLabel(user.approvalStatus) }}
+                </span>
+            </div>
+            } @else {
+                <div class="status-edit">
+                    <mat-form-field class="status-select-wrapper" appearance="outline">
+                        <mat-select class="status-select" [(value)]="user.approvalStatus">
+                            <mat-option class="status-option" [value]="0">Disapproved</mat-option>
+                            <mat-option class="status-option" [value]="1">Approved</mat-option>
+                            <mat-option class="status-option" [value]="2">Pending</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            }
+
+          </td>
+          <td>
+            @if(user.role !== "Admin" && !user?.editingStatus()) {
+                    <mat-icon class="edit-icon" (click)="startEditingStatus(user)">edit</mat-icon>
+                }
+            @if(user?.editingStatus()) {
+                <div class="status-buttons">
+                    <button mat-icon-button color="warn" (click)="cancelEditingStatus(user)">
+                        <mat-icon class="status-icon">close</mat-icon>
+                    </button>
+                    <button mat-icon-button color="primary" (click)="confirmStatusChange(user)">
+                        <mat-icon class="status-icon">check</mat-icon>
+                    </button>
+                </div>
+            }
+          </td>
+          <td>{{ user.createdAt | date:'mediumDate' }}</td>
+          <td class="actions-cell">
+            <button mat-button color="warn" (click)="resetPassword(user.email)" [disabled]="isLoading()">Password Reset</button>
+          </td>
+        </tr>
+        }
+
+        @if (!isLoading() && users().length === 0) {
+            <tr>
+            <td colspan="6" class="no-data">No users found.</td>
+            </tr>
+        }
+      </tbody>
+    </table>
+
+     <div class="paginator-wrapper">
+      <mat-paginator
+        [length]="totalCount()"
+        [pageSize]="10"
+        [pageSizeOptions]="[5,10,25,100]"
+        [pageIndex]="pageIndex() - 1"
+        (page)="onPageChange($event)"
+        [disabled]="isLoading()"
+      >
+      </mat-paginator>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+<div class="popup-container">
+    <h2 mat-dialog-title>
+    {{ data.title }}
+    <button mat-icon-button color="primary" (click)="close()" style="float:right">
+        <mat-icon>close</mat-icon>
+    </button>
+    </h2>
+    <mat-dialog-content>
+    <p>{{ data.message }}</p>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+    <button color="primary" mat-button (click)="close()">Close</button>
+    </mat-dialog-actions>
+</div>
+
