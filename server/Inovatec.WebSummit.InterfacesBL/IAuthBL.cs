@@ -18,6 +18,6 @@ namespace Inovatec.WebSummit.InterfacesBL
         Task<ActionResultResponse<SignupResponse>> SignupAsync(User user);
         Task<ActionResultResponse<string>> GenerateResetTokenAsync(string email);
         Task<bool> ResetPasswordAsync(string token, string newPassword);
-        Task<bool> ValidateResetToken(string token);
+        Task<bool> ValidateResetTokenAsync(string token);
     }
 }

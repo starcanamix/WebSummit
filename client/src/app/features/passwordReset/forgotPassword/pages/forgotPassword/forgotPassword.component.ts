@@ -7,10 +7,15 @@ import { AuthService } from '../../../../../shared/services/authService/auth.ser
 import { LoaderService } from '../../../../../shared/services/loaderService/loader.service';
 import { SharedImportsModule } from '../../../../../shared/modules/sharedImports.module';
 import { PopupComponent } from '../../../../../shared/components/popupComponent/popup.component';
+import { TranslateService } from '../../../../../core/internationalization/translate.service';
+import { TranslateMenuComponent } from '../../../../../shared/components/translateMenu/translateMenu.component';
 
 @Component({
   selector: 'app-reset-password',
-  imports: [SharedImportsModule],
+  imports: [
+    SharedImportsModule,
+    TranslateMenuComponent,
+  ],
   templateUrl: './forgotPassword.component.html',
   styleUrl: './forgotPassword.component.scss'
 })
@@ -18,14 +23,15 @@ export class ForgotPasswordComponent {
     public fb: FormBuilder = inject(FormBuilder);
     public authService: AuthService = inject(AuthService);
     public dialog: MatDialog = inject(MatDialog);
-    public readonly validationService: ValidationService = inject(ValidationService)
+    public readonly validationService: ValidationService = inject(ValidationService);
+    public readonly translateService: TranslateService = inject(TranslateService);
     public readonly navigationService: NavigationService = inject(NavigationService);
     public loaderService: LoaderService = inject(LoaderService);
 
     isLoading: WritableSignal<boolean> = signal(false);
 
     public form = this.fb.group({
-       email: ['', [Validators.required,  Validators.pattern('^[^@\\s]+@inovatec+\\.(ca)$')]],
+       email: ['', [Validators.required,  Validators.pattern('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$')]],
     });
 
     constructor() {
@@ -39,12 +45,12 @@ export class ForgotPasswordComponent {
             this.authService.requestPasswordReset(this.form.value.email).subscribe((res) => {
                 const popupData = res.success
                 ? {
-                    title: "Email Sent",
+                    title: this.translateService.translate("emailSent"),
                     message: res.data,
                 }
                 : {
-                    title: "Request Denied",
-                    message: res.errors,
+                    title: this.translateService.translate("requestDenied"),
+                    message: res.errors.map(x => this.translateService.translate(x)),
                 }
 
                 this.dialog.open(PopupComponent, {

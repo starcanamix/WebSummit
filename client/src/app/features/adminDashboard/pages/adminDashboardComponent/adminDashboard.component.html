@@ -1,36 +1,36 @@
 <div class="dashboard-container">
 
   <mat-card class="filter-card">
-    <mat-card-title>Filter Users</mat-card-title>
+    <mat-card-title>{{"filterUsers" | transloco}}</mat-card-title>
     <mat-card-content>
       <div class="filters">
         <mat-form-field appearance="outline">
-          <mat-label>Search By First Name</mat-label>
+          <mat-label>{{"searchFName" | transloco}}</mat-label>
           <input matInput [(ngModel)]="firstNameFilter" (ngModelChange)="updateFirstNameFilter($event)" />
         </mat-form-field>
 
         <mat-form-field appearance="outline">
-          <mat-label>Search By Last Name</mat-label>
+          <mat-label>{{"searchLName" | transloco}}</mat-label>
           <input matInput [(ngModel)]="lastNameFilter" (ngModelChange)="updateLastNameFilter($event)" />
         </mat-form-field>
 
         <mat-form-field appearance="outline">
-          <mat-label>Search By Email</mat-label>
+          <mat-label>{{"searchEmail" | transloco}}</mat-label>
           <input matInput [(ngModel)]="emailFilter" (ngModelChange)="updateEmailFilter($event)" />
         </mat-form-field>
 
         <mat-form-field appearance="outline">
-          <mat-label>Search By Role</mat-label>
+          <mat-label>{{"searchRole" | transloco}}</mat-label>
           <mat-select [formControl]="roleControl" (selectionChange)="updateRoleFilter($event.value)">
-            <mat-option value="">All</mat-option>
-            <mat-option value="Admin">Admin</mat-option>
-            <mat-option value="User">User</mat-option>
+            <mat-option value="">{{"all" | transloco}}</mat-option>
+            <mat-option value="Admin">{{"admin" | transloco}}</mat-option>
+            <mat-option value="User">{{"user" | transloco}}</mat-option>
           </mat-select>
         </mat-form-field>
       </div>
 
         <button mat-flat-button color="primary" (click)="loadUsers()">
-            Apply
+            {{"apply" | transloco}}
         </button>
     </mat-card-content>
   </mat-card>
@@ -39,21 +39,21 @@
     <table class="users-table">
       <thead>
         <tr>
-          <th (click)="sortByColumn('name')" class="sortable">Name
+          <th (click)="sortByColumn('name')" class="sortable">{{"name" | transloco}}
             @if(sortBy() === 'name') {
                 <mat-icon>{{ ascending() ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
             }
           </th>
-          <th>Email</th>
-          <th>Role</th>
-          <th>Status</th>
+          <th>{{"email" | transloco}}</th>
+          <th>{{"role" | transloco}}</th>
+          <th>{{"status" | transloco}}</th>
           <th></th>
-          <th (click)="sortByColumn('createdAt')" class="sortable">Created On
+          <th (click)="sortByColumn('createdAt')" class="sortable">{{"createdOn" | transloco}}
             @if(sortBy() === 'createdAt') {
                 <mat-icon>{{ ascending() ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
             }
           </th>
-          <th>Actions</th>
+          <th>{{"actions" | transloco}}</th>
         </tr>
       </thead>
 
@@ -62,7 +62,7 @@
         <tr>
           <td>{{ user.firstName }} {{ user.lastName }}</td>
           <td>{{ user.email }}</td>
-          <td>{{ user.role }}</td>
+          <td>{{ user.role == "User" ? ("user" | transloco) :  ("admin" | transloco)}}</td>
           <td>
             @if(!user?.editingStatus()) {
                 <div class="status-cell">
@@ -71,16 +71,16 @@
                     'approved': user.approvalStatus === 1,
                     'pending': user.approvalStatus === 2,
                 }">
-                    {{ getStatusLabel(user.approvalStatus) }}
+                    {{ getStatusLabel(user.approvalStatus)}}
                 </span>
             </div>
             } @else {
                 <div class="status-edit">
                     <mat-form-field class="status-select-wrapper" appearance="outline">
                         <mat-select class="status-select" [(value)]="user.approvalStatus">
-                            <mat-option class="status-option" [value]="0">Disapproved</mat-option>
-                            <mat-option class="status-option" [value]="1">Approved</mat-option>
-                            <mat-option class="status-option" [value]="2">Pending</mat-option>
+                            <mat-option class="status-option" [value]="0">{{"Disapproved" | transloco}}</mat-option>
+                            <mat-option class="status-option" [value]="1">{{"Approved" | transloco}}</mat-option>
+                            <mat-option class="status-option" [value]="2">{{"Pending" | transloco}}</mat-option>
                         </mat-select>
                     </mat-form-field>
                 </div>
@@ -104,14 +104,14 @@
           </td>
           <td>{{ user.createdAt | date:'mediumDate' }}</td>
           <td class="actions-cell">
-            <button mat-button color="warn" (click)="resetPassword(user.email)" [disabled]="isLoading()">Password Reset</button>
+            <button mat-button color="warn" (click)="resetPassword(user.email)" [disabled]="isLoading()">{{"resetPass" | transloco}}</button>
           </td>
         </tr>
         }
 
         @if (!isLoading() && users().length === 0) {
             <tr>
-            <td colspan="6" class="no-data">No users found.</td>
+            <td colspan="6" class="no-data">{{"userNotFound" | transloco}}</td>
             </tr>
         }
       </tbody>

@@ -1,5 +1,4 @@
-﻿using Azure.Core;
-using Inovatec.WebSummit.Models.Request.Auth;
+﻿using Inovatec.WebSummit.Models.Request.Auth;
 using Inovatec.WebSummit.Models.Response.Auth;
 using Inovatec.WebSummit.Models.ViewModels;
 
@@ -22,6 +21,6 @@ namespace Inovatec.WebSummit.InterfacesUI
         Task<ActionResultResponse<string>> RequestPasswordResetAsync(string email);
         Task<ActionResultResponse<ResetPasswordResponse>> ConfirmPasswordResetAsync(string token, string newPassword);
 
-        Task<ActionResultResponse<bool>> ValidateResetToken(string token);
+        Task<ActionResultResponse<bool>> ValidateResetTokenAsync(string token);
     }
 }

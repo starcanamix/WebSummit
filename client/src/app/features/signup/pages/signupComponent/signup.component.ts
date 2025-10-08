@@ -13,10 +13,15 @@ import { MatDialog } from '@angular/material/dialog';
 import { LoaderService } from '../../../../shared/services/loaderService/loader.service';
 import { SharedImportsModule } from '../../../../shared/modules/sharedImports.module';
 import { PopupComponent } from '../../../../shared/components/popupComponent/popup.component';
+import { TranslateMenuComponent } from '../../../../shared/components/translateMenu/translateMenu.component';
+import { TranslateService } from '../../../../core/internationalization/translate.service';
 
 @Component({
     selector: 'app-signup',
-    imports: [SharedImportsModule],
+    imports: [
+        SharedImportsModule,
+        TranslateMenuComponent,
+    ],
     templateUrl: './signup.component.html',
     styleUrl: './signup.component.scss',
 })
@@ -27,6 +32,7 @@ export class SignupComponent {
     public readonly validationService = inject(ValidationService);
     public readonly dialog: MatDialog = inject(MatDialog);
     public loaderService: LoaderService = inject(LoaderService);
+    private readonly translateService: TranslateService = inject(TranslateService);
 
     isLoading: WritableSignal<boolean> = signal(false);
 
@@ -70,10 +76,11 @@ export class SignupComponent {
             next: (response) => {
                 if (response?.success) {
                     this.isLoading.set(false);
+                    const msg = response.data?.message || ""
                     this.dialog.open(PopupComponent, {
                         data: {
-                            title: 'Registration Succesfull',
-                            message: response.data?.message,
+                            title: this.translateService.translate("regSucc"),
+                            message: this.translateService.translate(msg),
                         }
                     }).afterClosed().subscribe(() => {
                     this.navigationService.goToLogin();
@@ -81,8 +88,8 @@ export class SignupComponent {
                 } else {
                     this.dialog.open(PopupComponent, {
                         data: {
-                            title: 'Registration Failed',
-                            message: response.errors,
+                            title: this.translateService.translate("regFail"),
+                            message: response.errors.map(x => this.translateService.translate(x)),
                         }
                     });
                 }
@@ -91,8 +98,8 @@ export class SignupComponent {
             error: (err) => {
                 this.dialog.open(PopupComponent, {
                         data: {
-                            title: 'Error',
-                            message: `Server error during registration`
+                            title: this.translateService.translate("error"),
+                            message: this.translateService.translate("serverError")
                         }
                     });
                     this.isLoading.set(false);

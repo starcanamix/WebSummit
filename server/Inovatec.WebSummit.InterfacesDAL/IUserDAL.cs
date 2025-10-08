@@ -11,7 +11,7 @@ namespace Inovatec.WebSummit.InterfacesDAL
         /// </summary>
         /// <param name="email">The email address of the user to retrieve.</param>
         /// <returns>A task that represents the asynchronous operation. The task result contains the <see cref="User"/> entity if found; otherwise, <c>null</c>.</returns>
-        Task<User?> GetUserByEmail(string email);
+        Task<User?> GetUserByEmailAsync(string email);
 
 
         /// <summary>
@@ -19,7 +19,7 @@ namespace Inovatec.WebSummit.InterfacesDAL
         /// </summary>
         /// <param name="email">The email address to check.</param>
         /// <returns>True if the user exists; otherwise, false.</returns>
-        Task<bool> EmailExists(string email);
+        Task<bool> EmailExistsAsync(string email);
 
 
 
@@ -49,12 +49,12 @@ namespace Inovatec.WebSummit.InterfacesDAL
         /// </summary>
         /// <param name="email">The id of the user to retrieve.</param>
         /// <returns>A task that represents the asynchronous operation. The task result contains the <see cref="User"/> entity if found; otherwise, <c>null</c>.</returns>
-        Task<User?> GetUserById(long id);
+        Task<User?> GetUserByIdAsync(long id);
 
         /// <summary>
         /// Retrieves a user profile from the database by user ID, including profile picture data if available.
         /// </summary>
         /// <param name="id">The ID of the user whose profile is being retrieved.</param>
-        Task<User?> GetUserProfile(int id);
+        Task<User?> GetUserProfileAsync(int id);
     }
 }

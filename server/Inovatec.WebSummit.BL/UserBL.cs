@@ -58,12 +58,12 @@ namespace Inovatec.WebSummit.BL
         }
         
         /// <inheritdoc cref="IUserBL.GetUserProfile"
-        public async Task<ActionResultResponse<User?>> GetUserProfile(int id)
+        public async Task<ActionResultResponse<User?>> GetUserProfileAsync(int id)
         {
             using (var unitOfWork = _unitOfWorkProvider.Begin())
             {
                 ActionResultResponse<User?> arr = new ActionResultResponse<User?>();
-                var user =  await unitOfWork.UserDAL.GetUserProfile(id);
+                var user =  await unitOfWork.UserDAL.GetUserProfileAsync(id);
                 if (user != null)
                 {
                     arr.Success = true;
@@ -80,7 +80,7 @@ namespace Inovatec.WebSummit.BL
         }
 
         /// <inheritdoc cref="IUserBL.UpdateProfile"
-        public async Task<ActionResultResponse<string>> UpdateProfile(UserProfileModel model)
+        public async Task<ActionResultResponse<string>> UpdateProfileAsync(UserProfileModel model)
         {
             using (var unitOfWork = _unitOfWorkProvider.Begin())
             {
@@ -107,28 +107,24 @@ namespace Inovatec.WebSummit.BL
 
                 ActionResultResponse<string> arr = new ActionResultResponse<string>();
                 arr.Success = true;
-                arr.Data = "Successfully updated profile.";
+                arr.Data = "updatedProfileSucc";
                 return arr;
 
             }
         }
 
         /// <inheritdoc cref="IUserBL.UploadProfilePicture"
-        public async Task<ActionResultResponse<string>> UploadProfilePicture(UploadProfilePictureModel model)
+        public async Task<ActionResultResponse<string>> UploadProfilePictureAsync(byte[] fileData, int userId, string mimeType)
         {
             using (var unitOfWork = _unitOfWorkProvider.Begin())
             {
                 
-                FileStorage? existingFile = await unitOfWork.FileStorageDAL.GetFileByType("User", model.UserId);
-
-                using var memoryStream = new MemoryStream();
-                await model.File.CopyToAsync(memoryStream);
-                byte[] fileData = memoryStream.ToArray();
+                FileStorage? existingFile = await unitOfWork.FileStorageDAL.GetFileByTypeAsync("User", userId);
 
                 if (existingFile != null) 
                 {
                     existingFile.ObjectData = fileData;
-                    existingFile.MimeType = model.MimeType;
+                    existingFile.MimeType = mimeType;
                     await unitOfWork.SaveChangesAsync();
                 }
                 else
@@ -136,15 +132,15 @@ namespace Inovatec.WebSummit.BL
                     FileStorage fileStorage = new FileStorage
                     {
                         ObjectType = "User",
-                        ObjectTypeId = model.UserId,
+                        ObjectTypeId = userId,
                         ObjectData = fileData,
-                        MimeType = model.MimeType,
+                        MimeType = mimeType,
                     };
 
-                    await unitOfWork.FileStorageDAL.AddFile(fileStorage);
+                    await unitOfWork.FileStorageDAL.AddFileAsync(fileStorage);
                     await unitOfWork.SaveChangesAsync();
                     User u = new User();
-                    u.Id = model.UserId;
+                    u.Id = userId;
                     u.ProfilePicture = fileStorage.Id;
 
                     unitOfWork.UserDAL.UpdateSpecificProperties(u,
@@ -155,18 +151,18 @@ namespace Inovatec.WebSummit.BL
 
                 ActionResultResponse<string> arr = new ActionResultResponse<string>();
                 arr.Success = true;
-                arr.Data = "Successfully uploaded picture.";
+                arr.Data = "updatedPictureSucc";
                 return arr;
             }
         }
 
         /// <inheritdoc cref="IUserBL.ChangePassword"
-        public async Task<ActionResultResponse<string>> ChangePassword(int userId, string currentPassword, string newPassword)
+        public async Task<ActionResultResponse<string>> ChangePasswordAsync(int userId, string currentPassword, string newPassword)
         {
             using (var unitOfWork = _unitOfWorkProvider.Begin())
             {
                 ActionResultResponse<string> arr = new ActionResultResponse<string>();
-                User? user = await unitOfWork.UserDAL.GetUserById(userId);
+                User? user = await unitOfWork.UserDAL.GetUserByIdAsync(userId);
                 if (user != null)
                 {
                     if (PasswordHelper.Verify(currentPassword, user.Password))
@@ -174,18 +170,18 @@ namespace Inovatec.WebSummit.BL
                         user.Password = PasswordHelper.EncryptPassword(newPassword);
                         await unitOfWork.SaveChangesAsync();
                         arr.Success = true;
-                        arr.Data = "Successfully changed password.";
+                        arr.Data = "succPass";
                     }
                     else
                     {
                         arr.Success = false;
-                        arr.Data = "Current password is not valid.";
+                        arr.Data = "passNoValid";
                     }
                 }
                 else
                 {
                     arr.Success = false;
-                    arr.Data = "User doesn't exist.";
+                    arr.Data = "userNotFound";
                 }
                 return arr;
             }

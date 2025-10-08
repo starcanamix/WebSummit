@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { TranslateService } from './core/internationalization/translate.service';
+import { DEFAULT_LANGUAGE } from './core/internationalization/translocoLangs';
 @Component({
     selector: 'app-root',
     imports: [RouterOutlet],
@@ -7,4 +9,8 @@ import { RouterOutlet } from '@angular/router';
     styleUrl: './app.css',
 })
 export class App {
+    private readonly translateService: TranslateService = inject(TranslateService);
+    constructor() {
+        this.translateService.changeLanguage(this.translateService.getLanguage() ?? DEFAULT_LANGUAGE);
+    }
 }

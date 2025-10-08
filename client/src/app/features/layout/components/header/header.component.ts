@@ -4,10 +4,15 @@ import { LocalStorageService } from '../../../../shared/services/localStorage/lo
 import { UserService } from '../../../../shared/services/userService/user.service';
 import { UserProfile } from '../../../../shared/models/userProfile.model';
 import { SharedImportsModule } from '../../../../shared/modules/sharedImports.module';
+import { AuthService } from '../../../../shared/services/authService/auth.service';
+import { TranslateMenuComponent } from '../../../../shared/components/translateMenu/translateMenu.component';
 
 @Component({
     selector: 'app-header',
-    imports: [SharedImportsModule],
+    imports: [
+        SharedImportsModule,
+        TranslateMenuComponent,
+    ],
     templateUrl: './header.component.html',
     styleUrl: './header.component.scss',
 })
@@ -15,6 +20,7 @@ export class HeaderComponent implements OnInit {
     private readonly navigationService: NavigationService = inject(NavigationService);
     private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
     private readonly userService: UserService = inject(UserService);
+    private readonly authService: AuthService = inject(AuthService);
 
     imageSrc = this.userService.imageSrc;
     isLoggedIn: Signal<boolean> = signal(this.localStorageService.isLoggedIn()).asReadonly();
@@ -37,7 +43,7 @@ export class HeaderComponent implements OnInit {
         this.navigationService.goToProfile();
     }
 
-    user!:UserProfile;
+    user!: UserProfile;
     ngOnInit(): void {
         this.userService.getUser(this.localStorageService.getUserId()).subscribe({
             next: (user: UserProfile) => {
@@ -48,7 +54,6 @@ export class HeaderComponent implements OnInit {
                 }
             },
             error: (err) => {
-                console.error('Error getting the user: ', err);
             },
         });
     }
@@ -61,5 +66,9 @@ export class HeaderComponent implements OnInit {
 
     goToAdminDashboard(): void {
         this.navigationService.gotToAdminDashboard();
+    }
+
+    getRole(): string | null | undefined {
+        return this.authService.getCurrentUser()?.role;
     }
 }

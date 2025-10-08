@@ -1,11 +1,9 @@
-﻿﻿using Inovatec.WebSummit.InterfacesBL;
+﻿using AutoMapper;
+using Inovatec.WebSummit.InterfacesBL;
 using Inovatec.WebSummit.InterfacesUI;
 using Inovatec.WebSummit.Models.Entity;
 using Inovatec.WebSummit.Models.Enum;
 using Inovatec.WebSummit.Models.ViewModels;
-using System.Globalization;
-﻿using AutoMapper;
-using Microsoft.AspNetCore.Http;
 
 namespace Inovatec.WebSummit.UI
 {
@@ -30,28 +28,31 @@ namespace Inovatec.WebSummit.UI
             return _userBL.UpdateApprovalAsync(id, approvalStatus);
         }
 
-        public async Task<ActionResultResponse<UserProfileModel>> GetUserProfile(int id)
+        public async Task<ActionResultResponse<UserProfileModel>> GetUserProfileAsync(int id)
         {
-            ActionResultResponse<User?> u = await _userBL.GetUserProfile(id);
+            ActionResultResponse<User?> u = await _userBL.GetUserProfileAsync(id);
             ActionResultResponse<UserProfileModel> arr = new ActionResultResponse<UserProfileModel>();
             arr.Success = u.Success;
             arr.Data = _mapper.Map<UserProfileModel>(u.Data);
             return arr;
         }
 
-        public Task<ActionResultResponse<string>> UpdateProfile(UserProfileModel model)
+        public Task<ActionResultResponse<string>> UpdateProfileAsync(UserProfileModel model)
         {
-            return _userBL.UpdateProfile(model);
+            return _userBL.UpdateProfileAsync(model);
         }
 
-        public Task<ActionResultResponse<string>> UploadProfilePicture(UploadProfilePictureModel model)
+        public async Task<ActionResultResponse<string>> UploadProfilePictureAsync(UploadProfilePictureModel model)
         {
-            return _userBL.UploadProfilePicture(model);
+            using var memoryStream = new MemoryStream();
+            await model.File.CopyToAsync(memoryStream);
+            byte[] fileData = memoryStream.ToArray();
+            return await _userBL.UploadProfilePictureAsync(fileData, model.UserId, model.MimeType);
         }
 
-        public Task<ActionResultResponse<string>> ChangePassword(int userId, string currentPassword, string newPassword)
+        public Task<ActionResultResponse<string>> ChangePasswordAsync(int userId, string currentPassword, string newPassword)
         {
-            return _userBL.ChangePassword(userId, currentPassword, newPassword);
+            return _userBL.ChangePasswordAsync(userId, currentPassword, newPassword);
         }
     }
 }

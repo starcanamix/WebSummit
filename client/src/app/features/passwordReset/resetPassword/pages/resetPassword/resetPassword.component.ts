@@ -1,11 +1,6 @@
 import { NavigationService } from '../../../../../core/services/navigation.service';
 import { Component, inject, signal, WritableSignal } from '@angular/core';
-import {
-    AbstractControl,
-    FormBuilder,
-    ValidationErrors,
-    Validators,
-} from '@angular/forms';
+import { AbstractControl, FormBuilder, ValidationErrors, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../../../shared/services/authService/auth.service';
 import { MatDialog } from '@angular/material/dialog';
@@ -13,10 +8,15 @@ import { LoaderService } from '../../../../../shared/services/loaderService/load
 import { PopupComponent } from '../../../../../shared/components/popupComponent/popup.component';
 import { ConfirmationDialogComponent } from '../../../../../shared/components/confirmationDialog/confirmationDialog.component';
 import { SharedImportsModule } from '../../../../../shared/modules/sharedImports.module';
+import { TranslateMenuComponent } from '../../../../../shared/components/translateMenu/translateMenu.component';
+import { TranslateService } from '../../../../../core/internationalization/translate.service';
 
 @Component({
     selector: 'app-reset-password.component',
-    imports: [SharedImportsModule],
+    imports: [
+        SharedImportsModule,
+        TranslateMenuComponent,
+    ],
     templateUrl: './resetPassword.component.html',
     styleUrl: './resetPassword.component.scss',
 })
@@ -27,6 +27,7 @@ export class ResetPasswordComponent {
     public authService: AuthService = inject(AuthService);
     public navigationService: NavigationService = inject(NavigationService);
     public loaderService: LoaderService = inject(LoaderService);
+    private readonly translateService: TranslateService = inject(TranslateService);
 
     isLoading: WritableSignal<boolean> = signal(false);
 
@@ -46,9 +47,8 @@ export class ResetPasswordComponent {
                         this.matDialog
                             .open(PopupComponent, {
                                 data: {
-                                    title: 'Invalid or Expired Link',
-                                    message:
-                                        'Your password reset link has expired or is invalid. Please make a new request.',
+                                    title: this.translateService.translate('expLink'),
+                                    message: this.translateService.translate('expLinkDesc'),
                                 },
                             })
                             .afterClosed()
@@ -61,9 +61,9 @@ export class ResetPasswordComponent {
                     this.matDialog
                         .open(PopupComponent, {
                             data: {
-                                title: 'Invalid or Expired Link',
+                                title: this.translateService.translate('expLink'),
                                 message:
-                                    'Your password reset link has expired or is invalid. Please make a new request.',
+                                    this.translateService.translate('expLinkDesc'),
                             },
                         })
                         .afterClosed()
@@ -97,8 +97,8 @@ export class ResetPasswordComponent {
                 this.matDialog
                     .open(PopupComponent, {
                         data: {
-                            title: 'Password Changed',
-                            message: `Your password has been changed succesfully.`,
+                            title: this.translateService.translate('passChanged'),
+                            message: this.translateService.translate('succPass'),
                         },
                     })
                     .afterClosed()
@@ -130,8 +130,8 @@ export class ResetPasswordComponent {
     cancelRequest() {
         const dialogRef = this.matDialog.open(ConfirmationDialogComponent, {
             data: {
-                title: 'Cancel Request',
-                message: `Are you sure you want to return back to Login?`,
+                title: this.translateService.translate('cancelReq'),
+                message: this.translateService.translate('sureReturn'),
             },
         });
 

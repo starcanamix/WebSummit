@@ -1,51 +1,51 @@
 .signup-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  width: 100%;
-  padding: 20px;
-  box-sizing: border-box;
-  background: linear-gradient(148deg, rgba(83, 181, 219, 1) 0%, rgba(162, 184, 169, 1) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    background: linear-gradient(148deg, rgba(83, 181, 219, 1) 0%, rgba(162, 184, 169, 1) 100%);
 }
 
 .signup-form {
-  box-shadow: rgba(0, 0, 0, 0.5) 0px 2px 15px;
-  background: #fff;
-  padding: 50px;
-  border-radius: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-width: 450px;
-  width: 100%;
-  box-sizing: border-box;
-  margin: auto;
-  transition: 0.8s;
+    box-shadow: rgba(0, 0, 0, 0.5) 0px 2px 15px;
+    background: #fff;
+    padding: 50px;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 450px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: auto;
+    transition: 0.8s;
 }
 
 .text-danger {
-  font-size: 12px;
-  white-space: nowrap;
-  font-weight: 500;
+    font-size: 12px;
+    white-space: nowrap;
+    font-weight: 500;
 }
 
 .form-label {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding-bottom: 20px;
-  gap: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 20px;
+    gap: 10px;
 }
 
 .logo {
-  width: 100%;
-  transition: 0.8s;
+    width: 100%;
+    transition: 0.8s;
 }
 
 button {
-  transition: 0.8s;
+    transition: 0.8s;
 }
 
 .label-title {
@@ -57,9 +57,9 @@ button {
 }
 
 .form-label h3 {
-  font-size: 30px;
-  font-weight: 400;
-  transition: 0.8s;
+    font-size: 30px;
+    font-weight: 400;
+    transition: 0.8s;
 }
 
 .signup-link {
@@ -81,42 +81,46 @@ button {
 }
 
 @media screen and (max-width: 480px) {
-  .signup-form {
-    width: 90%;
-    padding-inline: 20px;
-    padding-block: 40px;
-    gap: 14px;
-    transition: 0.8s;
-  }
+    .signup-form {
+        width: 90%;
+        padding-inline: 20px;
+        padding-block: 40px;
+        gap: 14px;
+        transition: 0.8s;
+    }
 
-  .label-title {
-    font-size: 32px;
-    transition: 0.8s;
-  }
+    .label-title {
+        font-size: 32px;
+        transition: 0.8s;
+    }
 
-  .form-label h3 {
-    font-size: 28px;
-    transition: 0.8s;
-  }
+    .form-label h3 {
+        font-size: 28px;
+        transition: 0.8s;
+    }
 
-  button {
-    font-size: 14px;
-    padding: 8px 16px;
-    transition: 0.8s;
-  }
+    button {
+        font-size: 14px;
+        padding: 8px 16px;
+        transition: 0.8s;
+    }
 }
 
 @media screen and (max-width: 350px) {
-  .signup-form {
-    padding-inline: 16px;
-    padding-block: 30px;
-    gap: 12px;
-    transition: 0.8s;
-  }
+    .signup-form {
+        padding-inline: 16px;
+        padding-block: 30px;
+        gap: 12px;
+        transition: 0.8s;
+    }
 
-  button {
-    font-size: 12px;
-    padding: 6px 12px;
-    transition: 0.8s;
-  }
+    button {
+        font-size: 12px;
+        padding: 6px 12px;
+        transition: 0.8s;
+    }
+}
+
+#translate {
+    align-self: center;
 }

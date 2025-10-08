@@ -1,5 +1,4 @@
-﻿using Inovatec.WebSummit.Common.Helper;
-using Inovatec.WebSummit.InterfacesDAL;
+﻿using Inovatec.WebSummit.InterfacesDAL;
 using Inovatec.WebSummit.Models.Entity;
 using Inovatec.WebSummit.Models.ViewModels;
 using Microsoft.EntityFrameworkCore;
@@ -8,20 +7,20 @@ namespace Inovatec.WebSummit.DAL
 {
     public class UserDAL : BaseDAL<User>, IUserDAL
     {
-        /// <inheritdoc cref="IUserDAL.GetUserByEmail(string)"/>
-        public async Task<User?> GetUserByEmail(string email)
+        /// <inheritdoc cref="IUserDAL.GetUserByEmailAsync(string)"/>
+        public async Task<User?> GetUserByEmailAsync(string email)
         {
             return await _dbSet.FirstOrDefaultAsync(x => x.Email == email);
         }
 
-        /// <inheritdoc cref="IUserDAL.GetUserById(long)"/>
-        public async Task<User?> GetUserById(long id)
+        /// <inheritdoc cref="IUserDAL.GetUserByIdAsync(long)"/>
+        public async Task<User?> GetUserByIdAsync(long id)
         {
             return await _dbSet.FirstOrDefaultAsync(x => x.Id == id);
         }
 
-        /// <inheritdoc cref="IUserDAL.GetUserProfile(int)"/>
-        public async Task<User?> GetUserProfile(int id)
+        /// <inheritdoc cref="IUserDAL.GetUserProfileAsync(int)"/>
+        public async Task<User?> GetUserProfileAsync(int id)
         {
             var user = await _context.Users
                 .Where(u => u.Id == id)
@@ -46,7 +45,7 @@ namespace Inovatec.WebSummit.DAL
             return user;
         }
 
-        public async Task<bool> EmailExists(string email)
+        public async Task<bool> EmailExistsAsync(string email)
         {
             return await _context.Users.AnyAsync(x => x.Email == email);
         }

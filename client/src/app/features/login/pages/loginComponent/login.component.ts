@@ -2,21 +2,20 @@ import { NavigationService } from './../../../../core/services/navigation.servic
 import { LocalStorageService } from './../../../../shared/services/localStorage/localStorage.service';
 import { ValidationService } from '../../../../shared/services/validation/validation.service';
 import { Component, inject, signal, WritableSignal } from '@angular/core';
-import {
-    AbstractControl,
-    FormBuilder,
-    FormControl,
-    FormGroup,
-    Validators,
-} from '@angular/forms';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { LoginRequest } from '../../models/loginRequest.model';
 import { AuthService } from '../../../../shared/services/authService/auth.service';
 import { LoaderService } from '../../../../shared/services/loaderService/loader.service';
 import { SharedImportsModule } from '../../../../shared/modules/sharedImports.module';
+import { TranslateMenuComponent } from '../../../../shared/components/translateMenu/translateMenu.component';
+import { TranslateService } from '../../../../core/internationalization/translate.service';
 
 @Component({
     selector: 'app-login-page',
-    imports: [SharedImportsModule],
+    imports: [
+        SharedImportsModule,
+        TranslateMenuComponent,
+    ],
     templateUrl: './login.component.html',
     styleUrl: './login.component.scss',
 })
@@ -26,9 +25,9 @@ export class LoginPage {
     private readonly navigationService: NavigationService = inject(NavigationService);
     private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
     private readonly loaderService: LoaderService = inject(LoaderService);
+    private readonly translateService: TranslateService = inject(TranslateService);
 
     validationService: ValidationService = inject(ValidationService);
-
     error: WritableSignal<string[] | null> = signal(null);
     isLoading: WritableSignal<boolean> = signal(false);
 
@@ -39,7 +38,7 @@ export class LoginPage {
     private readonly profileForm = this.formBuilder.group({
         email: new FormControl('', [
             Validators.required,
-            Validators.pattern('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'),
+            Validators.pattern('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+.[a-zA-Z]{2,}$'),
         ]),
         password: new FormControl('', [Validators.required]),
     });
@@ -63,13 +62,13 @@ export class LoginPage {
                 if (response?.success && response.data) {
                     this.error.set(null);
                     this.localStorageService.setUserCredentials(response.data);
-                    this.navigationService.goToHome();
+                    this.navigationService.redirectAfterLogin();
                 } else {
                     this.profileForm.get('password')?.reset();
+                    response.errors = response.errors.map(x => this.translateService.translate(x));
                     this.error.set(response.errors);
                     this.isLoading.set(false);
                 }
-
             },
         });
     }

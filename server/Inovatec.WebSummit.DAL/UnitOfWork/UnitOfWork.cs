@@ -55,9 +55,8 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
                             break;
                     }
                 }
-
-                await _context.SaveChangesAsync();
             }
+            await _context.SaveChangesAsync();
         }
 
         /// <summary>

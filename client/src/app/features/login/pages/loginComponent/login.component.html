@@ -8,37 +8,37 @@
                 (click)="goToHome()"
                 style="cursor: pointer;"
             />
-            <h3 class="label-title">Login</h3>
+            <h3 class="label-title">{{"login" | transloco}}</h3>
         </div>
 
         <mat-form-field class="form-field" appearance="outline">
-            <mat-label>Email</mat-label>
+            <mat-label>{{"email" | transloco}}</mat-label>
             <input matInput formControlName="email" type="email" />
             @if (email?.hasError('required')) {
-            <mat-error class="text-danger">Email is required</mat-error>
+            <mat-error class="text-danger">{{"emailReq" | transloco}}</mat-error>
             }
             @if (email?.hasError('email')) {
-            <mat-error class="text-danger">Invalid email format</mat-error>
+            <mat-error class="text-danger">{{"emailFormat" | transloco}}</mat-error>
             }
             @if (this.validationService.isPattern(email)) {
-            <mat-error class="text-danger">Invalid email format</mat-error>
+            <mat-error class="text-danger">{{"emailFormat" | transloco}}</mat-error>
             }
         </mat-form-field>
 
         <mat-form-field class="form-field" appearance="outline">
-            <mat-label class="form-field-label">Password</mat-label>
+            <mat-label class="form-field-label">{{"password" | transloco}}</mat-label>
             <input matInput formControlName="password" type="password" />
             @if (password?.hasError('required')) {
-            <mat-error class="text-danger">Password is required</mat-error>
+            <mat-error class="text-danger">{{"passReq" | transloco}}</mat-error>
             }
         </mat-form-field>
 
         <div class="forgot-password-link">
-        <a (click)="goToResetPassword()">Forgot password?</a>
+        <a (click)="goToResetPassword()">{{"forgotPass" | transloco}}?</a>
         </div>
 
         <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid">
-            Login
+            {{"login" | transloco}}
         </button>
 
         <small>
@@ -49,8 +49,10 @@
 
 
         <div class="signup-link">
-            Don't have an account? <a (click)="goToSignup()">Signup</a>
+            {{"noAcc" | transloco}} <a (click)="goToSignup()">{{"signup" | transloco}}</a>
         </div>
-
+        <div id="translate">
+            <app-translate-menu></app-translate-menu>
+        </div>
     </form>
 </div>

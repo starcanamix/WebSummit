@@ -12,6 +12,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { catchError, map, throwError } from 'rxjs';
 import { Response } from '../../models/response.model';
 import { ChangePasswordDTO } from '../../models/changePasswordDTO';
+import { TranslateService } from '../../../core/internationalization/translate.service';
 
 @Injectable({
     providedIn: 'root',
@@ -19,7 +20,7 @@ import { ChangePasswordDTO } from '../../models/changePasswordDTO';
 export class UserService {
     private readonly apiUrl = `${environment.API_URL}/user`;
     private readonly http: HttpClient = inject(HttpClient);
-
+    private readonly translateService: TranslateService = inject(TranslateService);
     getUsers(params: UserQueryParams): Observable<PaginationResult<User>> {
 
         let httpParams = new HttpParams();
@@ -56,8 +57,6 @@ export class UserService {
             httpParams = httpParams.set('pageSize', params.pageSize);
         }
 
-        console.log(httpParams);
-
         return this.http.get<PaginationResult<User>>(`${this.apiUrl}/get-users`, { params: httpParams });
     }
 
@@ -73,7 +72,7 @@ export class UserService {
                 const data = response.data;
 
                 if (!data) {
-                    throw new Error('No user data found in response.');
+                    throw new Error(this.translateService.translate("userNotFound"));
                 }
 
                 return new UserProfileDTO(

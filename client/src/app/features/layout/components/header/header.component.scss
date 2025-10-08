@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@include mat.core();
 
 #logo {
     width: 150px;
@@ -22,6 +23,7 @@ header {
     border-radius: 50%;
     width: 40px;
     height: 40px;
+    border: 1px solid black;
 }
 
 #leftside,
@@ -29,7 +31,7 @@ header {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 20px;
+    gap: 15px;
 }
 #menu {
     display: flex;
@@ -74,7 +76,7 @@ header {
 
 #rightside {
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
     align-items: center;
 }
 
@@ -102,10 +104,10 @@ header {
     transform: translateX(-100%);
     transition: 2s;
     align-items: center;
-    gap:5px;
+    gap: 5px;
 }
 
-#sideMenu #pfp{
+#sideMenu #pfp {
     width: 100px;
     height: 100px;
 }
@@ -116,7 +118,7 @@ header {
     font-size: 18px;
 }
 
-#sideMenu button{
+#sideMenu button {
     text-align: center;
     align-self: center;
 }
@@ -145,28 +147,29 @@ header {
         display: none;
         transition: 2s;
     }
-    #sideMenu{
+    #sideMenu {
         display: flex;
         transition: 2s;
     }
-    header{
+    header {
         justify-content: space-between;
     }
 }
 
-.details{
+.details {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap:3px;
+    gap: 3px;
     padding-bottom: 10px;
+    margin-top: 5px;
 }
 
-#lastItem{
+#lastItem {
     position: absolute;
     bottom: 70px;
     z-index: 91;
     left: 5px;
-    width:95%;
+    width: 95%;
 }

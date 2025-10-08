@@ -1,9 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { NavigationService } from '../../../core/services/navigation.service';
+import { SharedImportsModule } from '../../modules/sharedImports.module';
 
 @Component({
     selector: 'app-forbidden',
-    imports: [],
+    imports: [
+        SharedImportsModule,
+    ],
     templateUrl: './forbidden.component.html',
     styleUrl: './forbidden.component.scss',
 })

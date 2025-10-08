@@ -7,10 +7,12 @@ import { NavigationService } from '../../../core/services/navigation.service';
 import { AuthService } from '../../services/authService/auth.service';
 
 @Component({
-  selector: 'app-popup',
-  imports: [SharedImportsModule],
-  templateUrl: './popup.component.html',
-  styleUrl: './popup.component.scss'
+    selector: 'app-popup',
+    imports: [
+        SharedImportsModule,
+    ],
+    templateUrl: './popup.component.html',
+    styleUrl: './popup.component.scss',
 })
 export class PopupComponent {
     private dialogRef: MatDialogRef<PopupComponent> = inject(MatDialogRef<PopupComponent>);
@@ -19,15 +21,20 @@ export class PopupComponent {
     public fb: FormBuilder = inject(FormBuilder);
     public authService: AuthService = inject(AuthService);
     public dialog: MatDialog = inject(MatDialog);
-    public readonly validationService: ValidationService = inject(ValidationService)
+    public readonly validationService: ValidationService = inject(ValidationService);
     public readonly navigationService: NavigationService = inject(NavigationService);
 
     public form = this.fb.group({
-       email: ['', [Validators.required,  Validators.pattern('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$')]],
+        email: [
+            '',
+            [
+                Validators.required,
+                Validators.pattern('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+.[a-zA-Z]{2,}$'),
+            ],
+        ],
     });
 
     close() {
-    this.dialogRef.close();
-  }
-
+        this.dialogRef.close();
+    }
 }

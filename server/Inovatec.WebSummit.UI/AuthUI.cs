@@ -73,9 +73,9 @@ namespace Inovatec.WebSummit.UI
             };
         }
 
-        public async Task<ActionResultResponse<bool>> ValidateResetToken(string token)
+        public async Task<ActionResultResponse<bool>> ValidateResetTokenAsync(string token)
         {
-           var success =  await _authBL.ValidateResetToken(token);
+           var success =  await _authBL.ValidateResetTokenAsync(token);
 
             if (!success)
             {

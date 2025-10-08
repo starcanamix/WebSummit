@@ -3,10 +3,12 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { SharedImportsModule } from '../../modules/sharedImports.module';
 
 @Component({
-  selector: 'app-confirmation-dialog',
-  imports: [SharedImportsModule],
-  templateUrl: './confirmationDialog.component.html',
-  styleUrl: './confirmationDialog.component.scss'
+    selector: 'app-confirmation-dialog',
+    imports: [
+        SharedImportsModule,
+    ],
+    templateUrl: './confirmationDialog.component.html',
+    styleUrl: './confirmationDialog.component.scss',
 })
 export class ConfirmationDialogComponent {
     public dialogRef: MatDialogRef<ConfirmationDialogComponent> = inject(MatDialogRef);
@@ -19,5 +21,4 @@ export class ConfirmationDialogComponent {
     onNoClick(): void {
         this.dialogRef.close(false);
     }
-
 }

@@ -8,63 +8,66 @@
                 (click)="goToHome()"
                 style="cursor: pointer"
             />
-            <h3 class="label-title">Sign Up</h3>
+            <h3 class="label-title">{{"signup" | transloco}}</h3>
         </div>
 
         <mat-form-field class="form-field" appearance="outline">
-            <mat-label>First Name</mat-label>
+            <mat-label>{{"firstName" | transloco}}</mat-label>
             <input matInput formControlName="firstName" type="text" />
             @if (validationService.isErrorVisible(firstName)) {
-            <mat-error class="text-danger">First name is required</mat-error>
+            <mat-error class="text-danger">{{"firstNameReq" | transloco}}</mat-error>
             }
         </mat-form-field>
 
         <mat-form-field class="form-field" appearance="outline">
-            <mat-label>Last Name</mat-label>
+            <mat-label>{{"lastName" | transloco}}</mat-label>
             <input matInput formControlName="lastName" type="text" />
             @if (validationService.isErrorVisible(lastName)) {
-            <mat-error class="text-danger">Last name is required</mat-error>
+            <mat-error class="text-danger">{{"lastNameReq" | transloco}}</mat-error>
             }
         </mat-form-field>
 
         <mat-form-field class="form-field" appearance="outline">
-            <mat-label>Email</mat-label>
+            <mat-label>{{"email" | transloco}}</mat-label>
             <input matInput formControlName="email" type="email" />
             @if (validationService.isRequired(email)) {
-            <mat-error class="text-danger">Email is required</mat-error>
+            <mat-error class="text-danger">{{"emailReq" | transloco}}</mat-error>
             } @if (validationService.isPattern(email)) {
-            <mat-error class="text-danger">Invalid email format</mat-error>
+            <mat-error class="text-danger">{{"emailFormat" | transloco}}</mat-error>
             }
         </mat-form-field>
 
         <mat-form-field class="form-field" appearance="outline">
-            <mat-label>Password</mat-label>
+            <mat-label>{{"password" | transloco}}</mat-label>
             <input matInput formControlName="password" type="password" />
             @if (validationService.isErrorVisible(password)) {
-            <mat-error class="text-danger">Password is required</mat-error>
+            <mat-error class="text-danger">{{"passReq" | transloco}}</mat-error>
             }
         </mat-form-field>
 
 
         <mat-form-field class="form-field" appearance="outline">
-            <mat-label>Confirm Password</mat-label>
+            <mat-label>{{"confPass" | transloco}}</mat-label>
             <input matInput formControlName="confirmPassword" type="password" />
 
             @if (form.errors?.['passwordMismatch'] && (confirmPassword?.touched || confirmPassword?.dirty)) {
-                <mat-error class="text-danger">Passwords do not match</mat-error>
+                <mat-error class="text-danger">{{"passNoMatch" | transloco}}</mat-error>
             }
             @else if (validationService.isErrorVisible(confirmPassword)) {
-                <mat-error class="text-danger">Confirm password is required</mat-error>
+                <mat-error class="text-danger">{{"confPassReq" | transloco}}</mat-error>
             }
         </mat-form-field>
 
 
         <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid">
-            Signup
+            {{"signup" | transloco}}
         </button>
 
         <div class="signup-link">
-            Alredy have an accout? <a (click)="goToLogin()">Login</a>
+            {{"yesAcc" | transloco}} <a (click)="goToLogin()">{{"login" | transloco}}</a>
+        </div>
+        <div id="translate">
+            <app-translate-menu></app-translate-menu>
         </div>
     </form>
 </div>

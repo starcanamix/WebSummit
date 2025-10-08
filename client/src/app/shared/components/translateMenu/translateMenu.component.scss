@@ -1,0 +1,38 @@
+.header-select-scope {
+    ::ng-deep .mat-mdc-select-trigger {
+        font-size: 12px;
+        font-weight: 500;
+        width: 20px;
+        padding: 0px;
+    }
+
+    ::ng-deep .mdc-text-field {
+        padding: 0px;
+        max-height: 25px;
+    }
+
+    ::ng-deep .mdc-text-field .mat-mdc-form-field-infix {
+        padding: 0px 0px;
+        padding-top: 0px;
+        padding-bottom: 0px;
+        max-height: 25px;
+        display: flex;
+    }
+
+    ::ng-deep .mat-mdc-select-value {
+        width: 10px;
+        margin-left: 33px;
+        padding-right: 20px;
+    }
+}
+#lang {
+    max-width: 80px;
+    margin-bottom: -15px;
+    margin-top: 5px;
+}
+
+#langIcon {
+    margin-right: 0px;
+    z-index: 10;
+    position: absolute;
+}

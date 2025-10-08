@@ -1,13 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { SharedImportsModule } from '../../../../shared/modules/sharedImports.module';
+import { TranslateService } from '../../../../core/internationalization/translate.service';
 
 @Component({
     selector: 'app-homePage.component',
-    imports: [SharedImportsModule],
+    imports: [
+        SharedImportsModule,
+    ],
     templateUrl: './homePage.component.html',
     styleUrl: './homePage.component.scss',
 })
 export class HomePageComponent {
+    private readonly translateService: TranslateService = inject(TranslateService);
+
     scrollToSection() {
         const element = document.getElementById('agenda');
         if (element) {

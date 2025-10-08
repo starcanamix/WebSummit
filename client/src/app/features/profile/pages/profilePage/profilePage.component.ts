@@ -15,10 +15,16 @@ import { ValidationService } from '../../../../shared/services/validation/valida
 import { UserProfileDTO } from '../../../../shared/models/UserProfileDTO';
 import { Response } from '../../../../shared/models/response.model';
 import { SharedImportsModule } from '../../../../shared/modules/sharedImports.module';
+import { MatDialog } from '@angular/material/dialog';
+import { TranslateService } from '../../../../core/internationalization/translate.service';
+import { PopupComponent } from '../../../../shared/components/popupComponent/popup.component';
+import { NavigationService } from '../../../../core/services/navigation.service';
 
 @Component({
     selector: 'app-profilePage',
-    imports: [SharedImportsModule],
+    imports: [
+        SharedImportsModule,
+    ],
     templateUrl: './profilePage.component.html',
     styleUrls: ['./profilePage.component.scss'],
 })
@@ -28,7 +34,9 @@ export class ProfilePageComponent implements OnInit {
     private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
     private readonly formBuilder: FormBuilder = inject(FormBuilder);
     public readonly validationService: ValidationService = inject(ValidationService);
-
+    public dialog: MatDialog = inject(MatDialog);
+    private readonly translateService: TranslateService = inject(TranslateService);
+    private readonly navigationService: NavigationService = inject(NavigationService);
     isLoggedIn: Signal<boolean> = signal(this.localStorageService.isLoggedIn()).asReadonly();
     editMode: WritableSignal<boolean> = signal(false);
     pictureMode: WritableSignal<boolean> = signal(false);
@@ -72,6 +80,18 @@ export class ProfilePageComponent implements OnInit {
                 },
                 error: (err) => {
                     this.notFound.set(true);
+                    const popupData = {
+                        title: this.translateService.translate('profile'),
+                        message: this.translateService.translate('userNotFound'),
+                    };
+                    this.dialog
+                        .open(PopupComponent, {
+                            data: popupData,
+                        })
+                        .afterClosed()
+                        .subscribe(() => {
+                            this.navigationService.goToHome();
+                        });
                 },
             });
         });
@@ -111,6 +131,19 @@ export class ProfilePageComponent implements OnInit {
                     this.editMode.set(false);
                     this.getUser();
                 }
+                const popupData = response.success
+                    ? {
+                          title: this.translateService.translate('profile'),
+                          message: this.translateService.translate(response.data!),
+                      }
+                    : {
+                          title: this.translateService.translate('error'),
+                          message: this.translateService.translate(response.data!),
+                      };
+
+                this.dialog.open(PopupComponent, {
+                    data: popupData,
+                });
             },
             error: () => {},
         });
@@ -154,6 +187,19 @@ export class ProfilePageComponent implements OnInit {
                     this.getUser();
                     this.changePictureMode();
                 }
+                const popupData = response.success
+                    ? {
+                          title: this.translateService.translate('profile'),
+                          message: this.translateService.translate(response.data!),
+                      }
+                    : {
+                          title: this.translateService.translate('error'),
+                          message: this.translateService.translate(response.data!),
+                      };
+
+                this.dialog.open(PopupComponent, {
+                    data: popupData,
+                });
             },
             error: () => {},
         });
@@ -209,6 +255,19 @@ export class ProfilePageComponent implements OnInit {
             this.userService.changePassword(data).subscribe({
                 next: (response: Response<string>) => {
                     if (response.success) this.changePassMode();
+                    const popupData = response.success
+                        ? {
+                              title: this.translateService.translate('passChanged'),
+                              message: this.translateService.translate(response.data!),
+                          }
+                        : {
+                              title: this.translateService.translate('error'),
+                              message: this.translateService.translate(response.data!),
+                          };
+
+                    this.dialog.open(PopupComponent, {
+                        data: popupData,
+                    });
                 },
                 error: () => {},
             });

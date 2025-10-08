@@ -20,6 +20,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     return next(authReq).pipe(
         catchError((error) => {
             if (error.status === 401) {
+                localStorageService.logout();
                 navigationService.goToLoginWithReturnUrl();
             } else if (error.status === 403) {
                 navigationService.goToForbidden();
@@ -28,7 +29,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
             }
 
             return throwError(() => error);
-        }),
+        })
     );
 };
-

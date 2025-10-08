@@ -19,7 +19,6 @@ export class LocalStorageService {
         return false;
     }
 
-
     logout(): void {
         localStorage.removeItem(LocalStorageConstants.jwt);
     }
@@ -34,5 +33,13 @@ export class LocalStorageService {
             const decoded: any = jwtDecode(token);
             return decoded.nameid;
         } else return 0;
+    }
+
+    changeLanguage(lang: string): void {
+        localStorage.setItem('lang', lang);
+    }
+
+    getLanguage(): string | null {
+        return localStorage.getItem('lang');
     }
 }

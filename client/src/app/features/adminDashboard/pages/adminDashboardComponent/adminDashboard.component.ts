@@ -11,11 +11,12 @@ import { MatDialog } from '@angular/material/dialog';
 import { LoaderService } from '../../../../shared/services/loaderService/loader.service';
 import { SharedImportsModule } from '../../../../shared/modules/sharedImports.module';
 import { ConfirmationDialogComponent } from '../../../../shared/components/confirmationDialog/confirmationDialog.component';
+import { TranslateService } from '../../../../core/internationalization/translate.service';
 
 @Component({
     selector: 'app-admin-dashboard.component',
     imports: [
-       SharedImportsModule
+        SharedImportsModule,
     ],
     templateUrl: './adminDashboard.component.html',
     styleUrl: './adminDashboard.component.scss',
@@ -42,13 +43,22 @@ export class AdminDashboardComponent {
     public isLoading: WritableSignal<boolean> = signal<boolean>(false);
 
     public roleControl = new FormControl('');
+    private readonly translateService: TranslateService = inject(TranslateService);
 
     constructor() {
         this.loaderService.connectToSignal(this.isLoading);
     }
-
+    statusLabels: { [key: number]: string } = {};
     ngOnInit(): void {
-        this.loadUsers();
+        this.translateService.languageChanges$.subscribe((lang) => {
+            this.statusLabels = {
+                0: this.translateService.translate('Disapproved'),
+                1: this.translateService.translate('Approved'),
+                2: this.translateService.translate('Pending'),
+            };
+
+            this.loadUsers();
+        });
     }
 
     loadUsers(): void {
@@ -69,14 +79,20 @@ export class AdminDashboardComponent {
             next: (res) => {
                 this.users.set(
                     res.items.map((u) => {
-                        return { ...u, initialApprovalStatus: u.approvalStatus, editingStatus: signal<boolean>(false)};
+                        return {
+                            ...u,
+                            initialApprovalStatus: u.approvalStatus,
+                            editingStatus: signal<boolean>(false),
+                        };
                     })
                 );
                 this.totalCount.set(res.count);
                 this.isLoading.set(false);
             },
             error: () => {
-                this.snackBar.open('Error in loading users', 'Close', { duration: 3000 });
+                this.snackBar.open(this.translateService.translate('userLoadError'), 'Close', {
+                    duration: 3000,
+                });
                 this.isLoading.set(false);
             },
         });
@@ -111,8 +127,8 @@ export class AdminDashboardComponent {
     resetPassword(email: string): void {
         const dialogRef = this.matDialog.open(ConfirmationDialogComponent, {
             data: {
-                title: 'Confirm Action',
-                message: `Are you sure you want to send a password reset link to ${email}?`,
+                title: this.translateService.translate('confAction'),
+                message: `${this.translateService.translate('sendLink')} ${email}?`,
             },
         });
 
@@ -120,16 +136,24 @@ export class AdminDashboardComponent {
             if (result) {
                 this.authService.requestPasswordReset(email).subscribe({
                     next: () => {
-                        this.snackBar.open('Reset link sent successfully', 'Close', {
-                            duration: 3000,
-                            panelClass: ['snackbar-success'],
-                        });
+                        this.snackBar.open(
+                            this.translateService.translate('sentResetLinkSucc'),
+                            'Close',
+                            {
+                                duration: 3000,
+                                panelClass: ['snackbar-success'],
+                            }
+                        );
                     },
                     error: () => {
-                        this.snackBar.open('Failed to send reset link', 'Close', {
-                            duration: 3000,
-                            panelClass: ['snackbar-error'],
-                        });
+                        this.snackBar.open(
+                            this.translateService.translate('sentResetLinkFail'),
+                            'Close',
+                            {
+                                duration: 3000,
+                                panelClass: ['snackbar-error'],
+                            }
+                        );
                     },
                 });
 
@@ -157,16 +181,7 @@ export class AdminDashboardComponent {
     }
 
     getStatusLabel(status: number): string {
-        switch (status) {
-            case 0:
-                return 'Disapproved';
-            case 1:
-                return 'Approved';
-            case 2:
-                return 'Pending';
-            default:
-                return '';
-        }
+        return this.statusLabels[status] || '';
     }
 
     startEditingStatus(user: User): void {
@@ -186,13 +201,19 @@ export class AdminDashboardComponent {
                 user.editingStatus?.set(false);
                 user.initialApprovalStatus = newStatus;
                 this.snackBar.open(
-                    `User status updated to ${this.getStatusLabel(newStatus)}`,
+                    `${this.translateService.translate('userStatusUpdated')} ${this.getStatusLabel(
+                        newStatus
+                    )}`,
                     'Close',
                     { duration: 3000 }
                 );
             },
             error: () => {
-                this.snackBar.open('Failed to update status', 'Close', { duration: 3000 });
+                this.snackBar.open(
+                    this.translateService.translate('userStatusUpdateFailed'),
+                    'Close',
+                    { duration: 3000 }
+                );
             },
         });
     }

@@ -30,7 +30,7 @@ namespace Inovatec.WebSummit.BL
         {
             using (var unitOfWork = _unitOfWorkProvider.Begin())
             {
-                var user = await unitOfWork.UserDAL.GetUserByEmail(email);
+                var user = await unitOfWork.UserDAL.GetUserByEmailAsync(email);
 
                 if (user == null)
                 {
@@ -39,7 +39,7 @@ namespace Inovatec.WebSummit.BL
                         Success = false,
                         Errors = new List<string>()
                         {
-                            "Invalid credentials"
+                            "invalidCredentials"
                         }
                     };
                 }
@@ -51,7 +51,7 @@ namespace Inovatec.WebSummit.BL
                         Success = false,
                         Errors = new List<string>()
                     {
-                        "Your account is not approved."
+                        "accNotApproved"
                     }
                     };
 
@@ -67,7 +67,7 @@ namespace Inovatec.WebSummit.BL
                         Success = false,
                         Errors = new List<string>()
                         {
-                            "Invalid credentials"
+                            "invalidCredentials"
                         }
                     };
                 }
@@ -87,7 +87,7 @@ namespace Inovatec.WebSummit.BL
         {
             using (var unitOfWork = _unitOfWorkProvider.Begin())
             {
-                bool existingUser = await unitOfWork.UserDAL.EmailExists(user.Email);
+                bool existingUser = await unitOfWork.UserDAL.EmailExistsAsync(user.Email);
                 if (existingUser)
                 {
                     return new ActionResultResponse<SignupResponse>
@@ -95,7 +95,7 @@ namespace Inovatec.WebSummit.BL
                         Success = false,
                         Errors = new List<string>()
                         {
-                            "User with this email is already registered."
+                            "emailExists"
                         }
                     };
                 }
@@ -109,7 +109,7 @@ namespace Inovatec.WebSummit.BL
                 await unitOfWork.UserDAL.InsertAsync(user);
                 await unitOfWork.SaveChangesAsync();
 
-                var insertedUser = await unitOfWork.UserDAL.GetUserByEmail(user.Email);
+                var insertedUser = await unitOfWork.UserDAL.GetUserByEmailAsync(user.Email);
                 if(insertedUser == null)
                 {
                     return new ActionResultResponse<SignupResponse>
@@ -117,7 +117,7 @@ namespace Inovatec.WebSummit.BL
                         Success = false,
                         Errors = new List<string>()
                         {
-                            "Server error: Failed to add user."
+                            "failedToAdd"
                         }
                     };
                 }
@@ -127,7 +127,7 @@ namespace Inovatec.WebSummit.BL
                     Success = true,
                     Data = new SignupResponse
                     {
-                        Message = "Thank you for registering, your credentials have been saved. We’ll notify you via email once an administrator approves your access."
+                        Message = "afterReg"
                     }
                 };
             }
@@ -137,7 +137,7 @@ namespace Inovatec.WebSummit.BL
         {
             using(var uow = _unitOfWorkProvider.Begin())
             {
-                var user = await uow.UserDAL.GetUserByEmail(email);
+                var user = await uow.UserDAL.GetUserByEmailAsync(email);
                 if (user == null)
                 {
                     return new ActionResultResponse<string>
@@ -145,7 +145,7 @@ namespace Inovatec.WebSummit.BL
                         Success = false,
                         Errors = new List<string>()
                         {
-                            "No users registered with this email."
+                            "noUserReg"
                         }
                     };
                 }
@@ -170,7 +170,7 @@ namespace Inovatec.WebSummit.BL
                 return new ActionResultResponse<string>
                 {
                     Success = true,
-                    Data = "Thanks! If your email is registered, we will send you an email for resetting the password."
+                    Data = "passResetMail"
                 };
             }
         }
@@ -191,7 +191,7 @@ namespace Inovatec.WebSummit.BL
             }
         }
 
-        public async Task<bool> ValidateResetToken(string token)
+        public async Task<bool> ValidateResetTokenAsync(string token)
         {
             using(var uow = _unitOfWorkProvider.Begin())
             {

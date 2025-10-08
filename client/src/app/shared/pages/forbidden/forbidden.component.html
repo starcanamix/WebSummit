@@ -1,5 +1,5 @@
 <div class="error-page">
-  <h1>403 - Forbidden</h1>
-  <p>You do not have permission to access this page.</p>
-  <button (click)="goToHome()">Go Back Home</button>
+  <h1>403 - {{"forbidden" | transloco}}</h1>
+  <p>{{"noPermission" | transloco}}</p>
+  <button (click)="goToHome()">{{"goBackHome" | transloco}}</button>
 </div>

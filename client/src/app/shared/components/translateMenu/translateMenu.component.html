@@ -1,0 +1,10 @@
+<mat-form-field appearance="outline" id="lang" class="header-select-scope">
+    <mat-icon id="langIcon">language</mat-icon>
+    <mat-select [value]="activeLang" (selectionChange)="onLangChange($event.value)">
+        @for(lang of availableLangs; track lang) {
+        <mat-option [value]="lang">
+            {{ lang.toUpperCase() }}
+        </mat-option>
+        }
+    </mat-select>
+</mat-form-field>

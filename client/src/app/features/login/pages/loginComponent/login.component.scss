@@ -94,10 +94,6 @@ button {
     }
 }
 
-
-
-
-
 @media screen and (max-width: 480px) {
     .login-form {
         width: 90%;
@@ -139,4 +135,6 @@ button {
     }
 }
 
-
+#translate{
+    align-self: center;
+}

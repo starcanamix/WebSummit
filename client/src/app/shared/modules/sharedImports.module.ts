@@ -13,6 +13,7 @@ import { MatPaginatorModule } from "@angular/material/paginator";
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { MatSelectModule } from "@angular/material/select";
 import { MatTableModule } from "@angular/material/table";
+import { TranslocoModule } from "@jsverse/transloco";
 
 @NgModule({
     exports: [
@@ -31,6 +32,7 @@ import { MatTableModule } from "@angular/material/table";
         MatDividerModule,
         MatDialogModule,
         MatMenuModule,
+        TranslocoModule,
     ],
 })
 export class SharedImportsModule {}

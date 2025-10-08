@@ -1,31 +1,7 @@
 <main>
-    <!--<div id="banner">
-        <div id="left">
-            <h1>Welcome to WebSummit!</h1>
-            <p>
-                🚨Save the date🚨<br />
-
-                We're heading west for the Inovatec Summit 2026, landing in Victoria, BC on the
-                southern tip of Vancouver Island, in June🌲🌊<br />
-
-                Get ready to be captivated on the coast with cutting-edge auto finance insights, a
-                splash of west coast magic, and networking that actually works.<br />
-
-                ➤ Victoria, BC<br />
-                ➤ June 15-17, 2026<br />
-                ➤ Innovation. Connection. Coastal vibes.<br />
-
-                More details to come, block your calendar and start dreaming of ocean breezes and
-                bold ideas.
-            </p>
-        </div>
-
-        <img src="assets/images/banner.jpg" alt="" />
-    </div>-->
-    <h1 class="mainTitle">Welcome to WebSummit!</h1>
+    <h1 class="mainTitle">{{"mainTitle" | transloco}}</h1>
     <p class="mainDesc">
-        We're heading west for the Inovatec Summit 2026, landing in Victoria, BC on the southern tip
-        of Vancouver Island, in June🌲🌊
+        {{"mainDesc" | transloco}}
     </p>
     <div id="arrow" (click)="scrollToSection()">
         <mat-icon>arrow_downward</mat-icon>
@@ -33,7 +9,7 @@
 </main>
 <div id="agenda">
     <div id="header">
-        <h1>Agenda</h1>
+        <h1>{{"agendaTitle" | transloco}}</h1>
     </div>
     <div id="list">
         @for (item of agenda; let last = $last; track item) {
@@ -48,7 +24,7 @@
             <mat-divider></mat-divider>
             }
         } @empty {
-            <p>There is currently no agenda available.</p>
+            <p>{{"noAgenda" | transloco}}</p>
         }
     </div>
 </div>
