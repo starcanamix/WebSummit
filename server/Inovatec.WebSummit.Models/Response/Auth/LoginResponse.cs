@@ -1,6 +1,4 @@
-﻿using Inovatec.WebSummit.Models.ViewModels;
-
-namespace Inovatec.WebSummit.Models.Response.Auth
+﻿namespace Inovatec.WebSummit.Models.Response.Auth
 {
     public class LoginResponse
     {

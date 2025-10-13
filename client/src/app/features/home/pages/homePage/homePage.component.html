@@ -12,19 +12,40 @@
         <h1>{{"agendaTitle" | transloco}}</h1>
     </div>
     <div id="list">
-        @for (item of agenda; let last = $last; track item) {
-            <div class="item">
-                <p class="time">{{ item.time }}</p>
-                <div class="info">
-                    <p class="title">{{ item.title }}</p>
-                    <p class="desc">{{ item.desc }}</p>
-                </div>
-            </div>
-            @if (!last) {
-            <mat-divider></mat-divider>
+        @if (ready()) {
+            <mat-accordion id="panels">
+            @for (day of grouped | keyvalue; let i = $index ; track day.key) {
+                <mat-expansion-panel (opened)="panelOpenState.set(true)" (closed)="panelOpenState.set(false)" class="panel">
+                    <mat-expansion-panel-header [ngStyle]="{ 'background-color': getColor(i) }">
+                        <mat-panel-title class="panelTitle"> {{day.key}} </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    @for (item of day.value;let last = $last; track item.id) {
+                        <div class="item" >
+                            <p class="time">{{ item.event_Time_Start | date:'HH:mm'}} - {{ item.event_Time_End | date:'HH:mm'}}</p>
+                            <div class="info">
+                                <p class="title">{{ item.title }}</p>
+                                <p class="desc">{{ item.description }}</p>
+                            </div>
+                            <div class="info2">
+                                <p class="title">{{"presenter" | transloco}}</p>
+                                <p class="desc">{{ item.presenter }}</p>
+                            </div>
+                        </div>
+                        @if (!last) {
+                            <mat-divider></mat-divider>
+                        }
+                    } @empty {
+                        <p class="noAgendaText">{{"noAgenda" | transloco}}</p>
+                    }
+                </mat-expansion-panel>
             }
-        } @empty {
-            <p>{{"noAgenda" | transloco}}</p>
+            </mat-accordion>
+        } @else if (notFound()) {
+            <p class="noAgendaText">{{"noAgenda" | transloco}}</p>
+        } @else {
+            <div id="load">
+                <mat-spinner diameter="50"></mat-spinner>
+            </div>
         }
     </div>
 </div>

@@ -120,5 +120,9 @@
     "phJob": "Ingeniera de software",
     "phDepartment": "Producto",
     "phLocation": "Madrid",
-    "phPosition": "Gerente de producto"
+    "phPosition": "Gerente de producto",
+    "presenter": "Presentador",
+    "badRequest": "Solicitud incorrecta",
+    "notFound": "No encontrado",
+    "unknownError": "Ocurrió un error desconocido"
 }

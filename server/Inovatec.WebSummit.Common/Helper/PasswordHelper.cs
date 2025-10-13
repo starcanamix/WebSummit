@@ -22,6 +22,5 @@
         {
             return BCrypt.Net.BCrypt.HashPassword(password);
         }
-
     }
 }

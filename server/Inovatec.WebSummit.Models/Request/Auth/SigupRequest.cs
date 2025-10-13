@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Inovatec.WebSummit.Models.Request.Auth
+﻿namespace Inovatec.WebSummit.Models.Request.Auth
 {
     public class SignupRequest
     {

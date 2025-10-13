@@ -120,5 +120,9 @@
     "phJob": "Ingénieure logicielle",
     "phDepartment": "Produit",
     "phLocation": "Paris",
-    "phPosition": "Chef de produit"
+    "phPosition": "Chef de produit",
+    "presenter": "Présentateur",
+    "badRequest": "Requête incorrecte",
+    "notFound": "Introuvable",
+    "unknownError": "Une erreur inconnue s'est produite"
 }

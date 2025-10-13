@@ -1,5 +1,4 @@
 ﻿using Inovatec.WebSummit.Models.Entity;
-using Inovatec.WebSummit.Models.Enum;
 using Inovatec.WebSummit.Models.ViewModels;
 
 namespace Inovatec.WebSummit.InterfacesDAL

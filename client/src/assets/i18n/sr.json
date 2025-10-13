@@ -120,5 +120,9 @@
     "phJob": "Softverski inženjer",
     "phDepartment": "Proizvodnja",
     "phLocation": "Kragujevac",
-    "phPosition": "Menadžer proizvoda"
+    "phPosition": "Menadžer proizvoda",
+    "presenter": "Predavač",
+    "badRequest": "Neispravan zahtev",
+    "notFound": "Nije pronađeno",
+    "unknownError": "Došlo je do nepoznate greške"
 }

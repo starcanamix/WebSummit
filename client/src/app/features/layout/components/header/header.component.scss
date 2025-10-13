@@ -87,23 +87,23 @@ header {
     z-index: 100;
 }
 
-/* Slide meni */
 #sideMenu {
     position: fixed;
     top: 0;
     left: 0;
     width: 250px;
     height: 100dvh;
+    overflow-y: auto;
     background-color: #ffffff;
     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
     display: none;
     flex-direction: column;
-    padding: 10px;
-    padding-top: 50px;
+    padding-left: 10px;
+    padding-right: 10px;
     z-index: 90;
     transform: translateX(-100%);
-    transition: 2s;
     align-items: center;
+    justify-content: space-between;
     gap: 5px;
 }
 
@@ -123,36 +123,30 @@ header {
     align-self: center;
 }
 
-/* Aktivni meni */
 #sideMenu.active {
     transform: translateX(0);
-    transition: 2s;
 }
 
 /* Responsive */
 @media (max-width: 660px) {
     #burger {
         display: block;
-        transition: 2s;
     }
     #menu {
         display: none;
-        transition: 2s;
     }
     #logo {
         align-self: center;
-        transition: 2s;
     }
     #rightside {
         display: none;
-        transition: 2s;
     }
     #sideMenu {
         display: flex;
-        transition: 2s;
     }
     header {
         justify-content: space-between;
+        height: 42px;
     }
 }
 
@@ -167,9 +161,27 @@ header {
 }
 
 #lastItem {
-    position: absolute;
-    bottom: 70px;
-    z-index: 91;
-    left: 5px;
-    width: 95%;
+    justify-self: flex-end;
+    align-self: flex-end;
+}
+
+#upper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 50px;
+}
+
+.defCur {
+    cursor: default;
+}
+
+.marZero {
+    margin: 0;
+}
+
+.sep {
+    height: 1px;
+    background-color: rgb(189, 189, 189);
+    width: 100%;
 }

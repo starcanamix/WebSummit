@@ -12,10 +12,7 @@ import { TranslateService } from '../../../../core/internationalization/translat
 
 @Component({
     selector: 'app-login-page',
-    imports: [
-        SharedImportsModule,
-        TranslateMenuComponent,
-    ],
+    imports: [SharedImportsModule, TranslateMenuComponent],
     templateUrl: './login.component.html',
     styleUrl: './login.component.scss',
 })
@@ -65,7 +62,9 @@ export class LoginPage {
                     this.navigationService.redirectAfterLogin();
                 } else {
                     this.profileForm.get('password')?.reset();
-                    response.errors = response.errors.map(x => this.translateService.translate(x));
+                    response.errors = response.errors.map((x) =>
+                        this.translateService.translate(x)
+                    );
                     this.error.set(response.errors);
                     this.isLoading.set(false);
                 }

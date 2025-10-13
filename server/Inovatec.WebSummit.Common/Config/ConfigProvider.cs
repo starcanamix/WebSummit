@@ -27,6 +27,15 @@ namespace Inovatec.WebSummit.Common.Config
 
         #endregion
 
+        #region Strapi
+
+        public static string StrapiUrl { get; private set; } = string.Empty;
+        public static string StrapiToken { get; private set; } = string.Empty;
+        public static string StrapiScheme { get; private set; } = string.Empty;
+        public static string StrapiAuthHeaderKey { get; private set; } = string.Empty;
+
+        #endregion
+
         #region CORS
 
         public static string AllowUrl { get; private set; } = string.Empty;
@@ -75,6 +84,15 @@ namespace Inovatec.WebSummit.Common.Config
             IConfigurationSection UrlsSection = configuration.GetSection("CORS:Urls");
             IEnumerable<IConfigurationSection> urlsArray = UrlsSection.GetChildren();
             AllowUrls = urlsArray.Select(url => url.Value ?? string.Empty).ToArray() ?? new string[1];
+
+            #endregion
+
+            #region Strapi
+
+            StrapiUrl = configuration["StrapiConfiguration:BaseUrl"]!;
+            StrapiToken = configuration["StrapiConfiguration:AuthToken"]!;
+            StrapiScheme = configuration["StrapiConfiguration:Scheme"]!;
+            StrapiAuthHeaderKey = configuration["StrapiConfiguration:AuthHeaderKey"]!;
 
             #endregion
 

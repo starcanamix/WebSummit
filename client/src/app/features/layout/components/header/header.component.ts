@@ -9,10 +9,7 @@ import { TranslateMenuComponent } from '../../../../shared/components/translateM
 
 @Component({
     selector: 'app-header',
-    imports: [
-        SharedImportsModule,
-        TranslateMenuComponent,
-    ],
+    imports: [SharedImportsModule, TranslateMenuComponent],
     templateUrl: './header.component.html',
     styleUrl: './header.component.scss',
 })
@@ -53,8 +50,7 @@ export class HeaderComponent implements OnInit {
                     this.userService.updateImageSrc(image);
                 }
             },
-            error: (err) => {
-            },
+            error: (err) => {},
         });
     }
 

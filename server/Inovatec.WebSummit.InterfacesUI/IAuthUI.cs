@@ -15,12 +15,9 @@ namespace Inovatec.WebSummit.InterfacesUI
         /// A <see cref="ActionResultResponse{LoginResponse}"/> containing user information and a JWT token if authentication is successful.
         /// </returns>
         Task<ActionResultResponse<LoginResponse>> LoginAsync(string email, string password);
-
         Task<ActionResultResponse<SignupResponse>> SignupAsync(SignupRequest request);
-
         Task<ActionResultResponse<string>> RequestPasswordResetAsync(string email);
         Task<ActionResultResponse<ResetPasswordResponse>> ConfirmPasswordResetAsync(string token, string newPassword);
-
         Task<ActionResultResponse<bool>> ValidateResetTokenAsync(string token);
     }
 }

@@ -1,5 +1,5 @@
 import { AuthService } from './../../../../shared/services/authService/auth.service';
-import { Component, inject, signal, WritableSignal } from '@angular/core';
+import { Component, DestroyRef, inject, signal, WritableSignal } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { User } from '../../../../shared/models/user.model';
 import { PageEvent } from '@angular/material/paginator';
@@ -12,12 +12,11 @@ import { LoaderService } from '../../../../shared/services/loaderService/loader.
 import { SharedImportsModule } from '../../../../shared/modules/sharedImports.module';
 import { ConfirmationDialogComponent } from '../../../../shared/components/confirmationDialog/confirmationDialog.component';
 import { TranslateService } from '../../../../core/internationalization/translate.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
     selector: 'app-admin-dashboard.component',
-    imports: [
-        SharedImportsModule,
-    ],
+    imports: [SharedImportsModule],
     templateUrl: './adminDashboard.component.html',
     styleUrl: './adminDashboard.component.scss',
 })
@@ -41,6 +40,7 @@ export class AdminDashboardComponent {
     public emailFilter: WritableSignal<string> = signal<string>('');
     public roleFilter: WritableSignal<string> = signal<string>('');
     public isLoading: WritableSignal<boolean> = signal<boolean>(false);
+    private destroyRef = inject(DestroyRef);
 
     public roleControl = new FormControl('');
     private readonly translateService: TranslateService = inject(TranslateService);
@@ -50,15 +50,17 @@ export class AdminDashboardComponent {
     }
     statusLabels: { [key: number]: string } = {};
     ngOnInit(): void {
-        this.translateService.languageChanges$.subscribe((lang) => {
-            this.statusLabels = {
-                0: this.translateService.translate('Disapproved'),
-                1: this.translateService.translate('Approved'),
-                2: this.translateService.translate('Pending'),
-            };
+        this.translateService.languageChanges$
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe((lang) => {
+                this.statusLabels = {
+                    0: this.translateService.translate('Disapproved'),
+                    1: this.translateService.translate('Approved'),
+                    2: this.translateService.translate('Pending'),
+                };
 
-            this.loadUsers();
-        });
+                this.loadUsers();
+            });
     }
 
     loadUsers(): void {

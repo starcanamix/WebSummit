@@ -18,4 +18,3 @@ export interface User {
     initialApprovalStatus: number;
     editingStatus?: WritableSignal<boolean>;
 }
-

@@ -46,7 +46,6 @@ export class AuthService {
         return this.http.post(`${this.apiUrl}/confirm-reset`, { token, password });
     }
 
-
     getCurrentUser(): UserDto | null {
         const token = localStorage.getItem('Jwt-token');
         if (!token) return null;
@@ -55,11 +54,11 @@ export class AuthService {
             const payload = JSON.parse(atob(token.split('.')[1]));
 
             const user: UserDto = {
-            id: payload.id,
-            email: payload.email,
-            firstName: payload.firstName,
-            lastName: payload.lastName,
-            role: payload.role
+                id: payload.id,
+                email: payload.email,
+                firstName: payload.firstName,
+                lastName: payload.lastName,
+                role: payload.role,
             };
 
             return user;
@@ -69,7 +68,8 @@ export class AuthService {
     }
 
     validateResetToken(token: string): Observable<Response<boolean>> {
-        return this.http.get<Response<boolean>>(`${this.apiUrl}/validate-reset-token?token=${token}`);
+        return this.http.get<Response<boolean>>(
+            `${this.apiUrl}/validate-reset-token?token=${token}`
+        );
     }
-
 }

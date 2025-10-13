@@ -58,7 +58,7 @@ namespace Inovatec.WebSummit.BL
                 }
 
                 bool isPasswordValid = false;
-                isPasswordValid = PasswordHelper.Verify(password, user.Password) ? true : false;
+                isPasswordValid = PasswordHelper.Verify(password, user.Password);
 
                 if (!isPasswordValid)
                 {

@@ -6,5 +6,4 @@
         Approved = 1,
         Pending = 2
     }
-
 }

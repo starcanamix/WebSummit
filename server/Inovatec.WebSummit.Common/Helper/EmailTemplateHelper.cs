@@ -4,7 +4,6 @@ namespace Inovatec.WebSummit.Common.Helper
 {
     public static class EmailTemplateHelper
     {
-
         public static string LoadTemplate(string templateName)
         {
             var assembly = Assembly.GetExecutingAssembly();
@@ -31,4 +30,3 @@ namespace Inovatec.WebSummit.Common.Helper
         }
     }
 }
-

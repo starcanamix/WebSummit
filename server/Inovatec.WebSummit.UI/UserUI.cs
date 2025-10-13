@@ -9,8 +9,12 @@ namespace Inovatec.WebSummit.UI
 {
     public class UserUI: IUserUI
     {
+        #region Injected services
+
         private readonly IUserBL _userBL;
         private readonly IMapper _mapper;
+
+        #endregion
 
         public UserUI(IUserBL userBL, IMapper mapper)
         {
@@ -44,9 +48,12 @@ namespace Inovatec.WebSummit.UI
 
         public async Task<ActionResultResponse<string>> UploadProfilePictureAsync(UploadProfilePictureModel model)
         {
-            using var memoryStream = new MemoryStream();
-            await model.File.CopyToAsync(memoryStream);
-            byte[] fileData = memoryStream.ToArray();
+            byte[] fileData;
+            using (var memoryStream = new MemoryStream())
+            {
+                await model.File.CopyToAsync(memoryStream);
+                fileData = memoryStream.ToArray();
+            }
             return await _userBL.UploadProfilePictureAsync(fileData, model.UserId, model.MimeType);
         }
 

@@ -1,5 +1,5 @@
 import { NavigationService } from './../../../../../core/services/navigation.service';
-import { Component, inject, signal, WritableSignal} from '@angular/core';
+import { Component, inject, signal, WritableSignal } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ValidationService } from '../../../../../shared/services/validation/validation.service';
@@ -11,13 +11,10 @@ import { TranslateService } from '../../../../../core/internationalization/trans
 import { TranslateMenuComponent } from '../../../../../shared/components/translateMenu/translateMenu.component';
 
 @Component({
-  selector: 'app-reset-password',
-  imports: [
-    SharedImportsModule,
-    TranslateMenuComponent,
-  ],
-  templateUrl: './forgotPassword.component.html',
-  styleUrl: './forgotPassword.component.scss'
+    selector: 'app-reset-password',
+    imports: [SharedImportsModule, TranslateMenuComponent],
+    templateUrl: './forgotPassword.component.html',
+    styleUrl: './forgotPassword.component.scss',
 })
 export class ForgotPasswordComponent {
     public fb: FormBuilder = inject(FormBuilder);
@@ -31,7 +28,13 @@ export class ForgotPasswordComponent {
     isLoading: WritableSignal<boolean> = signal(false);
 
     public form = this.fb.group({
-       email: ['', [Validators.required,  Validators.pattern('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$')]],
+        email: [
+            '',
+            [
+                Validators.required,
+                Validators.pattern('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+.[a-zA-Z]{2,}$'),
+            ],
+        ],
     });
 
     constructor() {
@@ -41,25 +44,28 @@ export class ForgotPasswordComponent {
     submit() {
         this.isLoading.set(true);
 
-        if(this.form.valid && this.form.value.email) {
+        if (this.form.valid && this.form.value.email) {
             this.authService.requestPasswordReset(this.form.value.email).subscribe((res) => {
                 const popupData = res.success
-                ? {
-                    title: this.translateService.translate("emailSent"),
-                    message: res.data,
-                }
-                : {
-                    title: this.translateService.translate("requestDenied"),
-                    message: res.errors.map(x => this.translateService.translate(x)),
-                }
+                    ? {
+                          title: this.translateService.translate('emailSent'),
+                          message: res.data,
+                      }
+                    : {
+                          title: this.translateService.translate('requestDenied'),
+                          message: res.errors.map((x) => this.translateService.translate(x)),
+                      };
 
-                this.dialog.open(PopupComponent, {
-                    data: popupData
-                }).afterClosed().subscribe(() => {
-                    this.navigationService.goToLogin();
-                });
+                this.dialog
+                    .open(PopupComponent, {
+                        data: popupData,
+                    })
+                    .afterClosed()
+                    .subscribe(() => {
+                        this.navigationService.goToLogin();
+                    });
                 this.isLoading.set(false);
-            })
+            });
         }
     }
 

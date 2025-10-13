@@ -21,10 +21,10 @@ export const routes: Routes = [
             {
                 path: 'admin-dashboard',
                 loadComponent: () =>
-                    import("./features/adminDashboard/pages/adminDashboardComponent/adminDashboard.component").then(
-                        (m) => m.AdminDashboardComponent
-                    ),
-                canActivate: [roleGuard(["Admin"])]
+                    import(
+                        './features/adminDashboard/pages/adminDashboardComponent/adminDashboard.component'
+                    ).then((m) => m.AdminDashboardComponent),
+                canActivate: [roleGuard(['Admin'])],
             },
             {
                 path: 'user/:id',
@@ -46,23 +46,21 @@ export const routes: Routes = [
     {
         path: 'forgot-password',
         loadComponent: () =>
-            import('./features/passwordReset/forgotPassword/pages/forgotPassword/forgotPassword.component').then(
-                (m) => m.ForgotPasswordComponent
-            ),
+            import(
+                './features/passwordReset/forgotPassword/pages/forgotPassword/forgotPassword.component'
+            ).then((m) => m.ForgotPasswordComponent),
     },
     {
         path: 'reset-password',
         loadComponent: () =>
-            import('./features/passwordReset/resetPassword/pages/resetPassword/resetPassword.component').then(
-                (m) => m.ResetPasswordComponent
-            ),
+            import(
+                './features/passwordReset/resetPassword/pages/resetPassword/resetPassword.component'
+            ).then((m) => m.ResetPasswordComponent),
     },
     {
         path: 'error',
         loadComponent: () =>
-            import('./shared/pages/error/error.component').then(
-                (m) => m.ErrorComponent
-            ),
+            import('./shared/pages/error/error.component').then((m) => m.ErrorComponent),
     },
     {
         path: 'forbidden',

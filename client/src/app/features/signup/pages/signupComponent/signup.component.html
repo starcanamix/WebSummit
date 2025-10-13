@@ -1,13 +1,7 @@
 <div class="signup-container">
     <form [formGroup]="form" (ngSubmit)="submitForm()" class="signup-form">
         <div class="form-label">
-            <img
-                class="logo"
-                src="assets/images/company-logo.png"
-                alt="inovatec-logo"
-                (click)="goToHome()"
-                style="cursor: pointer"
-            />
+            <img class="logo curPointer" src="assets/images/company-logo.png" alt="inovatec-logo" (click)="goToHome()"/>
             <h3 class="label-title">{{"signup" | transloco}}</h3>
         </div>
 
@@ -15,7 +9,7 @@
             <mat-label>{{"firstName" | transloco}}</mat-label>
             <input matInput formControlName="firstName" type="text" />
             @if (validationService.isErrorVisible(firstName)) {
-            <mat-error class="text-danger">{{"firstNameReq" | transloco}}</mat-error>
+                <mat-error class="text-danger">{{"firstNameReq" | transloco}}</mat-error>
             }
         </mat-form-field>
 
@@ -23,7 +17,7 @@
             <mat-label>{{"lastName" | transloco}}</mat-label>
             <input matInput formControlName="lastName" type="text" />
             @if (validationService.isErrorVisible(lastName)) {
-            <mat-error class="text-danger">{{"lastNameReq" | transloco}}</mat-error>
+                <mat-error class="text-danger">{{"lastNameReq" | transloco}}</mat-error>
             }
         </mat-form-field>
 
@@ -31,9 +25,9 @@
             <mat-label>{{"email" | transloco}}</mat-label>
             <input matInput formControlName="email" type="email" />
             @if (validationService.isRequired(email)) {
-            <mat-error class="text-danger">{{"emailReq" | transloco}}</mat-error>
+                <mat-error class="text-danger">{{"emailReq" | transloco}}</mat-error>
             } @if (validationService.isPattern(email)) {
-            <mat-error class="text-danger">{{"emailFormat" | transloco}}</mat-error>
+                <mat-error class="text-danger">{{"emailFormat" | transloco}}</mat-error>
             }
         </mat-form-field>
 
@@ -41,7 +35,7 @@
             <mat-label>{{"password" | transloco}}</mat-label>
             <input matInput formControlName="password" type="password" />
             @if (validationService.isErrorVisible(password)) {
-            <mat-error class="text-danger">{{"passReq" | transloco}}</mat-error>
+                <mat-error class="text-danger">{{"passReq" | transloco}}</mat-error>
             }
         </mat-form-field>
 
@@ -57,7 +51,6 @@
                 <mat-error class="text-danger">{{"confPassReq" | transloco}}</mat-error>
             }
         </mat-form-field>
-
 
         <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid">
             {{"signup" | transloco}}

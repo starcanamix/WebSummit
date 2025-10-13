@@ -120,5 +120,9 @@
     "phJob": "Software Engineer",
     "phDepartment": "Product",
     "phLocation": "Belgrade",
-    "phPosition": "Product Manager"
+    "phPosition": "Product Manager",
+    "presenter": "Presenter",
+    "badRequest": "Bad Request",
+    "notFound": "Not Found",
+    "unknownError": "Unknown error occured"
 }

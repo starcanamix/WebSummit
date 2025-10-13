@@ -22,9 +22,7 @@ import { NavigationService } from '../../../../core/services/navigation.service'
 
 @Component({
     selector: 'app-profilePage',
-    imports: [
-        SharedImportsModule,
-    ],
+    imports: [SharedImportsModule],
     templateUrl: './profilePage.component.html',
     styleUrls: ['./profilePage.component.scss'],
 })

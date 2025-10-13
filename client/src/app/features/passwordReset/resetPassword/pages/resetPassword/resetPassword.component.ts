@@ -13,10 +13,7 @@ import { TranslateService } from '../../../../../core/internationalization/trans
 
 @Component({
     selector: 'app-reset-password.component',
-    imports: [
-        SharedImportsModule,
-        TranslateMenuComponent,
-    ],
+    imports: [SharedImportsModule, TranslateMenuComponent],
     templateUrl: './resetPassword.component.html',
     styleUrl: './resetPassword.component.scss',
 })
@@ -62,8 +59,7 @@ export class ResetPasswordComponent {
                         .open(PopupComponent, {
                             data: {
                                 title: this.translateService.translate('expLink'),
-                                message:
-                                    this.translateService.translate('expLinkDesc'),
+                                message: this.translateService.translate('expLinkDesc'),
                             },
                         })
                         .afterClosed()
@@ -127,7 +123,7 @@ export class ResetPasswordComponent {
         }
     }
 
-    cancelRequest() {
+    cancelRequest(): void {
         const dialogRef = this.matDialog.open(ConfirmationDialogComponent, {
             data: {
                 title: this.translateService.translate('cancelReq'),

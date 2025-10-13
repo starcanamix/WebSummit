@@ -2,7 +2,7 @@
     @if (notFound()) {
         <p>{{ 'userNotFound' | transloco }}</p>
     } @else if(!user){
-        <mat-spinner></mat-spinner>
+        <mat-spinner diameter="50" class="spinner"></mat-spinner>
     }
     @if (pictureMode()) {
         <div id="cover">
@@ -93,7 +93,7 @@
                                 <mat-error class="text-danger">{{ 'confPassReq' | transloco }}</mat-error>
                             }
                         </mat-form-field>
-                        <div class="buttons" style="margin-top: 10px">
+                        <div class="buttons passButtonsDiv">
                             <button
                                 matButton="outlined"
                                 id="cancelButton"
@@ -114,15 +114,14 @@
                     </form>
                 </div>
             </div>
-
         }
         @if (profileForm && user) {
             <form [formGroup]="profileForm" (ngSubmit)="submitForm()" class="login-form" id="form1">
                 <div id="profile" class="box">
                     @if (getLoggedUserId() == user.id) {
-                    <h1>{{ 'myProfile' | transloco }}</h1>
+                        <h1>{{ 'myProfile' | transloco }}</h1>
                     } @else if (user.firstName && user.lastName) {
-                    <h1>{{ user.firstName }} {{ user.lastName }} {{ 'profile' | transloco }}</h1>
+                        <h1>{{ user.firstName }} {{ user.lastName }} {{ 'profile' | transloco }}</h1>
                     }
                     <div id="image">
                         @if (getLoggedUserId() == user.id) {
@@ -145,11 +144,11 @@
 
                     @if (!editMode()) {
                         <h2 id="name">{{ user.firstName }} {{ user.lastName }}</h2>
-                        <p style="display: flex; align-items: center; gap: 3px" id="email">
+                        <p class="info" id="email">
                             <mat-icon>email</mat-icon> {{ user.email }}
                         </p>
                         <mat-divider></mat-divider>
-                        <p style="display: flex; align-items: center; gap: 3px">
+                        <p class="info">
                             <mat-icon>work</mat-icon> {{ user.jobTitle || '' }}
                         </p>
                     } @else {
@@ -158,14 +157,14 @@
                                 <mat-label>{{ 'firstName' | transloco }}</mat-label>
                                 <input matInput [placeholder]="'phFName' | transloco" formControlName="firstName" required />
                                 @if (profileForm.get("firstName")?.hasError('required')) {
-                                <mat-error class="text-danger">{{ 'firstNameReq' | transloco }}</mat-error>
+                                    <mat-error class="text-danger">{{ 'firstNameReq' | transloco }}</mat-error>
                                 }
                             </mat-form-field>
                             <mat-form-field appearance="outline">
                                 <mat-label>{{ 'lastName' | transloco }}</mat-label>
                                 <input matInput [placeholder]="'phLName' | transloco" formControlName="lastName" required />
                                 @if (profileForm.get("lastName")?.hasError('required')) {
-                                <mat-error class="text-danger">{{ 'lastNameReq' | transloco }}</mat-error>
+                                    <mat-error class="text-danger">{{ 'lastNameReq' | transloco }}</mat-error>
                                 }
                             </mat-form-field>
                         </div>

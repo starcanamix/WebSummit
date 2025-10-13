@@ -1,10 +1,5 @@
 import { Component, inject, signal, WritableSignal } from '@angular/core';
-import {
-    FormBuilder,
-    Validators,
-    AbstractControl,
-    ValidationErrors,
-} from '@angular/forms';
+import { FormBuilder, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { ValidationService } from '../../../../shared/services/validation/validation.service';
 import { NavigationService } from '../../../../core/services/navigation.service';
 import { AuthService } from '../../../../shared/services/authService/auth.service';
@@ -18,10 +13,7 @@ import { TranslateService } from '../../../../core/internationalization/translat
 
 @Component({
     selector: 'app-signup',
-    imports: [
-        SharedImportsModule,
-        TranslateMenuComponent,
-    ],
+    imports: [SharedImportsModule, TranslateMenuComponent],
     templateUrl: './signup.component.html',
     styleUrl: './signup.component.scss',
 })
@@ -44,7 +36,13 @@ export class SignupComponent {
         {
             firstName: ['', Validators.required],
             lastName: ['', Validators.required],
-            email: ['', [Validators.required, Validators.pattern('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$')]],
+            email: [
+                '',
+                [
+                    Validators.required,
+                    Validators.pattern('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+.[a-zA-Z]{2,}$'),
+                ],
+            ],
             password: ['', Validators.required],
             confirmPassword: ['', Validators.required],
         },
@@ -76,33 +74,36 @@ export class SignupComponent {
             next: (response) => {
                 if (response?.success) {
                     this.isLoading.set(false);
-                    const msg = response.data?.message || ""
-                    this.dialog.open(PopupComponent, {
-                        data: {
-                            title: this.translateService.translate("regSucc"),
-                            message: this.translateService.translate(msg),
-                        }
-                    }).afterClosed().subscribe(() => {
-                    this.navigationService.goToLogin();
-                });
+                    const msg = response.data?.message || '';
+                    this.dialog
+                        .open(PopupComponent, {
+                            data: {
+                                title: this.translateService.translate('regSucc'),
+                                message: this.translateService.translate(msg),
+                            },
+                        })
+                        .afterClosed()
+                        .subscribe(() => {
+                            this.navigationService.goToLogin();
+                        });
                 } else {
                     this.dialog.open(PopupComponent, {
                         data: {
-                            title: this.translateService.translate("regFail"),
-                            message: response.errors.map(x => this.translateService.translate(x)),
-                        }
+                            title: this.translateService.translate('regFail'),
+                            message: response.errors.map((x) => this.translateService.translate(x)),
+                        },
                     });
                 }
                 this.isLoading.set(false);
             },
             error: (err) => {
                 this.dialog.open(PopupComponent, {
-                        data: {
-                            title: this.translateService.translate("error"),
-                            message: this.translateService.translate("serverError")
-                        }
-                    });
-                    this.isLoading.set(false);
+                    data: {
+                        title: this.translateService.translate('error'),
+                        message: this.translateService.translate('serverError'),
+                    },
+                });
+                this.isLoading.set(false);
             },
         });
     }

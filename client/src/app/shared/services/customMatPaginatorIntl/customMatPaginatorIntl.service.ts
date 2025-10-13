@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { MatPaginatorIntl } from '@angular/material/paginator';
 import { Subscription } from 'rxjs';
 import { TranslateService } from '../../../core/internationalization/translate.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Injectable({
     providedIn: 'root',
@@ -13,13 +14,15 @@ export class CustomMatPaginatorIntl extends MatPaginatorIntl {
     constructor() {
         super();
 
-        this.langChangeSub = this.translateService.isReady$.subscribe(() => {
-            this.translateLabels();
-            this.changes.next();
-        });
+        this.langChangeSub = this.translateService.isReady$
+            .pipe(takeUntilDestroyed())
+            .subscribe(() => {
+                this.translateLabels();
+                this.changes.next();
+            });
 
         this.langChangeSub.add(
-            this.translateService.languageChanges$.subscribe(() => {
+            this.translateService.languageChanges$.pipe(takeUntilDestroyed()).subscribe(() => {
                 this.translateLabels();
                 this.changes.next();
             })
@@ -45,9 +48,5 @@ export class CustomMatPaginatorIntl extends MatPaginatorIntl {
                 length,
             });
         };
-    }
-
-    ngOnDestroy() {
-        this.langChangeSub.unsubscribe();
     }
 }
