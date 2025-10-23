@@ -1,5 +1,6 @@
 ﻿using Inovatec.WebSummit.InterfacesBL;
 using Inovatec.WebSummit.InterfacesUI;
+using Inovatec.WebSummit.Models.ExternalSystems.Strapi;
 using Inovatec.WebSummit.Models.ViewModels;
 
 namespace Inovatec.WebSummit.UI
@@ -17,9 +18,32 @@ namespace Inovatec.WebSummit.UI
             _agendaBL = agendaBL;
         }
 
-        public Task<ActionResultResponse<List<AgendaModel>>> GetAgendasAsync(string lang)
+        #region Implementation of IAgendaUI
+
+        public Task<ActionResultResponse<List<AgendaModel>>> GetAgendasAsync()
         {
-            return _agendaBL.GetAgendasAsync(lang);
+            return _agendaBL.GetAgendasAsync();
         }
+        public Task<ActionResultResponse<List<AgendaModel>>> GetAgendasSortedAsync(AgendaQueryParams query)
+        {
+            return _agendaBL.GetAgendasSortedAsync(query);
+        }
+        
+        public Task<ActionResultResponse<string>> RegisterAgendaParticipantAsync(string agendaId, int userId)
+        {
+            return _agendaBL.RegisterAgendaParticipantAsync(agendaId, userId);
+        }
+
+        public Task<ActionResultResponse<string>> RemoveAgendaParticipantAsync(string agendaId, int userId)
+        {
+            return _agendaBL.RemoveAgendaParticipantAsync(agendaId, userId);
+        }
+
+        public Task<ActionResultResponse<List<AgendaDaysAndPresentersModel>>> GetAllDaysAndPresentersAsync()
+        {
+            return _agendaBL.GetAllDaysAndPresentersAsync();
+        }
+
+        #endregion
     }
 }

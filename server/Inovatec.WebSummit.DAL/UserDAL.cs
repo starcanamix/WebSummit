@@ -7,16 +7,10 @@ namespace Inovatec.WebSummit.DAL
 {
     public class UserDAL : BaseDAL<User>, IUserDAL
     {
-        /// <inheritdoc cref="IUserDAL.GetUserByEmailAsync(string)"/>
-        public async Task<User?> GetUserByEmailAsync(string email)
+        /// <inheritdoc cref="IUserDAL.FindUserByEmailAsync(string)"/>
+        public async Task<User?> FindUserByEmailAsync(string email)
         {
-            return await _dbSet.FirstOrDefaultAsync(x => x.Email == email);
-        }
-
-        /// <inheritdoc cref="IUserDAL.GetUserByIdAsync(long)"/>
-        public async Task<User?> GetUserByIdAsync(long id)
-        {
-            return await _dbSet.FirstOrDefaultAsync(x => x.Id == id);
+            return await _context.Users.FirstOrDefaultAsync(x => x.Email == email);
         }
 
         /// <inheritdoc cref="IUserDAL.GetUserProfileAsync(int)"/>

@@ -73,12 +73,6 @@
     "surname": {
       "type": "string",
       "required": true
-    },
-    "agendas": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::agenda.agenda",
-      "mappedBy": "participants"
     }
   }
 }

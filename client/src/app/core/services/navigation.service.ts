@@ -50,4 +50,8 @@ export class NavigationService {
     goToProfile(): void {
         this.router.navigate([`user/${this.localStorageService.getUserId()}`]);
     }
+
+    goToLectures(): void {
+        this.router.navigate(["lectures"]);
+    }
 }

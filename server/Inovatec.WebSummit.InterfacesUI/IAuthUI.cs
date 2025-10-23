@@ -1,5 +1,4 @@
-﻿using Inovatec.WebSummit.Models.Request.Auth;
-using Inovatec.WebSummit.Models.Response.Auth;
+﻿using Inovatec.WebSummit.Models.Common;
 using Inovatec.WebSummit.Models.ViewModels;
 
 namespace Inovatec.WebSummit.InterfacesUI

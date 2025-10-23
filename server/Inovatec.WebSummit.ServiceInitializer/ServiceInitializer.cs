@@ -1,5 +1,5 @@
 ﻿using Inovatec.WebSummit.BL;
-using Inovatec.WebSummit.BL.ExternalSystems;
+using Inovatec.WebSummit.BL.ExternalSystems.Strapi;
 using Inovatec.WebSummit.Common.Config;
 using Inovatec.WebSummit.Common.Constants;
 using Inovatec.WebSummit.Common.Services.EmailService;
@@ -7,7 +7,7 @@ using Inovatec.WebSummit.Common.Services.UserService;
 using Inovatec.WebSummit.DAL.Context;
 using Inovatec.WebSummit.DAL.UnitOfWork;
 using Inovatec.WebSummit.InterfacesBL;
-using Inovatec.WebSummit.InterfacesBL.ExternalSystems;
+using Inovatec.WebSummit.InterfacesBL.ExternalSystems.Strapi;
 using Inovatec.WebSummit.InterfacesDAL.UnitOfWork;
 using Inovatec.WebSummit.InterfacesUI;
 using Inovatec.WebSummit.UI;
@@ -93,7 +93,8 @@ namespace Inovatec.WebSummit.ServiceInitializer
             services.AddHttpContextAccessor();
             services.AddTransient<IUserService, UserService>();
             services.AddTransient<IEmailService, EmailService>();
-            services.AddScoped<IStrapiProxy, StrapiProxy>();
+            services.AddSingleton<IStrapiProxy, StrapiProxy>();
+            services.AddSingleton<IStrapiProxyAuth, StrapiProxyAuth>();
         }
     }
 }

@@ -1,0 +1,49 @@
+<div class="popup-container">
+    <div class="header">
+        <button mat-icon-button color="primary" (click)="close()" class="closeButton">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+
+    <mat-dialog-content class="info">
+        <div class="presInfo">
+            <h1 class="presTitle">{{ "presenter" | transloco }}</h1>
+            <img class="presPhoto" [src]="url" alt="">
+            <h1 class="presenter">{{ data.presenter }}</h1>
+            <p><mat-icon>description</mat-icon> {{"aboutPresenter" | transloco}}</p>
+            <mat-divider></mat-divider>
+            <p class="about">{{data.about_Presenter}}</p>
+        </div>
+        <div class="otherInfo">
+            <div class="otherDetails">
+                <div class="otherHeader">
+                    <h2>{{ data.title }}</h2>
+                    <mat-divider></mat-divider>
+                </div>
+                <p class="desc">{{ data.description }}</p>
+            </div>
+            <div class="bottomDetails">
+                <div class="time">
+                    <mat-icon>schedule</mat-icon>
+                    <p>{{ data.event_Time_Start | date:timeFormat }} - {{data.event_Time_End | date:timeFormat }}</p>
+                    <p>{{ data.event_Time_Start | date:dateFormat }}</p>
+                </div>
+                @if(isLoggedIn()) {
+                    @if(isUserParticipant(data)) {
+                        <button matButton="outlined" class="unregButton"
+                            (click)="removeOnLecture(data.title,data.documentId, data.participants)"><mat-icon>cancel</mat-icon>{{"unregister"
+                            |transloco}}</button>
+                    } @else {
+                        <button matButton="filled" class="regButton"
+                            (click)="registerOnLecture(data.title, data.documentId, data.participants)"><mat-icon>person_add</mat-icon>{{"register"
+                            |transloco}}</button>
+                    }
+                    } @else {
+                        <button matButton="filled" class="regButton"
+                            (click)="goToLogin()"><mat-icon>person_add</mat-icon>{{"register" |transloco}}</button>
+                }
+            </div>
+        </div>
+
+    </mat-dialog-content>
+</div>

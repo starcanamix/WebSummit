@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_shared_list_of_numbers",
+  "info": {
+    "displayName": "List of Numbers"
+  },
+  "options": {},
+  "attributes": {
+    "user_id": {
+      "type": "integer",
+      "default": 10
+    }
+  },
+  "config": {}
+}

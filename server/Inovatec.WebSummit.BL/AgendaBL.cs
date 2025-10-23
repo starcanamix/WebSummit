@@ -1,5 +1,6 @@
 ﻿using Inovatec.WebSummit.InterfacesBL;
-using Inovatec.WebSummit.InterfacesBL.ExternalSystems;
+using Inovatec.WebSummit.InterfacesBL.ExternalSystems.Strapi;
+using Inovatec.WebSummit.Models.ExternalSystems.Strapi;
 using Inovatec.WebSummit.Models.ViewModels;
 
 namespace Inovatec.WebSummit.BL
@@ -16,9 +17,34 @@ namespace Inovatec.WebSummit.BL
         {
             _strapiBL = strapiBL;
         }
-        public async Task<ActionResultResponse<List<AgendaModel>>> GetAgendasAsync(string lang)
+
+        #region Implementations
+
+        public async Task<ActionResultResponse<List<AgendaModel>>> GetAgendasAsync()
         {
-            return await _strapiBL.GetAgendasAsync(lang);
+            return await _strapiBL.GetAgendasAsync();
         }
+
+        public async Task<ActionResultResponse<List<AgendaModel>>> GetAgendasSortedAsync(AgendaQueryParams query)
+        {
+            return await _strapiBL.GetAgendasSortedAsync(query);
+        }
+
+        public async Task<ActionResultResponse<string>> RegisterAgendaParticipantAsync(string agendaId, int userId)
+        {
+            return await _strapiBL.RegisterAgendaParticipantAsync(agendaId, userId);
+        }
+
+        public async Task<ActionResultResponse<string>> RemoveAgendaParticipantAsync(string agendaId, int userId)
+        {
+            return await _strapiBL.RemoveAgendaParticipantAsync(agendaId, userId);
+        }
+
+        public async Task<ActionResultResponse<List<AgendaDaysAndPresentersModel>>> GetAllDaysAndPresentersAsync()
+        {
+            return await _strapiBL.GetAllDaysAndPresentersAsync();
+        }
+
+        #endregion
     }
 }

@@ -1,34 +1,34 @@
 import {
     ChangeDetectionStrategy,
     Component,
-    DestroyRef,
     inject,
     OnInit,
     signal,
     WritableSignal,
 } from '@angular/core';
 import { SharedImportsModule } from '../../../../shared/modules/sharedImports.module';
-import { TranslateService } from '../../../../core/internationalization/translate.service';
 import { AgendaService } from '../../../../shared/services/agendaService/agenda.service';
 import { Response } from '../../../../shared/models/response.model';
 import { AgendaDTO } from '../../../../shared/models/agendaDTO';
-import { DEFAULT_LANGUAGE } from '../../../../core/internationalization/translocoLangs';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { environment } from '../../../../../environments/environment';
 
 @Component({
     selector: 'app-homePage.component',
-    imports: [SharedImportsModule],
+    imports: [
+        SharedImportsModule,
+    ],
     templateUrl: './homePage.component.html',
     styleUrl: './homePage.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomePageComponent implements OnInit {
-    private readonly translateService: TranslateService = inject(TranslateService);
     private readonly agendaService: AgendaService = inject(AgendaService);
     readonly panelOpenState = signal(false);
     public ready: WritableSignal<boolean> = signal(false);
     public notFound: WritableSignal<boolean> = signal(false);
-    private destroyRef = inject(DestroyRef);
+
+    readonly dateFormat = environment.dateFormats.shortDate
+    readonly timeFormat = environment.dateFormats.time
 
     agenda: AgendaDTO[] | null | undefined;
     scrollToSection() {
@@ -40,18 +40,10 @@ export class HomePageComponent implements OnInit {
 
     ngOnInit(): void {
         this.getAgenda();
-        this.translateService.languageChanges$
-            .pipe(takeUntilDestroyed(this.destroyRef))
-            .subscribe(() => {
-                this.ready.set(false);
-                this.notFound.set(false);
-                this.getAgenda();
-            });
     }
 
     getAgenda(): void {
-        const lang = this.translateService.getLanguage() ?? DEFAULT_LANGUAGE;
-        this.agendaService.getAgenda(lang).subscribe({
+        this.agendaService.getAgenda().subscribe({
             next: (response: Response<AgendaDTO[]>) => {
                 if (response.success) {
                     this.agenda = response.data;

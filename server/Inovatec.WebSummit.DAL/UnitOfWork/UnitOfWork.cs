@@ -92,6 +92,7 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
             _repositories = null;
             _context?.Dispose();
         }
+
         #endregion
     }
 }

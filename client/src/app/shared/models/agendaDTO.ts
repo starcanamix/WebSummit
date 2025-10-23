@@ -1,13 +1,21 @@
 import { ParticipantDTO } from './participantDTO';
 
-export class AgendaDTO {
+export interface AgendaDTO {
+     id: number;
+     documentId: string;
+     title: string;
+     description: string;
+     event_Time_Start: Date;
+     event_Time_End: Date;
+     presenter: string;
+     participants: ParticipantDTO[];
+     about_Presenter: string;
+     picture: PictureModel;
+     isLecture: boolean;
+}
+
+class PictureModel {
     constructor(
-        public id: number,
-        public title: string,
-        public description: string,
-        public event_Time_Start: Date,
-        public event_Time_End: Date,
-        public presenter: string,
-        public participants: ParticipantDTO[],
-    ) {}
+        public url: string,
+    ){}
 }

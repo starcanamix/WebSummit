@@ -21,7 +21,7 @@ export class UserService {
     private readonly apiUrl = `${environment.API_URL}/user`;
     private readonly http: HttpClient = inject(HttpClient);
     private readonly translateService: TranslateService = inject(TranslateService);
-    
+
     getUsers(params: UserQueryParams): Observable<PaginationResult<User>> {
 
         let httpParams = new HttpParams();

@@ -3,9 +3,9 @@ using Inovatec.WebSummit.Common.Helper;
 using Inovatec.WebSummit.Common.Services.EmailService;
 using Inovatec.WebSummit.InterfacesBL;
 using Inovatec.WebSummit.InterfacesDAL.UnitOfWork;
+using Inovatec.WebSummit.Models.Common;
 using Inovatec.WebSummit.Models.Entity;
 using Inovatec.WebSummit.Models.Enum;
-using Inovatec.WebSummit.Models.Response.Auth;
 using Inovatec.WebSummit.Models.ViewModels;
 
 namespace Inovatec.WebSummit.BL
@@ -25,12 +25,14 @@ namespace Inovatec.WebSummit.BL
             _emailService = emailService;
         }
 
+        #region Implementations
+
         /// <inheritdoc cref="IAuthBL.LoginAsync" />
         public async Task<ActionResultResponse<LoginResponse>> LoginAsync(string email, string password)
         {
             using (var unitOfWork = _unitOfWorkProvider.Begin())
             {
-                var user = await unitOfWork.UserDAL.GetUserByEmailAsync(email);
+                var user = await unitOfWork.UserDAL.FindUserByEmailAsync(email);
 
                 if (user == null)
                 {
@@ -77,12 +79,13 @@ namespace Inovatec.WebSummit.BL
                     Success = true,
                     Data = new LoginResponse
                     {
-                        Token = TokenHelper.CreateToken(user),
+                        Token = JwtTokenHelper.CreateToken(user),
                     }
                 };
             }
         }
 
+        /// <inheritdoc cref="IAuthBL.SignupAsync(User)" />
         public async Task<ActionResultResponse<SignupResponse>> SignupAsync(User user)
         {
             using (var unitOfWork = _unitOfWorkProvider.Begin())
@@ -109,7 +112,7 @@ namespace Inovatec.WebSummit.BL
                 await unitOfWork.UserDAL.InsertAsync(user);
                 await unitOfWork.SaveChangesAsync();
 
-                var insertedUser = await unitOfWork.UserDAL.GetUserByEmailAsync(user.Email);
+                var insertedUser = await unitOfWork.UserDAL.FindUserByEmailAsync(user.Email);
                 if(insertedUser == null)
                 {
                     return new ActionResultResponse<SignupResponse>
@@ -133,11 +136,12 @@ namespace Inovatec.WebSummit.BL
             }
         }
 
+        /// <inheritdoc cref="IAuthBL.GenerateResetTokenAsync(string)" />
         public async Task<ActionResultResponse<string>> GenerateResetTokenAsync(string email)
         {
             using(var uow = _unitOfWorkProvider.Begin())
             {
-                var user = await uow.UserDAL.GetUserByEmailAsync(email);
+                var user = await uow.UserDAL.FindUserByEmailAsync(email);
                 if (user == null)
                 {
                     return new ActionResultResponse<string>
@@ -175,6 +179,7 @@ namespace Inovatec.WebSummit.BL
             }
         }
 
+        /// <inheritdoc cref="IAuthBL.ResetPasswordAsync(string, string)" />
         public async Task<bool> ResetPasswordAsync(string token, string newPassword)
         {
             using (var uow = _unitOfWorkProvider.Begin())
@@ -191,6 +196,7 @@ namespace Inovatec.WebSummit.BL
             }
         }
 
+        /// <inheritdoc cref="IAuthBL.ValidateResetTokenAsync(string)" />
         public async Task<bool> ValidateResetTokenAsync(string token)
         {
             using(var uow = _unitOfWorkProvider.Begin())
@@ -214,5 +220,7 @@ namespace Inovatec.WebSummit.BL
                 return true;
             }
         }
+
+        #endregion
     }
 }

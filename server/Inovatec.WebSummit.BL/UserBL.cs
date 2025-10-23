@@ -23,6 +23,8 @@ namespace Inovatec.WebSummit.BL
             _emailService = emailService;
         }
 
+        #region Implementations
+
         public async Task<PaginationResult<UserDto>> GetUsersAsync(string? firstName, string? lastName, string? email, string? role, int pageIndex, int pageSize, string? sortBy, bool? ascending)
         {
             using (var uow = _unitOfWorkProvider.Begin())
@@ -31,6 +33,7 @@ namespace Inovatec.WebSummit.BL
             }
         }
 
+        /// <inheritdoc cref="IUserBL.UpdateApprovalAsync(int, ApprovalStatus)"/>
         public async Task<bool> UpdateApprovalAsync(int id, ApprovalStatus approvalStatus)
         {
             using (var uow = _unitOfWorkProvider.Begin())
@@ -137,7 +140,7 @@ namespace Inovatec.WebSummit.BL
                         MimeType = mimeType,
                     };
 
-                    await unitOfWork.FileStorageDAL.AddFileAsync(fileStorage);
+                    await unitOfWork.FileStorageDAL.InsertAsync(fileStorage);
                     await unitOfWork.SaveChangesAsync();
                     User u = new User();
                     u.Id = userId;
@@ -162,7 +165,7 @@ namespace Inovatec.WebSummit.BL
             using (var unitOfWork = _unitOfWorkProvider.Begin())
             {
                 ActionResultResponse<string> arr = new ActionResultResponse<string>();
-                User? user = await unitOfWork.UserDAL.GetUserByIdAsync(userId);
+                User? user = await unitOfWork.UserDAL.FindByIdAsync(userId);
                 if (user != null)
                 {
                     if (PasswordHelper.Verify(currentPassword, user.Password))
@@ -186,5 +189,7 @@ namespace Inovatec.WebSummit.BL
                 return arr;
             }
         }
+
+        #endregion
     }
 }

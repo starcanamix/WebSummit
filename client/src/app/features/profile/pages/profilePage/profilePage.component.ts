@@ -1,5 +1,12 @@
 import { ChangePasswordDTO } from './../../../../shared/models/changePasswordDTO';
-import { Component, inject, OnInit, signal, Signal, WritableSignal } from '@angular/core';
+import {
+    Component,
+    inject,
+    OnInit,
+    signal,
+    Signal,
+    WritableSignal,
+} from '@angular/core';
 import { UserService } from '../../../../shared/services/userService/user.service';
 import { ActivatedRoute } from '@angular/router';
 import { LocalStorageService } from '../../../../shared/services/localStorage/localStorage.service';
@@ -19,6 +26,10 @@ import { MatDialog } from '@angular/material/dialog';
 import { TranslateService } from '../../../../core/internationalization/translate.service';
 import { PopupComponent } from '../../../../shared/components/popupComponent/popup.component';
 import { NavigationService } from '../../../../core/services/navigation.service';
+import { AgendaService } from '../../../../shared/services/agendaService/agenda.service';
+import { AgendaDTO } from '../../../../shared/models/agendaDTO';
+import { LectureDetailsComponent } from '../../../../shared/components/lectureDetails/lectureDetails.component';
+import { environment } from '../../../../../environments/environment';
 
 @Component({
     selector: 'app-profilePage',
@@ -35,12 +46,18 @@ export class ProfilePageComponent implements OnInit {
     public dialog: MatDialog = inject(MatDialog);
     private readonly translateService: TranslateService = inject(TranslateService);
     private readonly navigationService: NavigationService = inject(NavigationService);
+    private readonly agendaService: AgendaService = inject(AgendaService);
+
     isLoggedIn: Signal<boolean> = signal(this.localStorageService.isLoggedIn()).asReadonly();
     editMode: WritableSignal<boolean> = signal(false);
     pictureMode: WritableSignal<boolean> = signal(false);
     uploadedPhoto: WritableSignal<boolean> = signal(false);
     notFound: WritableSignal<boolean> = signal(false);
     passMode: WritableSignal<boolean> = signal(false);
+    agendaReady: WritableSignal<boolean> = signal(false);
+
+    readonly dateFormat = environment.dateFormats.shortDate
+    readonly timeFormat = environment.dateFormats.time
 
     user!: UserProfileDTO;
 
@@ -49,8 +66,24 @@ export class ProfilePageComponent implements OnInit {
     ngOnInit() {
         this.getUser();
     }
+
+    agenda!: AgendaDTO[] | undefined;
+
+    getAgenda(targetUserId: number): void {
+        this.agendaService.getAgenda().subscribe({
+            next: (response: Response<AgendaDTO[]>) => {
+                if (response.success) {
+                    this.agenda = response.data;
+                    this.agendaReady.set(true);
+                } else {
+                    this.notFound.set(true);
+                }
+            },
+        });
+    }
+
     imageSrc!: string;
-    getUser(): void {
+    getUser(change: boolean = false): void {
         this.activatedRoute.paramMap.subscribe((params) => {
             const id = Number(params.get('id'));
             this.userService.getUser(id).subscribe({
@@ -70,8 +103,11 @@ export class ProfilePageComponent implements OnInit {
                         if (this.user.profilePictureFile) {
                             this.imageSrc = '';
                             this.imageSrc = `data:${this.user.mimeType};base64,${this.user.profilePictureFile}`;
-                            this.userService.updateImageSrc(this.imageSrc);
+                            if (change) {
+                                this.userService.updateImageSrc(this.imageSrc);
+                            }
                         }
+                        this.getAgenda(id);
                     } else {
                         this.notFound.set(true);
                     }
@@ -182,7 +218,7 @@ export class ProfilePageComponent implements OnInit {
             next: (response: Response<string>) => {
                 if (response.success) {
                     this.imageSrc = '';
-                    this.getUser();
+                    this.getUser(true);
                     this.changePictureMode();
                 }
                 const popupData = response.success
@@ -270,5 +306,18 @@ export class ProfilePageComponent implements OnInit {
                 error: () => {},
             });
         }
+    }
+
+    openInfo(agenda: AgendaDTO): void {
+        this.dialog.open(LectureDetailsComponent, {
+            data: agenda,
+        });
+    }
+
+    isUserParticipant(agenda: AgendaDTO): boolean {
+        return (
+            agenda.participants?.some((p) => p.user_Id == this.localStorageService.getUserId()) ??
+            false
+        );
     }
 }

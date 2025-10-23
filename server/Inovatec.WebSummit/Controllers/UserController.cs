@@ -1,7 +1,6 @@
-﻿﻿using Inovatec.WebSummit.Common.Constants;
-﻿using Inovatec.WebSummit.Common.Services.UserService;
+﻿using Inovatec.WebSummit.Common.Constants;
+using Inovatec.WebSummit.Common.Services.UserService;
 using Inovatec.WebSummit.InterfacesUI;
-using Inovatec.WebSummit.Models.Entity;
 using Inovatec.WebSummit.Models.Enum;
 using Inovatec.WebSummit.Models.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -57,6 +56,7 @@ namespace Inovatec.WebSummit.Controllers
                 arr.Data = "unauthorized";
                 return Ok(arr);
             }
+
             return Ok(await _userUI.UpdateProfileAsync(model));
         }
 
@@ -77,6 +77,7 @@ namespace Inovatec.WebSummit.Controllers
                 arr.Data = "unauthorized";
                 return Ok(arr);
             }
+
             return Ok(await _userUI.UploadProfilePictureAsync(model));
         }
 

@@ -1,0 +1,104 @@
+<main>
+    <div class="menu">
+        <h1>{{"lectures" | transloco}}</h1>
+        <p>{{"lectureList" | transloco}}</p>
+        <div class="searchSort">
+            <mat-form-field appearance="outline" class="search">
+            <mat-label class="searchLab"><mat-icon>search</mat-icon>{{"search" | transloco}}</mat-label>
+            <input matInput [(ngModel)]="search"/>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>{{"selectDay" | transloco}}</mat-label>
+                <mat-select id="presenters"  [(ngModel)]="day">
+                    <mat-option value="">{{"all" | transloco}}</mat-option>
+                    @if(daysReady()) {
+                        @for(d of days; track d) {
+                            <mat-option [value]="d">{{d | date:dateFormat}}</mat-option>
+                        }
+                    }
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>{{"sortBy" | transloco}}</mat-label>
+                <mat-select [(ngModel)]="sort">
+                    <mat-option value="">{{"all" | transloco}}</mat-option>
+                    <mat-option value="dateasc">{{"dateNewest" | transloco}}</mat-option>
+                    <mat-option value="datedesc">{{"dateOldest" | transloco}}</mat-option>
+                    <mat-option value="titleaz">{{"title" | transloco}} (A-Z)</mat-option>
+                    <mat-option value="titleza">{{"title" | transloco}} (Z-A)</mat-option>
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>{{"selectPresenter" | transloco}}</mat-label>
+                <mat-select id="presenters"  [(ngModel)]="presenter">
+                    <mat-option value="">{{"all" | transloco}}</mat-option>
+                    @if(presentersReady()) {
+                        @for(p of presenters; track p) {
+                            <mat-option [value]="p">{{p}}</mat-option>
+                        }
+                    }
+                </mat-select>
+            </mat-form-field>
+            <button matButton="filled" class="applyButton" (click)="getAgendaSorted()">{{"apply" | transloco}}</button>
+        </div>
+
+    </div>
+    <div id="list">
+        @if (ready()) {
+            @for (item of agenda; track item.documentId) {
+                <div class="item" >
+                    <p class="mainTitle">{{ item.title }}</p>
+                    <mat-icon class="infoIcon" (click)="openInfo(item)">info</mat-icon>
+                    <div class="details">
+                        <div class="basic">
+                            <div class="info">
+                                <p class="title"><mat-icon>schedule</mat-icon></p>
+                                <p class="title"> {{"time" | transloco}}</p>
+                                <p class="desc">{{ item.event_Time_Start | date:timeFormat}} - {{ item.event_Time_End | date:timeFormat}}</p>
+                            </div>
+                            <div class="info">
+                                <p class="title"><mat-icon>person</mat-icon></p>
+                                <p class="title">{{"presenter" | transloco}}</p>
+                                <p class="desc">{{ item.presenter }}</p>
+                            </div>
+                        </div>
+
+                        <div class="regInfo">
+                            <p class="desc cal"><mat-icon class="calIcon">today</mat-icon>{{ item.event_Time_Start | date:dateFormat }}</p>
+                            @if(isLoggedIn()) {
+                                @if(isUserParticipant(item)) {
+                                    <button matButton="outlined" class="unregButton" (click)="removeOnLecture(item.title,item.documentId, item.participants)"><mat-icon>cancel</mat-icon>{{"unregister" |transloco}}</button>
+                                } @else {
+                                    <button matButton="filled" class="regButton" (click)="registerOnLecture(item.title, item.documentId, item.participants)"><mat-icon>person_add</mat-icon>{{"register" |transloco}}</button>
+                                }
+                            } @else {
+                                <button matButton="filled" class="regButton" (click)="goToLogin()"><mat-icon>person_add</mat-icon>{{"register" |transloco}}</button>
+                            }
+                        </div>
+                    </div>
+
+                </div>
+            } @empty {
+                <p class="noAgendaText">{{"noLectures" | transloco}}</p>
+            }
+        } @else if (notFound()) {
+            <p class="noAgendaText">{{"noLectures" | transloco}}</p>
+        } @else {
+            <div id="load">
+                <mat-spinner diameter="50"></mat-spinner>
+            </div>
+        }
+    </div>
+    <div class="paginator-wrapper">
+        <mat-paginator
+            [length]="totalCount()"
+            [pageSize]="10"
+            [pageSizeOptions]="[5,10,15,30]"
+            [pageIndex]="pageIndex() - 1"
+            (page)="onPageChange($event)"
+            [disabled]="isLoading()"
+            class="paginator"
+        >
+        </mat-paginator>
+    </div>
+</main>

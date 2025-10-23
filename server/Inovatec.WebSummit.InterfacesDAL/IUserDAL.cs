@@ -10,8 +10,7 @@ namespace Inovatec.WebSummit.InterfacesDAL
         /// </summary>
         /// <param name="email">The email address of the user to retrieve.</param>
         /// <returns>A task that represents the asynchronous operation. The task result contains the <see cref="User"/> entity if found; otherwise, <c>null</c>.</returns>
-        Task<User?> GetUserByEmailAsync(string email);
-
+        Task<User?> FindUserByEmailAsync(string email);
 
         /// <summary>
         /// Checks whether a user with the specified email address exists in the database.
@@ -20,15 +19,12 @@ namespace Inovatec.WebSummit.InterfacesDAL
         /// <returns>True if the user exists; otherwise, false.</returns>
         Task<bool> EmailExistsAsync(string email);
 
-
-
         /// <summary>
         /// Retrieves a user associated with the given password reset token.
         /// </summary>
         /// <param name="token">The reset token used to identify the user.</param>
         /// <returns>The user if found; otherwise, null.</returns>
         Task<User?> GetUserByResetTokenAsync(string token);
-
 
         /// <summary>
         /// Retrieves a paginated list of users with optional filtering and sorting.
@@ -42,13 +38,8 @@ namespace Inovatec.WebSummit.InterfacesDAL
         /// <param name="sortBy">The field to sort by (e.g., "name", "createdAt").</param>
         /// <param name="ascending">Specifies whether sorting should be in ascending order.</param>
         /// <returns>A paginated result containing the list of users and the total count.</returns>
+        /// 
         Task<PaginationResult<UserDto>> GetUsersAsync(string? firstName, string? lastName, string? email, string? role, int pageIndex, int pageSize, string? sortBy, bool? ascending);
-        /// <summary>
-        /// Retrieves a user entity from the database based on the provided id.
-        /// </summary>
-        /// <param name="email">The id of the user to retrieve.</param>
-        /// <returns>A task that represents the asynchronous operation. The task result contains the <see cref="User"/> entity if found; otherwise, <c>null</c>.</returns>
-        Task<User?> GetUserByIdAsync(long id);
 
         /// <summary>
         /// Retrieves a user profile from the database by user ID, including profile picture data if available.

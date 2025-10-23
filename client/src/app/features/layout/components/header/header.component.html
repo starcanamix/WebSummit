@@ -7,6 +7,7 @@
             @if (getRole() == "Admin") {
                 <p (click)="goToAdminDashboard()">{{"adminDash" | transloco}}</p>
             }
+            <p (click)="goToLectures()">{{ 'lectures' | transloco }}</p>
         </div>
         @if(menuVisible) {
             <nav id="sideMenu" [class.active]="menuVisible">
@@ -25,6 +26,7 @@
                         @if (getRole() == "Admin") {
                             <button mat-menu-item (click)="goToAdminDashboard()"><mat-icon>dashboard</mat-icon>{{"adminDash" | transloco}}</button>
                         }
+                        <button mat-menu-item (click)="goToLectures()"><mat-icon>book</mat-icon>{{ 'lectures' | transloco }}</button>
                     <div class="sep"></div>
                     <button mat-menu-item (click)="goToProfile()">
                         <mat-icon>person</mat-icon> {{"myProfile" | transloco}}

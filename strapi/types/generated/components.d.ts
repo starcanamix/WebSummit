@@ -1,5 +1,15 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface SharedListOfNumbers extends Struct.ComponentSchema {
+  collectionName: 'components_shared_list_of_numbers';
+  info: {
+    displayName: 'List of Numbers';
+  };
+  attributes: {
+    user_id: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<10>;
+  };
+}
+
 export interface SharedMedia extends Struct.ComponentSchema {
   collectionName: 'components_shared_media';
   info: {
@@ -65,6 +75,7 @@ export interface SharedSlider extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
+      'shared.list-of-numbers': SharedListOfNumbers;
       'shared.media': SharedMedia;
       'shared.quote': SharedQuote;
       'shared.rich-text': SharedRichText;

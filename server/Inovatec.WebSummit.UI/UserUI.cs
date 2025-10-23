@@ -22,6 +22,8 @@ namespace Inovatec.WebSummit.UI
             _mapper = mapper;
         }
 
+        #region Implementation of IUserUI
+
         public Task<PaginationResult<UserDto>> GetUsersAsync(string? firstName, string? lastName, string? email, string? role, int pageIndex, int pageSize, string? sortBy, bool? ascending)
         {
             return _userBL.GetUsersAsync(firstName, lastName, email, role, pageIndex, pageSize, sortBy, ascending);
@@ -61,5 +63,7 @@ namespace Inovatec.WebSummit.UI
         {
             return _userBL.ChangePasswordAsync(userId, currentPassword, newPassword);
         }
+
+        #endregion
     }
 }

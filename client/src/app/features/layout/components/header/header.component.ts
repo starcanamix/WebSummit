@@ -67,4 +67,8 @@ export class HeaderComponent implements OnInit {
     getRole(): string | null | undefined {
         return this.authService.getCurrentUser()?.role;
     }
+
+    goToLectures(): void {
+        this.navigationService.goToLectures();
+    }
 }

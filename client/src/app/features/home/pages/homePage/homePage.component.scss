@@ -52,8 +52,6 @@ main {
     justify-content: center;
     align-items: center;
     padding-top: 0px;
-    background-color: white;
-    background-image: url('../../../../../assets/images/bg.jpg');
     width: 100dvw;
     height: 100%;
     background-repeat: no-repeat;
@@ -151,7 +149,7 @@ main {
     justify-content: flex-start;
     align-items: center;
     padding-top: 0px;
-    background-color: rgba(49, 79, 110, 0.87);
+    background-color: #09263a8e;;
     width: 100dvw;
     height: 100%;
 }
@@ -280,6 +278,6 @@ main {
 }
 
 .panelTitle {
-    color:white;
+    color: white;
     font-size: 24px;
 }

@@ -30,10 +30,11 @@ namespace Inovatec.WebSummit.Common.Config
         #region Strapi
 
         public static string StrapiUrl { get; private set; } = string.Empty;
-        public static string StrapiToken { get; private set; } = string.Empty;
+        public static string StrapiEmail { get; private set; } = string.Empty;
+        public static string StrapiPassword { get; private set; } = string.Empty;
         public static string StrapiScheme { get; private set; } = string.Empty;
         public static string StrapiAuthHeaderKey { get; private set; } = string.Empty;
-
+        public static string StrapiContentType { get; private set; } = string.Empty;
         #endregion
 
         #region CORS
@@ -90,9 +91,11 @@ namespace Inovatec.WebSummit.Common.Config
             #region Strapi
 
             StrapiUrl = configuration["StrapiConfiguration:BaseUrl"]!;
-            StrapiToken = configuration["StrapiConfiguration:AuthToken"]!;
             StrapiScheme = configuration["StrapiConfiguration:Scheme"]!;
             StrapiAuthHeaderKey = configuration["StrapiConfiguration:AuthHeaderKey"]!;
+            StrapiEmail = configuration["StrapiConfiguration:Email"]!;
+            StrapiPassword = configuration["StrapiConfiguration:Password"]!;
+            StrapiContentType = configuration["StrapiConfiguration:ContentType"]!;
 
             #endregion
 

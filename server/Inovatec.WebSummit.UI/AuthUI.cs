@@ -1,9 +1,8 @@
 ﻿using AutoMapper;
 using Inovatec.WebSummit.InterfacesBL;
 using Inovatec.WebSummit.InterfacesUI;
+using Inovatec.WebSummit.Models.Common;
 using Inovatec.WebSummit.Models.Entity;
-using Inovatec.WebSummit.Models.Request.Auth;
-using Inovatec.WebSummit.Models.Response.Auth;
 using Inovatec.WebSummit.Models.ViewModels;
 
 namespace Inovatec.WebSummit.UI

@@ -13,6 +13,7 @@ import { SharedImportsModule } from '../../../../shared/modules/sharedImports.mo
 import { ConfirmationDialogComponent } from '../../../../shared/components/confirmationDialog/confirmationDialog.component';
 import { TranslateService } from '../../../../core/internationalization/translate.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Subscription } from 'rxjs';
 
 @Component({
     selector: 'app-admin-dashboard.component',
@@ -126,6 +127,8 @@ export class AdminDashboardComponent {
         this.pageIndex.set(1);
     }
 
+    private dialogSubscription?: Subscription;
+
     resetPassword(email: string): void {
         const dialogRef = this.matDialog.open(ConfirmationDialogComponent, {
             data: {
@@ -134,7 +137,7 @@ export class AdminDashboardComponent {
             },
         });
 
-        dialogRef.afterClosed().subscribe((result) => {
+        this.dialogSubscription = dialogRef.afterClosed().subscribe((result) => {
             if (result) {
                 this.authService.requestPasswordReset(email).subscribe({
                     next: () => {
@@ -222,5 +225,6 @@ export class AdminDashboardComponent {
 
     ngOnDestroy(): void {
         this.loaderService.disconnect();
+        this.dialogSubscription?.unsubscribe();
     }
 }

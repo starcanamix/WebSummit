@@ -255,7 +255,23 @@
                         }
                     </div>
                     <div id="lectures" class="box">
-                        <h1>{{ 'lectures' | transloco }}</h1>
+                        <h1 class="lecTitle">{{ 'lectures' | transloco }}</h1>
+                        @if (agendaReady()) {
+                            <div class="lecItems">
+                            @for(lecture of agenda; track lecture.documentId) {
+                                @if(isUserParticipant(lecture)) {
+                                    <p class="lec">{{lecture.title}} / {{lecture.event_Time_Start | date:dateFormat}} /
+                                        {{lecture.event_Time_Start | date:timeFormat}} - {{lecture.event_Time_End | date:timeFormat}}
+                                        <mat-icon class="infoIcon" (click)="openInfo(lecture)">info</mat-icon>
+                                    </p>
+                                }
+                            } @empty {
+                                <p>{{"noLectures" | transloco}}</p>
+                            }
+                            </div>
+                        } @else {
+                            <mat-spinner diameter="50"></mat-spinner>
+                        }
                     </div>
                 </div>
             </form>

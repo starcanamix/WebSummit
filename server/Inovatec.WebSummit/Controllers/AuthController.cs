@@ -1,5 +1,5 @@
 ﻿using Inovatec.WebSummit.InterfacesUI;
-using Inovatec.WebSummit.Models.Request.Auth;
+using Inovatec.WebSummit.Models.Common;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Inovatec.WebSummit.Controllers

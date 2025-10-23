@@ -1,0 +1,101 @@
+.popup-container {
+    padding: 10px;
+}
+
+.closeButton {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+}
+
+.info {
+    display: flex;
+}
+
+.otherInfo {
+    display: flex;
+    flex-direction: column;
+    padding-left: 20px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.presPhoto {
+    width: 150px;
+    height: 180px;
+    align-self: center;
+}
+
+.presInfo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 20px;
+    border-right: 1px solid rgb(177, 177, 177);
+}
+p {
+    margin: 0;
+}
+.presenter {
+    font-size: 20px;
+    align-self: center;
+}
+
+.desc {
+    min-width: 250px;
+}
+
+.regButton {
+    align-self: center;
+    border-radius: 10px;
+}
+
+.unregButton {
+    border-radius: 10px;
+}
+
+.bottomDetails {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.time {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.time {
+    font-weight: 500;
+}
+
+.otherDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.about {
+    margin-top: 10px;
+}
+
+.presTitle {
+    align-self: center;
+}
+
+@media (width <= 550px) {
+    .info {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 0;
+    }
+    .otherInfo {
+        padding-left: 0px;
+    }
+    .presInfo {
+        padding-right: 0px;
+        border-right: none;
+    }
+}

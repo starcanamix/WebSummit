@@ -21,7 +21,7 @@
                     </mat-expansion-panel-header>
                     @for (item of day.value;let last = $last; track item.id) {
                         <div class="item" >
-                            <p class="time">{{ item.event_Time_Start | date:'HH:mm'}} - {{ item.event_Time_End | date:'HH:mm'}}</p>
+                            <p class="time">{{ item.event_Time_Start | date:timeFormat}} - {{ item.event_Time_End | date:timeFormat}}</p>
                             <div class="info">
                                 <p class="title">{{ item.title }}</p>
                                 <p class="desc">{{ item.description }}</p>

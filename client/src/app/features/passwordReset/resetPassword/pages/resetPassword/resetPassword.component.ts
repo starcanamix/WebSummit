@@ -10,6 +10,7 @@ import { ConfirmationDialogComponent } from '../../../../../shared/components/co
 import { SharedImportsModule } from '../../../../../shared/modules/sharedImports.module';
 import { TranslateMenuComponent } from '../../../../../shared/components/translateMenu/translateMenu.component';
 import { TranslateService } from '../../../../../core/internationalization/translate.service';
+import { Subscription } from 'rxjs';
 
 @Component({
     selector: 'app-reset-password.component',
@@ -123,6 +124,8 @@ export class ResetPasswordComponent {
         }
     }
 
+    private dialogSubscription?: Subscription;
+
     cancelRequest(): void {
         const dialogRef = this.matDialog.open(ConfirmationDialogComponent, {
             data: {
@@ -131,7 +134,7 @@ export class ResetPasswordComponent {
             },
         });
 
-        dialogRef.afterClosed().subscribe((result) => {
+        this.dialogSubscription = dialogRef.afterClosed().subscribe((result) => {
             if (result) {
                 this.goToLogin();
             }
@@ -156,5 +159,6 @@ export class ResetPasswordComponent {
 
     ngOnDestroy(): void {
         this.loaderService.disconnect();
+        this.dialogSubscription?.unsubscribe();
     }
 }

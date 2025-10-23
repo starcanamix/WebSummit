@@ -33,6 +33,13 @@ export const routes: Routes = [
                         (m) => m.ProfilePageComponent
                     ),
             },
+            {
+                path: 'lectures',
+                loadComponent: () =>
+                    import('./features/lectures/pages/lecturesPage/lecturesPage.component').then(
+                        (m) => m.LecturesPageComponent
+                    ),
+            },
         ],
     },
     {
