@@ -1,0 +1,277 @@
+::ng-deep #no-subscript .mat-mdc-form-field-subscript-wrapper {
+    display: none !important;
+}
+
+.dialog-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 500px;
+    max-height: fit-content;
+    height: fit-content;
+    max-height: 700px;
+    box-sizing: border-box;
+
+    h2 {
+        font-weight: 500;
+    }
+}
+
+.buttons {
+    display: flex;
+    align-self: center;
+    margin-top: 40px;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    padding: 5px;
+    padding-inline: 20px;
+    height: fit-content;
+    overflow-y: auto;
+
+    .searching {
+        min-height: 150px;
+    }
+}
+
+.add-wrapper {
+    width: 100%;
+    position: relative;
+    padding-bottom: 30px;
+}
+
+.user-input {
+    width: 100%;
+}
+
+.close-icon:hover {
+    cursor: pointer;
+}
+
+.participants-container {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    width: 100%;
+
+    h2 {
+        padding: 0;
+        padding-bottom: 10px;
+        margin: 0;
+    }
+}
+
+.participants {
+    min-width: 100%;
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.participant {
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(85, 155, 212);
+    border-radius: 10px;
+    width: fit-content;
+    padding: 5px;
+
+    div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    background: #a0a0a094;
+    cursor: default;
+
+    &:hover {
+        background: #a0a0a094;
+    }
+}
+
+.participant-info {
+    font-weight: 500;
+    font-size: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+}
+
+.pfp {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+}
+
+.user-list {
+    position: absolute;
+    border-radius: 5px;
+    background-color: white;
+    border: 1px solid #ccc;
+    width: 100%;
+    max-height: 120px;
+    overflow-y: auto;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    & .user-added {
+        background-color: inherit;
+    }
+}
+
+.avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-list {
+    position: absolute;
+    border-radius: 5px;
+    background-color: white;
+    border: 1px solid #ccc;
+    width: 100%;
+    max-width: 100%;
+    max-height: 120px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    word-break: break-word;
+    overflow-y: auto;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    & .user-added {
+        background-color: inherit;
+    }
+}
+
+.user-option {
+    padding: 8px;
+    position: relative;
+    justify-items: start;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+
+    &:hover {
+        cursor: pointer;
+        background-color: #f0f0f0;
+    }
+
+    .pfp-small {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+    }
+
+    .name,
+    .email {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        width: 100%;
+        max-width: 90%;
+    }
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+@media (max-width: 1024px) {
+    .dialog-container {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .participant-info {
+        font-size: 14px;
+    }
+
+    .pfp {
+        width: 22px;
+        height: 22px;
+    }
+
+    .pfp-small {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dialog-container {
+        width: 100%;
+        max-width: 300px;
+    }
+    .pfp-small {
+        width: 26px;
+        height: 26px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        margin-top: 20px;
+    }
+}
+
+.close-icon {
+    color: white;
+}
+
+.mat-icon {
+    color: white;
+}
+
+@media (max-width: 430px) {
+    .dialog-container {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        margin-top: 20px;
+        max-width: 100%;
+    }
+
+    .participant-info {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 320px) {
+    .dialog-container {
+        width: 100%;
+        max-width: 300px;
+    }
+    .buttons {
+        flex-direction: column;
+        margin-top: 15px;
+    }
+}

@@ -6,7 +6,7 @@ namespace Inovatec.WebSummit.InterfacesBL
 {
     public interface IUserBL
     {
-        Task<PaginationResult<UserDto>> GetUsersAsync(string? firstName, string? lastName, string? email, string? role, int pageIndex, int pageSize, string? sortBy, bool? ascending);
+        Task<PaginationResult<UserDto>> GetUsersAsync(string? firstName, string? lastName, string? email, string? role, int pageIndex, int pageSize, string? sortBy, bool? ascending, string? username, string? company);
 
         /// <summary>
         /// Updates the approval status of a user and sends an email notification about the status change.
@@ -47,5 +47,9 @@ namespace Inovatec.WebSummit.InterfacesBL
         /// <param name="newPassword">The new password to be set.</param>
         /// <returns>Returns an ActionResultResponse with a message indicating success or failure.</returns>
         Task<ActionResultResponse<string>> ChangePasswordAsync(int userId, string currentPassword, string newPassword);
+
+        Task<User?> GetUserAsync(long id);
+
+        Task<ActionResultResponse<List<string>>> GetCompaniesAsync(string company);
     }
 }

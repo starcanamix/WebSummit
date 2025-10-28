@@ -1,0 +1,74 @@
+<div class="dialog-container" (click)="searchActive.set(false)">
+    <h2 mat-dialog-title>{{ 'chatMembers' | transloco }}</h2>
+    <div class="content" ng-container>
+        <form [formGroup]="form" class="form">
+            @if(this.currentUserId == this.data.selectedChat.adminId) {
+                <div [ngClass]="['add-wrapper', fetchedUsers().length > 0 && searchActive() ? 'searching' : '']" >
+                    <mat-form-field id="no-subscript" appearance="outline" class="user-input">
+                        <mat-label>{{ 'nameOrEmail' | transloco }}</mat-label>
+                        <input
+                            matInput
+                            formControlName="username"
+                            type="text"
+                            [placeholder]="('atLeastThreeCharacters' | transloco) + '...'"
+                            (input)="showUserList()"
+                        />
+                    </mat-form-field>
+
+                    @if(fetchedUsers().length > 0 && searchActive()) {
+                        <div class="user-list">
+                            @for (user of fetchedUsers(); track user.id) {
+                                 @if(user.id != currentUserId) {
+                                    <div
+                                        (click)="addParticipant(user)"
+                                        [ngClass]="[userExists(user) ? 'user-added' : '', 'user-option']"
+                                    >
+                                        @if(userExists(user)) {
+                                            <div class="overlay"></div>
+                                        }
+
+                                        <img [src]="getProfilePicture(user.profilePicture)" class="pfp-small" />
+                                        <div class="user-info" [title]="user.email">
+                                            <div class="name">{{ user.firstName }} {{ user.lastName }}</div>
+                                            <div class="email">{{ user.email }}</div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    }
+                </div>
+            }
+
+            <div class="participants-container">
+                @if(participants().length > 0) {
+                    @if(currentUserId == this.data.selectedChat.adminId) {
+                        <h2>{{ 'allMembers' | transloco }}</h2>
+                    }
+
+                    <div class="participants">
+                        @for (participant of participants(); track participant.id) {
+                            <div class="participant" [title]="participant.email">
+                                @if(currentUserId === this.data.selectedChat.adminId && participant.id != currentUserId) {
+                                    <div>
+                                        <mat-icon (click)="removeParticipant(participant)" class="close-icon"
+                                            >close</mat-icon
+                                        >
+                                    </div>
+                                }
+
+                                <div class="participant-info">
+                                    <div><img [src]="getProfilePicture(participant.profilePicture)" class="pfp" /></div>
+                                    <div>{{ participant.firstName + ' ' + participant.lastName }}</div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </form>
+    </div>
+    <div mat-dialog-actions class="buttons" align="end">
+        <button mat-flat-button color="primary" (click)="close()">{{"close" | transloco}}</button>
+    </div>
+</div>

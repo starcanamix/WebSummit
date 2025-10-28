@@ -11,13 +11,19 @@ public partial class Chat
 
     public string Name { get; set; }
 
-    public long? AdminId { get; set; }
-
     public long Id { get; set; }
 
-    public virtual User Admin { get; set; }
+    public long? LastMessageId { get; set; }
+
+    public DateTime? CreatedOn { get; set; }
+
+    public bool IsCompany { get; set; }
+
+    public long? AdminId { get; set; }
+
+    public virtual ICollection<ChatParticipant> ChatParticipants { get; set; } = new List<ChatParticipant>();
+
+    public virtual Message LastMessage { get; set; }
 
     public virtual ICollection<Message> Messages { get; set; } = new List<Message>();
-
-    public virtual ICollection<User> Users { get; set; } = new List<User>();
 }

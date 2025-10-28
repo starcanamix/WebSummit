@@ -1,3 +1,5 @@
+import { LoaderService } from './../../../../shared/services/loaderService/loader.service';
+import { ChatHubService } from './../../../../shared/services/chatHubService/chat-hub.service';
 import { ChangePasswordDTO } from './../../../../shared/models/changePasswordDTO';
 import {
     Component,
@@ -22,6 +24,8 @@ import { ValidationService } from '../../../../shared/services/validation/valida
 import { UserProfileDTO } from '../../../../shared/models/UserProfileDTO';
 import { Response } from '../../../../shared/models/response.model';
 import { SharedImportsModule } from '../../../../shared/modules/sharedImports.module';
+import { ChatService } from '../../../../shared/services/chatService/chat.service';
+import { firstValueFrom } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { TranslateService } from '../../../../core/internationalization/translate.service';
 import { PopupComponent } from '../../../../shared/components/popupComponent/popup.component';
@@ -43,9 +47,13 @@ export class ProfilePageComponent implements OnInit {
     private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
     private readonly formBuilder: FormBuilder = inject(FormBuilder);
     public readonly validationService: ValidationService = inject(ValidationService);
+    private readonly chatService: ChatService = inject(ChatService);
+    private readonly chatHubService: ChatHubService = inject(ChatHubService);
+    private readonly loaderService: LoaderService = inject(LoaderService);
     public dialog: MatDialog = inject(MatDialog);
-    private readonly translateService: TranslateService = inject(TranslateService);
-    private readonly navigationService: NavigationService = inject(NavigationService);
+
+    translateService: TranslateService = inject(TranslateService);
+    navigationService: NavigationService = inject(NavigationService);
     private readonly agendaService: AgendaService = inject(AgendaService);
 
     isLoggedIn: Signal<boolean> = signal(this.localStorageService.isLoggedIn()).asReadonly();
@@ -54,6 +62,15 @@ export class ProfilePageComponent implements OnInit {
     uploadedPhoto: WritableSignal<boolean> = signal(false);
     notFound: WritableSignal<boolean> = signal(false);
     passMode: WritableSignal<boolean> = signal(false);
+    isLoading: WritableSignal<boolean> = signal<boolean>(false);
+
+    constructor() {
+        this.loaderService.connectToSignal(this.isLoading);
+    }
+
+    ngOnDestroy(): void {
+        this.loaderService.disconnect();
+    }
     agendaReady: WritableSignal<boolean> = signal(false);
 
     readonly dateFormat = environment.dateFormats.shortDate
@@ -308,6 +325,30 @@ export class ProfilePageComponent implements OnInit {
         }
     }
 
+    goToChats(chatId: number): void {
+        this.navigationService.goToChats(chatId);
+    }
+
+    async openChat(user2Id: number): Promise<void> {
+        const loggedUserId = this.getLoggedUserId();
+        const users = [loggedUserId, user2Id];
+        this.isLoading.set(true);
+
+        try {
+            const res = await firstValueFrom(this.chatService.createChat(null, null, users));
+
+            if (res.success && res.data) {
+                await this.chatHubService.addUsersToGroup(res.data!.id, users);
+                this.goToChats(res.data!.id);
+
+            }
+        } catch (error) {
+            console.error('Error removing participant:', error);
+        } finally {
+            this.isLoading.set(false);
+        }
+    }
+    
     openInfo(agenda: AgendaDTO): void {
         this.dialog.open(LectureDetailsComponent, {
             data: agenda,

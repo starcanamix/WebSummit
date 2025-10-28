@@ -33,7 +33,7 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
         public async Task SaveChangesAsync()
         {
             long userId = _userService.GetCurrentUserId();
-            if (userId != -1)
+            if(userId != -1)
             {
                 foreach (var entry in _context.ChangeTracker.Entries())
                 {
@@ -43,7 +43,7 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
                             if (entry.Metadata.FindProperty("CreatedOn") != null)
                                 entry.Property("CreatedOn").CurrentValue = DateTime.UtcNow;
                             if (entry.Metadata.FindProperty("CreatedById") != null)
-                                entry.Property("CreatedById").CurrentValue = (long?)userId;
+                                entry.Property("CreatedById").CurrentValue = userId;
 
                             break;
 
@@ -51,11 +51,12 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
                             if (entry.Metadata.FindProperty("ModifiedOn") != null)
                                 entry.Property("ModifiedOn").CurrentValue = DateTime.UtcNow;
                             if (entry.Metadata.FindProperty("ModifiedById") != null)
-                                entry.Property("ModifiedById").CurrentValue = (long?)userId;
+                                entry.Property("ModifiedById").CurrentValue = userId;
                             break;
                     }
                 }
             }
+
             await _context.SaveChangesAsync();
         }
 

@@ -4,4 +4,5 @@ export interface UserDto {
     lastName: string;
     email: string;
     role: 'Admin' | 'User';
+    profilePicture: string | null,
 }

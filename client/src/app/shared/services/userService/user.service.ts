@@ -18,13 +18,17 @@ import { TranslateService } from '../../../core/internationalization/translate.s
     providedIn: 'root',
 })
 export class UserService {
-    private readonly apiUrl = `${environment.API_URL}/user`;
+    private readonly apiUrl = `${environment.backendUrl}/api/user`;
     private readonly http: HttpClient = inject(HttpClient);
     private readonly translateService: TranslateService = inject(TranslateService);
 
     getUsers(params: UserQueryParams): Observable<PaginationResult<User>> {
 
         let httpParams = new HttpParams();
+
+        if(params.username) {
+            httpParams = httpParams.set('username', params.username);
+        }
 
         if (params.firstName) {
             httpParams = httpParams.set('firstName', params.firstName);
@@ -36,6 +40,10 @@ export class UserService {
 
         if (params.email) {
             httpParams = httpParams.set('email', params.email);
+        }
+
+        if(params.company) {
+            httpParams = httpParams.set('company', params.company);
         }
 
         if (params.role) {
@@ -66,6 +74,10 @@ export class UserService {
     }
 
     private imageSrcSignal: WritableSignal<string | null> = signal(null);
+
+    getUserById(id: number): Observable<Response<User>> {
+        return this.http.get<Response<User>>(`${this.apiUrl}/get/${id}`)
+    }
 
     getUser(id: number): Observable<UserProfileDTO> {
         return this.http.get<Response<UserProfileDTO>>(`${this.apiUrl}/${id}`).pipe(
@@ -119,5 +131,10 @@ export class UserService {
 
     changePassword(data: ChangePasswordDTO): Observable<Response<string>> {
         return this.http.put<Response<string>>(`${this.apiUrl}/change-password`, data);
+    }
+
+    getCompanies(company: string): Observable<Response<string[]>> {
+        const params = new HttpParams().set('company', company);
+        return this.http.get<Response<string[]>>(`${this.apiUrl}/companies`, {params});
     }
 }

@@ -4,9 +4,7 @@ import { SharedImportsModule } from '../../modules/sharedImports.module';
 
 @Component({
     selector: 'app-confirmation-dialog',
-    imports: [
-        SharedImportsModule,
-    ],
+    imports: [SharedImportsModule,],
     templateUrl: './confirmationDialog.component.html',
     styleUrl: './confirmationDialog.component.scss',
 })

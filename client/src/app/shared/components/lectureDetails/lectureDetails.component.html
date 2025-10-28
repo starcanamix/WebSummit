@@ -30,17 +30,20 @@
                 </div>
                 @if(isLoggedIn()) {
                     @if(isUserParticipant(data)) {
-                        <button matButton="outlined" class="unregButton"
-                            (click)="removeOnLecture(data.title,data.documentId, data.participants)"><mat-icon>cancel</mat-icon>{{"unregister"
-                            |transloco}}</button>
+                        <button matButton="outlined" class="unregButton" (click)="removeOnLecture(data.title,data.documentId, data.participants)">
+                            <mat-icon>cancel</mat-icon>
+                            {{ "unregister" | transloco }}</button>
                     } @else {
-                        <button matButton="filled" class="regButton"
-                            (click)="registerOnLecture(data.title, data.documentId, data.participants)"><mat-icon>person_add</mat-icon>{{"register"
-                            |transloco}}</button>
+                        <button matButton="filled" class="regButton" (click)="registerOnLecture(data.title, data.documentId, data.participants)">
+                            <mat-icon>person_add</mat-icon>
+                            {{ "register" | transloco }}
+                        </button>
                     }
-                    } @else {
-                        <button matButton="filled" class="regButton"
-                            (click)="goToLogin()"><mat-icon>person_add</mat-icon>{{"register" |transloco}}</button>
+                } @else {
+                    <button matButton="filled" class="regButton" (click)="goToLogin()">
+                        <mat-icon>person_add</mat-icon>
+                        {{ "register" | transloco }}
+                    </button>
                 }
             </div>
         </div>

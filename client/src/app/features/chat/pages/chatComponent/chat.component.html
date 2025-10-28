@@ -1,0 +1,176 @@
+<div class="chat-page">
+    <div class="chat-list" [class.active]="chatMenuVisible()">
+        <div class="chats-header">
+            <div class="header">
+                <h3>{{ "chats" | transloco }}</h3>
+                <div class="chats-actions">
+                    <button mat-icon-button (click)="toggleSearch()" title="Search Chats">
+                        <mat-icon>{{ 'search' }}</mat-icon>
+                    </button>
+                    <button mat-icon-button (click)="onCreateChat()" title="Add Chat">
+                        <mat-icon>{{ 'add' }}</mat-icon>
+                    </button>
+                </div>
+            </div>
+
+            @if(this.searchFieldToggled()) {
+                <div class="search-container">
+                    <input
+                        type="text"
+                        [(ngModel)]="chatNameFilter"
+                        [placeholder]="('search' | transloco) + '...'"
+                        class="chat-name-input"
+                    />
+                    <div class="buttons">
+                        <button matButton="tonal" class="apply-button" (click)="filterChats()">Apply</button>
+                        <button matButton="tonal" class="clear-button" (click)="clearFilter()">Clear</button>
+                    </div>
+                </div>
+            }
+        </div>
+        <div #chatsContainer class="chats" (scroll)="onChatsScroll()">
+            @for (chat of chats(); track chat.id) {
+                @if(chat.id != this.selectedChat()?.id && !chat.isGroup && !chat.lastMessage) {}
+                @else {
+                    <div
+                        [ngClass]="chat.id === selectedChat()?.id ? 'chat selected-chat' : 'chat'"
+                        (click)="selectChat(chat); toggleChatMenu()"
+                    >
+                        <div class="chat-name-wrapper">
+                            <div class="chat-name">
+                                {{ getChatName(chat) }}
+                            </div>
+                            @if(getChatsUnreadMessages(chat)) {
+                                <div class="unread">
+                                    {{
+                                        getChatsUnreadMessages(chat) < 100
+                                        ? getChatsUnreadMessages(chat)
+                                        : '99+'
+                                    }}
+                                </div>
+                            }
+                        </div>
+                        <p>
+                            @if(chat && chat.lastMessage != null) {
+                                <div class="sender-name">
+                                    {{ chat.lastMessage.sender.firstName + ' ' + chat.lastMessage.sender.lastName + ': ' }}
+                                </div>
+                                <div class="last-message">{{ chat.lastMessage.content }}</div>
+                            } @else {
+                                <i>{{ "noMessages" | transloco }}</i>
+                            }
+                        </p>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+    <div class="chat-window">
+        @if(selectedChat() != null) {
+            <div class="chat-header">
+                <div class="chat-info">
+                    @if(!selectedChat()?.isGroup) {
+                        <img [src]="getProfilePicture(getOtherParticipant(selectedChat()!).profilePicture)" />
+                    }
+                    <div class="chat-name">
+                        {{ getChatName(this.selectedChat()!) }}
+                    </div>
+                </div>
+                <div class="chat-menu">
+                    <button mat-icon-button (click)="toggleChatMenu()" class="burger-button">
+                        <mat-icon>chat</mat-icon>
+                    </button>
+                    <button mat-icon-button [matMenuTriggerFor]="menu">
+                        <mat-icon>more_vert</mat-icon>
+                    </button>
+                    <mat-menu class="chat-options" #menu="matMenu" xPosition="after">
+                        @if(selectedChat()?.adminId == currentUserId && !selectedChat()?.isCompany) {
+                            <button mat-menu-item class="chat-option" (click)="renameChat()">
+                                <mat-icon>edit</mat-icon>{{ "renameChat" | transloco }}
+                            </button>
+                        }
+                        @if(selectedChat()?.isGroup) {
+                            <button mat-menu-item class="chat-option" (click)="showMembers()">
+                                <mat-icon>person</mat-icon>{{ "allMembers" | transloco }}
+                            </button>
+                            <button
+                                class="chat-option"
+                                mat-menu-item
+                                (click)="leaveChat(selectedChat()!)"
+                                [title]="
+                                    canLeaveChat() ? '' : 'Cannot leave while there are still other users'
+                                "
+                                [disabled]="!canLeaveChat()"
+                            >
+                                <mat-icon>logout</mat-icon>{{"leaveChat" | transloco}}
+                            </button>
+                        } @else if(!selectedChat()?.isGroup) {
+                            <button mat-menu-item class="chat-option" (click)="onAddMembers()">
+                                <mat-icon>person</mat-icon>{{"addUsers" | transloco}}
+                            </button>
+                        }
+                    </mat-menu>
+                </div>
+            </div>
+            <div class="messages" #messagesContainer (scroll)="onMessagesScroll()">
+                @for (message of messages(); track message.id; let i = $index) {
+                    <div [ngClass]="['message-container', message.sender.id == currentUserId ? 'from-me' : 'from-them']">
+                        @if(isDifferentSender(message, i)) {
+                            <div class="name">
+                                {{ message.sender.firstName + ' ' + message.sender.lastName }}
+                            </div>
+                        }
+
+                        <div class="message-wrapper">
+                            @if(isDifferentSender(message, i)) {
+                                <img class="pfp" [src]="getProfilePicture(message.sender.profilePicture)" />
+                            }
+
+                            <div [ngClass]="['message-content', isDifferentSender(message, i) ? '' : 'pfp-margin']" >
+                                {{ message.content }}
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="input-wrapper">
+                @if(usersTyping().length > 0) {
+                    <div class="typing-wrapper">
+                        <div class="typing-indicator">
+                            @for (user of usersTyping(); track user.id) {
+                                @if(usersTyping().length <= 3) {
+                                    <img [src]="getProfilePicture(user.profilePicture)"/>
+                                } @else {
+                                    {{"manyUsers" | transloco}}
+                                } {{"typing" | transloco}}...
+                            }
+                        </div>
+                    </div>
+                }
+                <div class="message-input">
+                    <textarea
+                        matInput
+                        class="message-field"
+                        [formControl]="newMessage"
+                        [placeholder]="('typeMessage' | transloco) + '...'"
+                        cdkTextareaAutosize
+                        cdkAutosizeMinRows="1"
+                        cdkAutosizeMaxRows="3"
+                        (keydown.enter)="onEnter($event)"
+                        (keydown)="this.startedTyping()"
+                    ></textarea>
+                    <button mat-flat-button color="primary" (click)="sendMessage()">{{ "send" | transloco }}</button>
+                </div>
+            </div>
+        } @else {
+            <mat-toolbar class="toolbar">
+                    <button mat-icon-button (click)="toggleChatMenu()" class="burger-button">
+                        <mat-icon>chat</mat-icon>
+                    </button>
+            </mat-toolbar>
+            <div class="no-messages">{{ "noChatsSelected" | transloco }}</div>
+        }
+    </div>
+</div>

@@ -32,10 +32,20 @@
         </mat-form-field>
 
         <mat-form-field class="form-field" appearance="outline">
+            <mat-label>Company</mat-label>
+            <input matInput formControlName="company" type="text" />
+            @if (validationService.isRequired(companyName)) {
+            <mat-error class="text-danger">Company name is required</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field class="form-field" appearance="outline">
             <mat-label>{{"password" | transloco}}</mat-label>
             <input matInput formControlName="password" type="password" />
-            @if (validationService.isErrorVisible(password)) {
-                <mat-error class="text-danger">{{"passReq" | transloco}}</mat-error>
+            @if (validationService.isRequired(password)) {
+            <mat-error class="text-danger">{{"passReq" | transloco}}</mat-error>
+            } @if (validationService.isPattern(password)) {
+            <mat-error class="text-danger">Invalid password format</mat-error>
             }
         </mat-form-field>
 

@@ -1,0 +1,14 @@
+.popup-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px;
+}
+
+.buttons {
+    display: flex;
+    align-self: center;
+    justify-content: space-between;
+    width: 70%;
+}

@@ -51,6 +51,11 @@ export class NavigationService {
         this.router.navigate([`user/${this.localStorageService.getUserId()}`]);
     }
 
+    goToChats(chatId?: number): void {
+        if(chatId) this.router.navigate([`chats`], { queryParams: { selectedChatId: chatId }});
+        else this.router.navigate(['/chats']);
+    }
+    
     goToLectures(): void {
         this.router.navigate(["lectures"]);
     }

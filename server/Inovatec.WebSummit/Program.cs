@@ -1,6 +1,9 @@
 using Inovatec.WebSummit.Common.Config;
+using Inovatec.WebSummit.Common.Extensions;
+using Inovatec.WebSummit.Hubs;
 using Inovatec.WebSummit.Middlewares;
 using Inovatec.WebSummit.ServiceInitializer;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Security.Claims;
@@ -53,7 +56,8 @@ builder.Services.AddCors(options =>
     {
         policy.WithOrigins(ConfigProvider.AllowUrls)
               .AllowAnyHeader()
-              .AllowAnyMethod();
+              .AllowAnyMethod()
+              .AllowCredentials();
     });
 });
 
@@ -69,7 +73,24 @@ builder.Services.AddAuthentication("Bearer")
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(ConfigProvider.JwtKey))
         };
-    });
+
+    options.Events = new JwtBearerEvents
+    {
+        OnMessageReceived = context =>
+        {
+            var accessToken = context.Request.Query["access_token"];
+
+            var path = context.HttpContext.Request.Path;
+            if (!string.IsNullOrEmpty(accessToken) && path.IsHubPath())
+            {
+                context.Token = accessToken;
+            }
+
+            return Task.CompletedTask;
+        }
+    };
+});
+
 
 builder.Services.InitializeServices();
 
@@ -83,13 +104,12 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
+app.UseCors("AllowConfiguredOrigins");
+app.UseAuthorization();
+app.MapHub<ChatHub>("/chathub");
 
 app.UseHttpsRedirection();
-
-app.UseCors("AllowConfiguredOrigins");
-
 app.UseAuthorization();
-
 app.MapControllers();
 
 app.Run();

@@ -24,9 +24,9 @@ namespace Inovatec.WebSummit.UI
 
         #region Implementation of IUserUI
 
-        public Task<PaginationResult<UserDto>> GetUsersAsync(string? firstName, string? lastName, string? email, string? role, int pageIndex, int pageSize, string? sortBy, bool? ascending)
+        public Task<PaginationResult<UserDto>> GetUsersAsync(string? firstName, string? lastName, string? email, string? role, int pageIndex, int pageSize, string? sortBy, bool? ascending, string? username, string? company)
         {
-            return _userBL.GetUsersAsync(firstName, lastName, email, role, pageIndex, pageSize, sortBy, ascending);
+            return _userBL.GetUsersAsync(firstName, lastName, email, role, pageIndex, pageSize, sortBy, ascending, username, company);
         }
 
         public Task<bool> UpdateApprovalAsync(int id, ApprovalStatus approvalStatus)
@@ -41,6 +41,29 @@ namespace Inovatec.WebSummit.UI
             arr.Success = u.Success;
             arr.Data = _mapper.Map<UserProfileModel>(u.Data);
             return arr;
+        }
+
+        public async Task<ActionResultResponse<UserDto>> GetUserAsync(long id)
+        {
+            User? user = await _userBL.GetUserAsync(id);
+            ActionResultResponse<UserDto> response = new();
+
+            if(user != null)
+            {
+                UserDto userDto = _mapper.Map<UserDto>(user);
+                response.Success = true;
+                response.Data = userDto;
+            }
+            else
+            {
+                response.Success = false;
+                response.Errors = new List<string>
+                {
+                    "User does not exist"
+                };
+            }
+
+            return response;
         }
 
         public Task<ActionResultResponse<string>> UpdateProfileAsync(UserProfileModel model)
@@ -62,6 +85,11 @@ namespace Inovatec.WebSummit.UI
         public Task<ActionResultResponse<string>> ChangePasswordAsync(int userId, string currentPassword, string newPassword)
         {
             return _userBL.ChangePasswordAsync(userId, currentPassword, newPassword);
+        }
+
+        public Task<ActionResultResponse<List<string>>> GetCompaniesAsync(string company)
+        {
+            return _userBL.GetCompaniesAsync(company);
         }
 
         #endregion

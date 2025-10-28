@@ -1,15 +1,15 @@
+import { LocalStorageService } from './../../shared/services/localStorage/localStorage.service';
 import { CanActivateFn } from '@angular/router';
 import { NavigationService } from '../services/navigation.service';
 import { inject } from '@angular/core';
-import { AuthService } from '../../shared/services/authService/auth.service';
 
 export function roleGuard(allowedRoles: string[]): CanActivateFn {
-    return () => {
+    return (route, state) => {
         const navigationService: NavigationService = inject(NavigationService);
-        const authService: AuthService = inject(AuthService);
+        const localStorageService: LocalStorageService = inject(LocalStorageService);
 
-        const user = authService.getCurrentUser();
-        if (user && allowedRoles.includes(user.role)) {
+        const userRole: string = localStorageService.getUserRole();
+        if (userRole && allowedRoles.includes(userRole)) {
             return true;
         }
 

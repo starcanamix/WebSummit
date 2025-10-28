@@ -1,0 +1,25 @@
+<div class="dialog-container">
+    <h2 mat-dialog-title>{{ 'renameChat' | transloco }}</h2>
+    <div class="content" ng-container>
+        <form [formGroup]="form" class="form">
+            <mat-form-field appearance="outline" class="name-input">
+                <mat-label>{{ 'chatName' | transloco }}</mat-label>
+                <input matInput formControlName="chatName" />
+                @if(chatName?.hasError('required') && chatName?.enabled) {
+                    <mat-error>{{ 'chatNameRequired' | transloco }}</mat-error>
+                }
+            </mat-form-field>
+        </form>
+    </div>
+    <div mat-dialog-actions class="buttons" align="end">
+        <button mat-flat-button color="primary" (click)="close()">{{ 'close' | transloco }}</button>
+        <button
+            mat-flat-button
+            color="primary"
+            (click)="renameChat()"
+            [disabled]="chatName?.hasError('required') && chatName?.enabled"
+        >
+            {{ 'rename' | transloco }}
+        </button>
+    </div>
+</div>

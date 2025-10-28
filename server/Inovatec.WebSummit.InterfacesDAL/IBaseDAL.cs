@@ -63,5 +63,11 @@ namespace Inovatec.WebSummit.InterfacesDAL
         /// </summary>
         /// <param name="id">The ID of the item to delete.</param>
         Task DeleteAsync(long id);
+
+        /// <summary>
+        /// Deletes an item asynchronously.
+        /// </summary>
+        /// <param name="entity">The item to delete.</param>
+        Task DeleteAsync(T? entity);
     }
 }

@@ -47,7 +47,7 @@ public partial class User
 
     public int? ProfilePicture { get; set; }
 
-    public virtual ICollection<Chat> Chats { get; set; } = new List<Chat>();
+    public virtual ICollection<ChatParticipant> ChatParticipants { get; set; } = new List<ChatParticipant>();
 
     public virtual User CreatedBy { get; set; }
 
@@ -60,6 +60,4 @@ public partial class User
     public virtual User ModifiedBy { get; set; }
 
     public virtual FileStorage ProfilePictureNavigation { get; set; }
-
-    public virtual ICollection<Chat> ChatsNavigation { get; set; } = new List<Chat>();
 }

@@ -1,0 +1,162 @@
+<div class="dialog-container" (click)="searchActive.set(false)">
+    <h2 mat-dialog-title>
+        <div class="chat-type-toggle">
+            <button
+                mat-button
+                [ngClass]="chatType() === 'personal' ? 'active' : ''"
+                (click)="chatType.set('personal')"
+            >
+                {{ 'createPersonal' | transloco }}
+            </button>
+            <button
+                mat-button
+                [ngClass]="chatType() === 'company' ? 'active' : ''"
+                (click)="chatType.set('company')"
+            >
+                {{ 'createCompany' | transloco }}
+            </button>
+        </div>
+    </h2>
+    <div class="content" ng-container>
+        <form [formGroup]="form" class="form">
+            @if(chatType() == 'personal') {
+                <div class="add-wrapper">
+                    <mat-form-field
+                        (click)="activateSearch($event)"
+                        id="no-subscript"
+                        appearance="outline"
+                        class="input"
+                    >
+                        <mat-label>{{ 'nameOrEmail' | transloco }}</mat-label>
+                        <input
+                            matInput
+                            formControlName="username"
+                            type="text"
+                            [placeholder]="('atLeastThreeCharacters' | transloco) + '...'"
+                            (input)="showUserList()"
+                        />
+                    </mat-form-field>
+                    @if(fetchedUsers().length > 0 && searchActive()) {
+                    <div class="list">
+                        @for (user of fetchedUsers(); track user.id) { @if(user.id != currentUserId) {
+                        <div
+                            (click)="addParticipant(user, $event)"
+                            [ngClass]="[userExists(user) ? 'added' : '', 'option']"
+                        >
+                            @if(userExists(user)) {
+                            <div class="overlay"></div>
+                            }
+                            <img
+                                [src]="getProfilePicture(user.profilePicture)"
+                                alt=""
+                                class="pfp-small"
+                            />
+                            <div class="user-info" [title]="user.email">
+                                <div class="name">{{ user.firstName }} {{ user.lastName }}</div>
+                                <div class="email">{{ user.email }}</div>
+                            </div>
+                        </div>
+                        } }
+                    </div>
+                    }
+                </div>
+
+                <div class="participants-container">
+                    <h2>{{ 'chatMembers' | transloco }}</h2>
+                    <div class="participants">
+                        @for (participant of participants(); track participant.id) {
+                        <div class="participant" [title]="participant.email">
+                            <div>
+                                @if(participant.id != currentUserId) {
+                                <mat-icon (click)="removeParticipant(participant)" class="close-icon"
+                                    >close</mat-icon
+                                >
+                                }
+                            </div>
+                            <div class="participant-info">
+                                <div>
+                                    <img
+                                        [src]="getProfilePicture(participant.profilePicture)"
+                                        alt=""
+                                        class="pfp"
+                                    />
+                                </div>
+                                <div>
+                                    {{ participant.firstName + ' ' + participant.lastName }}
+                                </div>
+                            </div>
+                        </div>
+                        }
+                    </div>
+                </div>
+
+                @if(participants().length > 2) {
+                    <mat-form-field appearance="outline" class="name-input">
+                        <mat-label>{{ 'chatName' | transloco }}</mat-label>
+                        <input matInput formControlName="chatName" />
+                        @if(chatName?.hasError('required') && chatName?.enabled) {
+                            <mat-error>{{ 'chatNameRequired' | transloco }}</mat-error>
+                        }
+                    </mat-form-field>
+                }
+            } @else {
+                <div class="add-wrapper">
+                    <mat-form-field
+                        (click)="activateSearch($event)"
+                        id="no-subscript"
+                        appearance="outline"
+                        class="input"
+                    >
+                        <mat-label>{{ 'companyName' | transloco }}</mat-label>
+                        <input
+                            matInput
+                            formControlName="companyName"
+                            type="text"
+                            [placeholder]="('atLeastThreeCharacters' | transloco) + '...'"
+                            (input)="showCompanyList()"
+                        />
+                    </mat-form-field>
+                    @if(fetchedCompanies().length > 0 && searchActive()) {
+                        <div class="list">
+                            @for (company of fetchedCompanies(); track $index) {
+                                <div
+                                    (click)="selectCompany(company, $event)"
+                                    [ngClass]="[selectedCompany() == company ? 'added' : '', 'option']"
+                                >
+                                    @if(selectedCompany() == company) {
+                                        <div class="overlay"></div>
+                                    }
+                                    <div class="company-info">
+                                        <div class="name">{{ company }}</div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+
+                    <div class="selected-company">
+                        {{ 'companySelected' | transloco }}:
+                        <div class="selected-company-name">
+                            {{ selectedCompany() == '' ? 'None' : selectedCompany() }}
+                        </div>
+                    </div>
+                </div>
+            }
+        </form>
+    </div>
+    <div mat-dialog-actions class="buttons" align="end">
+        <button mat-flat-button color="primary" (click)="close()">{{"close" | transloco}}</button>
+        <button
+            mat-flat-button
+            color="primary"
+            (click)="createChat()"
+            [disabled]="
+                chatType() == chatConstants.chatType.personal
+                    ? this.participants().length < 2
+                    : this.selectedCompany() == ''
+            "
+        >
+            {{ 'create' | transloco }}
+        </button>
+    </div>
+</div>

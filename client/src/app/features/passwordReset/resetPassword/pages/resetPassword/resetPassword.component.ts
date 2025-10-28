@@ -8,6 +8,7 @@ import { LoaderService } from '../../../../../shared/services/loaderService/load
 import { PopupComponent } from '../../../../../shared/components/popupComponent/popup.component';
 import { ConfirmationDialogComponent } from '../../../../../shared/components/confirmationDialog/confirmationDialog.component';
 import { SharedImportsModule } from '../../../../../shared/modules/sharedImports.module';
+import { ValidationService } from '../../../../../shared/services/validation/validation.service';
 import { TranslateMenuComponent } from '../../../../../shared/components/translateMenu/translateMenu.component';
 import { TranslateService } from '../../../../../core/internationalization/translate.service';
 import { Subscription } from 'rxjs';
@@ -25,11 +26,20 @@ export class ResetPasswordComponent {
     public authService: AuthService = inject(AuthService);
     public navigationService: NavigationService = inject(NavigationService);
     public loaderService: LoaderService = inject(LoaderService);
+    public validationService: ValidationService = inject(ValidationService);
     private readonly translateService: TranslateService = inject(TranslateService);
 
     isLoading: WritableSignal<boolean> = signal(false);
 
     private token: string = '';
+
+    public form = this.fb.group(
+        {
+            password: ['', [Validators.required, Validators.pattern('^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$')]],
+            confirmPassword: ['', [Validators.required]],
+        },
+        { validators: this.passwordMatchValidator }
+    );
 
     constructor() {
         this.loaderService.connectToSignal(this.isLoading);
@@ -71,14 +81,6 @@ export class ResetPasswordComponent {
             });
         });
     }
-
-    public form = this.fb.group(
-        {
-            password: ['', [Validators.required]],
-            confirmPassword: ['', [Validators.required]],
-        },
-        { validators: this.passwordMatchValidator }
-    );
 
     submit(): void {
         this.isLoading.set(true);

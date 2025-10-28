@@ -10,11 +10,13 @@ export interface User {
     id: number;
     firstName: string;
     lastName: string;
+    company: string;
     email: string;
     role: 'Admin' | 'User';
     isApproved: boolean;
-    createdAt: string;
+    createdOn: string;
     approvalStatus: number;
     initialApprovalStatus: number;
     editingStatus?: WritableSignal<boolean>;
+    profilePicture: string | null,
 }

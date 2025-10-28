@@ -7,8 +7,6 @@ namespace Inovatec.WebSummit.Models.Entity;
 
 public partial class Message
 {
-    public Guid Id { get; set; }
-
     public long ChatId { get; set; }
 
     public long SenderId { get; set; }
@@ -17,7 +15,11 @@ public partial class Message
 
     public DateTime Timestamp { get; set; }
 
+    public long Id { get; set; }
+
     public virtual Chat Chat { get; set; }
+
+    public virtual ICollection<Chat> Chats { get; set; } = new List<Chat>();
 
     public virtual User Sender { get; set; }
 }

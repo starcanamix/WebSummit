@@ -38,6 +38,7 @@ namespace Inovatec.WebSummit.ServiceInitializer
         {
             services.AddScoped<IAuthUI, AuthUI>();
             services.AddScoped<IUserUI, UserUI>();
+            services.AddScoped<IChatUI, ChatUI>();
             services.AddScoped<IAgendaUI, AgendaUI>();
         }
 
@@ -49,6 +50,7 @@ namespace Inovatec.WebSummit.ServiceInitializer
         {
             services.AddScoped<IAuthBL, AuthBL>();
             services.AddScoped<IUserBL, UserBL>();
+            services.AddScoped<IChatBL, ChatBL>();
             services.AddScoped<IStrapiBL, StrapiBL>();
             services.AddScoped<IAgendaBL, AgendaBL>();
         }
@@ -93,6 +95,7 @@ namespace Inovatec.WebSummit.ServiceInitializer
             services.AddHttpContextAccessor();
             services.AddTransient<IUserService, UserService>();
             services.AddTransient<IEmailService, EmailService>();
+            services.AddSignalR();
             services.AddSingleton<IStrapiProxy, StrapiProxy>();
             services.AddSingleton<IStrapiProxyAuth, StrapiProxyAuth>();
         }

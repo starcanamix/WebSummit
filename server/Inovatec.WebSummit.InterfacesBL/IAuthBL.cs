@@ -1,5 +1,5 @@
+﻿﻿using Inovatec.WebSummit.Models.Entity;
 ﻿using Inovatec.WebSummit.Models.Common;
-using Inovatec.WebSummit.Models.Entity;
 using Inovatec.WebSummit.Models.ViewModels;
 
 namespace Inovatec.WebSummit.InterfacesBL
@@ -15,14 +15,7 @@ namespace Inovatec.WebSummit.InterfacesBL
         /// A <see cref="User"/> object if the credentials are valid; otherwise, <c>null</c>.
         /// </returns>
         Task<ActionResultResponse<LoginResponse>> LoginAsync(string email, string password);
-
-        /// <summary>
-        /// Registers a new user in the system if the email is not already taken.
-        /// Encrypts the password, sets default metadata, and sends a confirmation response.
-        /// </summary>
-        /// <param name="user">The user object containing registration details.</param>
-        /// <returns>An ActionResultResponse containing a success message or error if the email already exists or insertion fails.</returns>
-        Task<ActionResultResponse<SignupResponse>> SignupAsync(User user);
+        Task<ActionResultResponse<SignupResponse>> SignupAsync(SignupRequest request);
 
         /// <summary>
         /// Generates a password reset token for the user with the specified email.

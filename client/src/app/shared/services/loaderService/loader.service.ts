@@ -10,12 +10,13 @@ export class LoaderService {
 
     public connectToSignal(loadingSignal: Signal<boolean>): void {
         this.effectRef?.destroy();
-        effect(() => {
+        this.effectRef = effect(() => {
             loadingSignal() ? this.show() : this.hide();
         });
     }
 
     public disconnect(): void {
+        this.hide();
         this.effectRef?.destroy();
         this.effectRef = null;
     }

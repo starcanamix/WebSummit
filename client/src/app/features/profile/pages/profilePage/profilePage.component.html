@@ -205,7 +205,7 @@
                             </div>
                         }
                     } @else {
-                        <button matButton="filled" class="chatButton" type="button">
+                        <button matButton="filled" class="chatButton" type="button" (click)="openChat(user.id)">
                             {{ 'chat' | transloco }}
                         </button>
                     }
@@ -254,6 +254,7 @@
                             </mat-form-field>
                         }
                     </div>
+
                     <div id="lectures" class="box">
                         <h1 class="lecTitle">{{ 'lectures' | transloco }}</h1>
                         @if (agendaReady()) {

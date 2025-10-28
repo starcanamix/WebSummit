@@ -1,24 +1,40 @@
 .dashboard-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 16px;
-    font-family: 'Roboto', sans-serif;
-    background-color: #f4f6f8;
-    width: 100dvw;
-    min-height: 100dvh;
+    align-self: center;
+    justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  font-family: 'Roboto', sans-serif;
+  width: 100%;
+  min-height: fit-content;
+  line-height: 1rem;
 }
 
 .filter-card {
-    width: 90%;
-    max-width: 90%;
-    margin-bottom: 16px;
-    border-radius: 8px;
-    padding: 10px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+    outline: 2px solid #154a72;
+  width: 90%;
+  max-width: 90%;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-title {
+    font-size: 20px;
 }
 
 .filter-card mat-card-title {
     padding: 20px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 10px;
+    width: 60%;
 }
 
 mat-card-content {
@@ -26,6 +42,8 @@ mat-card-content {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
+    gap: 20px;
+    flex-direction: column;
 }
 
 .filters {
@@ -35,14 +53,16 @@ mat-card-content {
 }
 
 .table-wrapper {
-    position: relative;
-    width: 90%;
-    max-width: 90%;
-    min-height: fit-content;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
+        box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+    outline: 2px solid #154a72;
+  position: relative;
+  width: 90%;
+  max-width: 90%;
+  min-height: fit-content;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0px 2px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
 }
 
 .users-table {
@@ -55,12 +75,12 @@ mat-card-content {
 }
 
 .users-table thead {
-    background: #0078d4;
-    color: white;
-    font-weight: bold;
-    position: sticky;
-    top: 0;
-    z-index: 2;
+  background: #2b85df;
+  color: white;
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+  z-index: 2;
 }
 
 .users-table thead,
@@ -108,22 +128,22 @@ mat-card-content {
 
 .users-table th:nth-child(3),
 .users-table td:nth-child(3) {
-    width: 5%;
+  width: 12%;
 }
 
 .users-table th:nth-child(4),
 .users-table td:nth-child(4) {
-    width: 10%;
+  width: 5%;
 }
 
 .users-table th:nth-child(5),
 .users-table td:nth-child(5) {
-    width: 5%;
+  width: 10%;
 }
 
 .users-table th:nth-child(6),
 .users-table td:nth-child(6) {
-    width: 10%;
+  width: 5%;
 }
 
 .users-table th:nth-child(7),
@@ -132,17 +152,25 @@ mat-card-content {
     text-align: left;
 }
 
+.users-table th:nth-child(8),
+.users-table td:nth-child(8) {
+  width: 10%;
+  text-align: center;
+}
+
+
 .scroll-body {
-    display: block;
-    max-height: 400px;
-    overflow-y: auto;
-    width: 100%;
+  display: block;
+  min-height: fit-content;
+  overflow: hidden;
+  width: 100%;
 }
 
 .scroll-body tr {
-    display: table;
-    width: 100%;
-    table-layout: fixed;
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  overflow-y: auto;
 }
 
 .no-data {
@@ -152,11 +180,13 @@ mat-card-content {
 }
 
 .paginator-wrapper {
-    background: #f4f6f8;
-    padding: 12px;
-    display: flex;
-    justify-content: center;
-    border-top: 1px solid #e0e0e0;
+    align-self: center;
+    justify-self: center;
+  background: #f4f6f8;
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid #e0e0e0;
 }
 
 .mat-progress-spinner {
@@ -193,10 +223,10 @@ mat-card-content {
 }
 
 .actions-cell button {
-    max-width: 100%;
-    text-align: left;
-    white-space: normal;
-    overflow-wrap: break-word;
+  max-width: 100%;
+  font-size: 15px;
+  text-align: center;
+  word-break: keep-all;
 }
 
 .status-cell {
@@ -244,6 +274,10 @@ mat-card-content {
     font-size: inherit;
 }
 
+::ng-deep .mat-mdc-form-field-subscript-wrapper {
+  display: none !important;
+}
+
 @media (max-width: 1024px) {
     .users-table {
         font-size: 14px;
@@ -252,36 +286,59 @@ mat-card-content {
         font-size: 13px;
     }
 
-    .status-buttons .status-icon {
-        font-size: 13px;
-        word-wrap: break-word;
-        overflow-wrap: break-word;
+    .users-table th:nth-child(5),
+    .users-table td:nth-child(5) {
+    width: 15%;
     }
+
+    .users-table th:nth-child(6),
+    .users-table td:nth-child(6) {
+    width: 10%;
+    }
+
+
 }
 
 @media (max-width: 768px) {
-    .filters {
-        flex-direction: column;
-    }
-    .table-wrapper {
-        max-width: 100%;
-    }
-    .users-table th,
-    .users-table td {
-        padding: 8px;
-        font-size: 12px;
-    }
-    .actions-cell button {
-        font-size: 12px;
-    }
-    .scroll-body {
-        max-height: 300px;
+  .filters {
+    flex-direction: column;
+  }
+  .table-wrapper {
+    max-width: 100%;
+  }
+  .users-table th, .users-table td {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .actions-cell button {
+    font-size: 12px;
+    word-break: break-all;
+  }
+  .scroll-body {
+    max-height: 300px;
+  }
+
+.users-table th:nth-child(5),
+.users-table td:nth-child(5) {
+  width: 15%;
+}
+
+.users-table th:nth-child(6),
+.users-table td:nth-child(6) {
+  width: 15%;
+}
+
+
+    .users-table th:nth-child(8),
+    .users-table td:nth-child(8) {
+    width: 25%;
+    text-align: center;
     }
 
-    .status-buttons .status-icon {
-        font-size: 12px;
-        word-wrap: break-word;
-        overflow-wrap: break-word;
+  .status-buttons .status-icon {
+    font-size: 12px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
     }
 }
 

@@ -2,7 +2,6 @@
 using Inovatec.WebSummit.InterfacesBL;
 using Inovatec.WebSummit.InterfacesUI;
 using Inovatec.WebSummit.Models.Common;
-using Inovatec.WebSummit.Models.Entity;
 using Inovatec.WebSummit.Models.ViewModels;
 
 namespace Inovatec.WebSummit.UI
@@ -32,15 +31,7 @@ namespace Inovatec.WebSummit.UI
 
         public async Task<ActionResultResponse<SignupResponse>> SignupAsync(SignupRequest request)
         {
-            var user = new User
-            {
-                FirstName = request.FirstName,
-                LastName = request.LastName,
-                Email = request.Email,
-                Password = request.Password
-            };
-
-            return await _authBL.SignupAsync(user);
+            return await _authBL.SignupAsync(request);
         }
 
         public async Task<ActionResultResponse<string>> RequestPasswordResetAsync(string email)
@@ -70,6 +61,7 @@ namespace Inovatec.WebSummit.UI
                     Message = "Password has been reset successfully."
                 }
             };
+
         }
 
         public async Task<ActionResultResponse<bool>> ValidateResetTokenAsync(string token)

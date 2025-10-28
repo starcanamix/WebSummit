@@ -144,5 +144,32 @@
     "alreadyParticipating": "Already participating.",
     "notParticipating": "User is not participant.",
     "successRegOffLecture": "You have been unregistered of lecture.",
-    "aboutPresenter": "About Presenter"
+    "aboutPresenter": "About Presenter",
+
+    "keepMessages": "Keep messages",
+    "emptyChat": "Empty chat",
+    "nameOrEmail": "User Name or Email",
+    "newChat": "Create New Chat",
+    "chatName": "Chat Name",
+    "chatNameRequired": "Chat name is required for group chats",
+    "create": "Create",
+    "chatMembers": "Chat Members",
+    "allMembers": "All Members",
+    "createPersonal": "Create Personal Chat",
+    "createCompany": "Create Company Chat",
+    "companySelected": "Company Selected",
+    "renameChat": "Rename Chat",
+    "rename": "Rename",
+    "chats": "Chats",
+    "noMessages": "No Messages",
+    "leaveChat": "Leave Chat",
+    "addUsers": "Add Users",
+    "manyUsers": "Many users are ",
+    "typing": "typing",
+    "send": "Send",
+    "noChatsSelected": "No chats selected",
+    "typeMessage": "Type a message",
+    "atLeastThreeCharacters": "Enter at least 3 characters...",
+    "chatHubNotConnected": "Chat hub not connected. Dialog closed."
+
 }

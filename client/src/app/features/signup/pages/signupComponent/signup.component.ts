@@ -36,14 +36,9 @@ export class SignupComponent {
         {
             firstName: ['', Validators.required],
             lastName: ['', Validators.required],
-            email: [
-                '',
-                [
-                    Validators.required,
-                    Validators.pattern('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+.[a-zA-Z]{2,}$'),
-                ],
-            ],
-            password: ['', Validators.required],
+            email: ['', [Validators.required, Validators.pattern('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$')]],
+            company: ['', Validators.required],
+            password: ['', [Validators.required, Validators.pattern('^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$')]],
             confirmPassword: ['', Validators.required],
         },
         {
@@ -58,7 +53,8 @@ export class SignupComponent {
             !this.form.value.email ||
             !this.form.value.password ||
             !this.form.value.firstName ||
-            !this.form.value.lastName
+            !this.form.value.lastName ||
+            !this.form.value.company
         ) {
             return;
         }
@@ -67,6 +63,7 @@ export class SignupComponent {
             firstName: this.form.value.firstName,
             lastName: this.form.value.lastName,
             email: this.form.value.email,
+            company: this.form.value.company,
             password: this.form.value.password,
         };
 
@@ -144,6 +141,10 @@ export class SignupComponent {
 
     get confirmPassword(): AbstractControl | null {
         return this.form.get('confirmPassword');
+    }
+
+    get companyName(): AbstractControl | null {
+        return this.form.get('company');
     }
 
     goToSignup(): void {

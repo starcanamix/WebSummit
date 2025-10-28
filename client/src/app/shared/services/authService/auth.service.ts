@@ -15,7 +15,7 @@ import { UserDto } from '../../models/userDto.model';
     providedIn: 'root',
 })
 export class AuthService {
-    private readonly apiUrl = `${environment.API_URL}/auth`;
+    private readonly apiUrl = `${environment.backendUrl}/api/auth`;
 
     private readonly http: HttpClient = inject(HttpClient);
     private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
@@ -59,6 +59,7 @@ export class AuthService {
                 firstName: payload.firstName,
                 lastName: payload.lastName,
                 role: payload.role,
+                profilePicture: null,
             };
 
             return user;

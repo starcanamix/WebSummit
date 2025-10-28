@@ -7,6 +7,7 @@ import { LoginRequest } from '../../models/loginRequest.model';
 import { AuthService } from '../../../../shared/services/authService/auth.service';
 import { LoaderService } from '../../../../shared/services/loaderService/loader.service';
 import { SharedImportsModule } from '../../../../shared/modules/sharedImports.module';
+import { finalize } from 'rxjs';
 import { TranslateMenuComponent } from '../../../../shared/components/translateMenu/translateMenu.component';
 import { TranslateService } from '../../../../core/internationalization/translate.service';
 
@@ -53,9 +54,10 @@ export class LoginPage {
             password: this.profileForm.value.password,
         };
 
-        this.authService.login(loginRequest).subscribe({
+        this.authService.login(loginRequest)
+        .pipe(finalize(() => this.isLoading.set(false)))
+        .subscribe({
             next: (response) => {
-                this.isLoading.set(false);
                 if (response?.success && response.data) {
                     this.error.set(null);
                     this.localStorageService.setUserCredentials(response.data);
@@ -66,9 +68,10 @@ export class LoginPage {
                         this.translateService.translate(x)
                     );
                     this.error.set(response.errors);
-                    this.isLoading.set(false);
                 }
             },
+            error: () => {
+            }
         });
     }
 

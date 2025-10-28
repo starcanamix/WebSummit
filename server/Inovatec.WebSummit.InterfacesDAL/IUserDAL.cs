@@ -1,9 +1,10 @@
 ﻿using Inovatec.WebSummit.Models.Entity;
 using Inovatec.WebSummit.Models.ViewModels;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace Inovatec.WebSummit.InterfacesDAL
 {
-    public interface IUserDAL: IBaseDAL<User>
+    public interface IUserDAL : IBaseDAL<User>
     {
         /// <summary>
         /// Retrieves a user entity from the database based on the provided email address.
@@ -38,13 +39,24 @@ namespace Inovatec.WebSummit.InterfacesDAL
         /// <param name="sortBy">The field to sort by (e.g., "name", "createdAt").</param>
         /// <param name="ascending">Specifies whether sorting should be in ascending order.</param>
         /// <returns>A paginated result containing the list of users and the total count.</returns>
-        /// 
-        Task<PaginationResult<UserDto>> GetUsersAsync(string? firstName, string? lastName, string? email, string? role, int pageIndex, int pageSize, string? sortBy, bool? ascending);
+        Task<PaginationResult<User>> GetUsersAsync(string? firstName, string? lastName, string? email, string? role, int pageIndex, int pageSize, string? sortBy, bool? ascending, string? username, string? company);
+        /// <summary>
+        /// Retrieves a user entity from the database based on the provided id.
+        /// </summary>
+        /// <param name="email">The id of the user to retrieve.</param>
+        /// <returns>A task that represents the asynchronous operation. The task result contains the <see cref="User"/> entity if found; otherwise, <c>null</c>.</returns>
+        Task<User?> GetUserByIdAsync(long id);
 
         /// <summary>
         /// Retrieves a user profile from the database by user ID, including profile picture data if available.
         /// </summary>
         /// <param name="id">The ID of the user whose profile is being retrieved.</param>
         Task<User?> GetUserProfileAsync(int id);
+
+        Task<List<User>> GetUsersByIdsAsync(List<long> userIds);
+
+        Task<List<User>> GetUsersByCompanyNameAsync(string companyName);
+
+        Task<List<string>> GetCompaniesAsync(string company);
     }
 }

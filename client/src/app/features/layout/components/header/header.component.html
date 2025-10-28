@@ -4,9 +4,10 @@
         <img src="assets/images/company-logo.png" alt="" id="logo" (click)="goToHome()" />
         <div id="menu">
             <p (click)="goToHome()">{{"home" | transloco}}</p>
-            @if (getRole() == "Admin") {
+             @if (getRole() == "Admin") {
                 <p (click)="goToAdminDashboard()">{{"adminDash" | transloco}}</p>
             }
+            <p (click)="goToChats()">Chats</p>
             <p (click)="goToLectures()">{{ 'lectures' | transloco }}</p>
         </div>
         @if(menuVisible) {
@@ -32,12 +33,17 @@
                         <mat-icon>person</mat-icon> {{"myProfile" | transloco}}
                     </button>
                     </div>
-                <button mat-menu-item (click)="logout()" id="lastItem">
-                    <mat-icon>exit_to_app</mat-icon>{{"logout" | transloco}}
-                </button>
-                } @else {
-                    <p (click)="goToLogin()">{{"logReg" | transloco}}</p>
-                }
+                    <button mat-menu-item (click)="goToHome()"><mat-icon>home</mat-icon>Home</button>
+                    <button mat-menu-item (click)="goToAdminDashboard()"><mat-icon>dashboard</mat-icon>Admin Dashboard</button>
+                    <button mat-menu-item (click)="goToChats()"><mat-icon>chat</mat-icon>Chats</button>
+                    <div style="height: 1px; background-color: rgb(189, 189, 189); width: 100%;"></div>
+                    <button mat-menu-item (click)="goToProfile()"><mat-icon>person</mat-icon>My Profile</button>
+                    <button mat-menu-item (click)="logout()" id="lastItem"><mat-icon>exit_to_app</mat-icon>{{"logout" | transloco}}</button>
+
+
+            } @else {
+                <p (click)="goToLogin()">{{"logReg" | transloco}}</p>
+            }
             </nav>
         }
     </div>

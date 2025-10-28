@@ -1,4 +1,5 @@
-﻿using Inovatec.WebSummit.Common.Config;
+﻿using Azure.Core;
+using Inovatec.WebSummit.Common.Config;
 using Inovatec.WebSummit.Common.Helper;
 using Inovatec.WebSummit.Common.Services.EmailService;
 using Inovatec.WebSummit.InterfacesBL;
@@ -60,7 +61,14 @@ namespace Inovatec.WebSummit.BL
                 }
 
                 bool isPasswordValid = false;
-                isPasswordValid = PasswordHelper.Verify(password, user.Password);
+
+                try
+                {
+                    isPasswordValid = PasswordHelper.Verify(password, user.Password) ? true : false;
+                }
+                catch (Exception ex)
+                {
+                }
 
                 if (!isPasswordValid)
                 {
@@ -85,12 +93,12 @@ namespace Inovatec.WebSummit.BL
             }
         }
 
-        /// <inheritdoc cref="IAuthBL.SignupAsync(User)" />
-        public async Task<ActionResultResponse<SignupResponse>> SignupAsync(User user)
+        /// <inheritdoc cref="IAuthBL.SignupAsync(SingupRequest)" />
+        public async Task<ActionResultResponse<SignupResponse>> SignupAsync(SignupRequest request)
         {
             using (var unitOfWork = _unitOfWorkProvider.Begin())
             {
-                bool existingUser = await unitOfWork.UserDAL.EmailExistsAsync(user.Email);
+                bool existingUser = await unitOfWork.UserDAL.EmailExistsAsync(request.Email);
                 if (existingUser)
                 {
                     return new ActionResultResponse<SignupResponse>
@@ -103,11 +111,18 @@ namespace Inovatec.WebSummit.BL
                     };
                 }
 
-                user.Password = PasswordHelper.EncryptPassword(user.Password);
-                user.CreatedById = 6;
-                user.CreatedBy = null;
-                user.CreatedOn = DateTime.UtcNow;
-                user.ApprovalStatus = (int)ApprovalStatus.Pending;
+                User user = new()
+                {
+                    FirstName = request.FirstName,
+                    LastName = request.LastName,
+                    Email = request.Email,
+                    Password = PasswordHelper.EncryptPassword(request.Password),
+                    CreatedById = 6,
+                    CreatedBy = await unitOfWork.UserDAL.GetUserByIdAsync(6),
+                    CreatedOn = DateTime.UtcNow,
+                    ApprovalStatus = (int)ApprovalStatus.Pending,
+                    Company = request.Company,
+                };
 
                 await unitOfWork.UserDAL.InsertAsync(user);
                 await unitOfWork.SaveChangesAsync();
@@ -158,6 +173,7 @@ namespace Inovatec.WebSummit.BL
                 user.ResetPasswordToken = token;
                 user.ResetPasswordTokenExpiry = DateTime.UtcNow.AddMinutes(5);
                 user.ResetPasswordTokenUsed = false;
+                Console.WriteLine(user.ResetPasswordToken);
 
                 await uow.SaveChangesAsync();
 
@@ -206,11 +222,10 @@ namespace Inovatec.WebSummit.BL
                 if (user == null)
                     return false;
 
-                if (user.ResetPasswordTokenExpiry < DateTime.UtcNow || user.ResetPasswordTokenUsed)
+                if (user.ResetPasswordTokenExpiry < DateTime.UtcNow)
                 {
                     user.ResetPasswordToken = null;
                     user.ResetPasswordTokenExpiry = null;
-                    user.ResetPasswordTokenUsed = false;
 
                     await uow.SaveChangesAsync();
 

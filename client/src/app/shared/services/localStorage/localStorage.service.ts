@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { LocalStorageConstants } from '../../constants/localStorageConstants';
+import { LocalStorageConstants } from '../../constants/localStorage.constants';
 import { LoginResponse } from '../../../features/login/models/loginResponse.model';
 import { jwtDecode } from 'jwt-decode';
 
@@ -29,10 +29,36 @@ export class LocalStorageService {
 
     getUserId(): number {
         const token = localStorage.getItem(LocalStorageConstants.jwt);
+
         if (token) {
             const decoded: any = jwtDecode(token);
-            return decoded.nameid;
+            return Number(decoded.nameid);
+
         } else return 0;
+    }
+
+    getUserRole(): string {
+        const token = localStorage.getItem(LocalStorageConstants.jwt);
+
+        if (token) {
+            const decoded: any = jwtDecode(token);
+            return decoded.role;
+
+        } else return "";
+    }
+
+    getAdminFilters() {
+        const stored = localStorage.getItem('adminFilters');
+        if(stored) return  JSON.parse(stored);
+        return null;
+    }
+
+    clearAdminFilters(): any {
+        localStorage.removeItem('adminFilters');
+    }
+
+    saveAdminFilters(filters: any): void {
+        localStorage.setItem('adminFilters', JSON.stringify(filters));
     }
 
     changeLanguage(lang: string): void {

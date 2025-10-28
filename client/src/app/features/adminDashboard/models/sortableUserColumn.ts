@@ -1,1 +1,1 @@
-export type SortableUserColumn = 'name' | 'createdAt';
+export type SortableUserColumn = 'name' | 'createdOn';

@@ -45,6 +45,7 @@ export class HeaderComponent implements OnInit {
         this.userService.getUser(this.localStorageService.getUserId()).subscribe({
             next: (user: UserProfile) => {
                 this.user = user;
+
                 if (user.profilePictureFile) {
                     let image = `data:${user.mimeType};base64,${user.profilePictureFile}`;
                     this.userService.updateImageSrc(image);
@@ -62,6 +63,10 @@ export class HeaderComponent implements OnInit {
 
     goToAdminDashboard(): void {
         this.navigationService.gotToAdminDashboard();
+    }
+
+    goToChats(): void {
+        this.navigationService.goToChats();
     }
 
     getRole(): string | null | undefined {

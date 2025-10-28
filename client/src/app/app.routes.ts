@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { unauthorizedGuard } from './core/guards/unauthorized.guard';
 import { roleGuard } from './core/guards/role.guard';
+import { authorizedGuard } from './core/guards/authorized.guard';
 
 export const routes: Routes = [
     {
@@ -25,6 +26,14 @@ export const routes: Routes = [
                         './features/adminDashboard/pages/adminDashboardComponent/adminDashboard.component'
                     ).then((m) => m.AdminDashboardComponent),
                 canActivate: [roleGuard(['Admin'])],
+            },
+            {
+                path: 'chats',
+                loadComponent: () =>
+                    import('./features/chat/pages/chatComponent/chat.component').then(
+                        (m) => m.ChatComponent
+                    ),
+                    canActivate: [authorizedGuard],
             },
             {
                 path: 'user/:id',
@@ -72,7 +81,7 @@ export const routes: Routes = [
     {
         path: 'forbidden',
         loadComponent: () =>
-            import('./shared/pages/forbidden/forbidden.component').then(
+            import('./shared/pages/forbiddenComponent/forbidden.component').then(
                 (m) => m.ForbiddenComponent
             ),
     },

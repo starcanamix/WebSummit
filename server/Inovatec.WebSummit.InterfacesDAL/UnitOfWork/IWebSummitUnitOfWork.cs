@@ -3,6 +3,9 @@
     public interface IWebSummitUnitOfWork : IUnitOfWork
     {
         IUserDAL UserDAL { get; }
+        IChatDAL ChatDAL{ get; }
+        IMessageDAL MessageDAL { get; }
         IFileStorageDAL FileStorageDAL { get; }
+        IChatParticipantDAL ChatParticipantDAL{ get; }
     }
 }

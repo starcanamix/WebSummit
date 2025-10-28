@@ -1,5 +1,5 @@
 import { AuthService } from './../../../../shared/services/authService/auth.service';
-import { Component, DestroyRef, inject, signal, WritableSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, ViewChild, WritableSignal, DestroyRef } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { User } from '../../../../shared/models/user.model';
 import { PageEvent } from '@angular/material/paginator';
@@ -11,6 +11,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { LoaderService } from '../../../../shared/services/loaderService/loader.service';
 import { SharedImportsModule } from '../../../../shared/modules/sharedImports.module';
 import { ConfirmationDialogComponent } from '../../../../shared/components/confirmationDialog/confirmationDialog.component';
+import { LocalStorageService } from '../../../../shared/services/localStorage/localStorage.service';
 import { TranslateService } from '../../../../core/internationalization/translate.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subscription } from 'rxjs';
@@ -20,30 +21,36 @@ import { Subscription } from 'rxjs';
     imports: [SharedImportsModule],
     templateUrl: './adminDashboard.component.html',
     styleUrl: './adminDashboard.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
+
 export class AdminDashboardComponent {
-    private snackBar: MatSnackBar = inject(MatSnackBar);
-    private userService: UserService = inject(UserService);
-    public matDialog: MatDialog = inject(MatDialog);
-    private authService: AuthService = inject(AuthService);
+    @ViewChild('scrollTarget') scrollTarget!: ElementRef;
+    readonly panelOpenState = signal(false);
 
-    public sortBy: WritableSignal<string> = signal<string>('createdAt');
-    public ascending: WritableSignal<boolean> = signal<boolean>(true);
-    public approvalStatus: WritableSignal<number> = signal<number>(0);
-    public loaderService: LoaderService = inject(LoaderService);
+    snackBar: MatSnackBar = inject(MatSnackBar);
+    userService: UserService = inject(UserService);
+    matDialog: MatDialog = inject(MatDialog);
+    authService: AuthService = inject(AuthService);
+    localStorageService: LocalStorageService = inject(LocalStorageService);
+    loaderService: LoaderService = inject(LoaderService);
 
-    public users: WritableSignal<User[]> = signal<User[]>([]);
-    public totalCount: WritableSignal<number> = signal<number>(0);
-    public pageIndex: WritableSignal<number> = signal<number>(1);
-    public pageSize: WritableSignal<number> = signal<number>(10);
-    public firstNameFilter: WritableSignal<string> = signal<string>('');
-    public lastNameFilter: WritableSignal<string> = signal<string>('');
-    public emailFilter: WritableSignal<string> = signal<string>('');
-    public roleFilter: WritableSignal<string> = signal<string>('');
-    public isLoading: WritableSignal<boolean> = signal<boolean>(false);
+    protected sortBy: WritableSignal<string> = signal<string>('createdOn');
+    protected ascending: WritableSignal<boolean> = signal<boolean>(true);
+    protected approvalStatus: WritableSignal<number> = signal<number>(0);
+    protected users: WritableSignal<User[]> = signal<User[]>([]);
+    protected totalCount: WritableSignal<number> = signal<number>(0);
+    protected  pageIndex: WritableSignal<number> = signal<number>(1);
+    protected pageSize: WritableSignal<number> = signal<number>(10);
+    protected firstNameFilter: WritableSignal<string> = signal<string>('');
+    protected lastNameFilter: WritableSignal<string> = signal<string>('');
+    protected emailFilter: WritableSignal<string> = signal<string>('');
+    protected companyFilter: WritableSignal<string> = signal<string>('');
+    protected roleFilter: WritableSignal<string> = signal<string>('');
+    protected isLoading: WritableSignal<boolean> = signal<boolean>(false);
+
+    roleControl = new FormControl('');
     private destroyRef = inject(DestroyRef);
-
-    public roleControl = new FormControl('');
     private readonly translateService: TranslateService = inject(TranslateService);
 
     constructor() {
@@ -51,6 +58,8 @@ export class AdminDashboardComponent {
     }
     statusLabels: { [key: number]: string } = {};
     ngOnInit(): void {
+        this.loadFiltersFromLocalStorage();
+        this.loadUsers();
         this.translateService.languageChanges$
             .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe((lang) => {
@@ -64,7 +73,50 @@ export class AdminDashboardComponent {
             });
     }
 
+    applyFilters(): void {
+        this.localStorageService.saveAdminFilters({
+            firstName: this.firstNameFilter(),
+            lastName: this.lastNameFilter(),
+            email: this.emailFilter(),
+            role: this.roleFilter(),
+            company: this.companyFilter(),
+        });
+        this.pageIndex.set(1);
+        this.loadUsers();
+    }
+
+    clearFilters(): void {
+        this.firstNameFilter.set('');
+        this.lastNameFilter.set('');
+        this.emailFilter.set('');
+        this.roleFilter.set('');
+        this.companyFilter.set('');
+        this.localStorageService.clearAdminFilters();
+        this.pageIndex.set(1);
+        this.loadUsers();
+    }
+
+    loadFiltersFromLocalStorage(): void {
+        const filters = this.localStorageService.getAdminFilters();
+        this.roleControl.setValue(this.roleFilter());
+        if (filters) {
+            this.firstNameFilter.set(filters.firstName || '');
+            this.lastNameFilter.set(filters.lastName || '');
+            this.emailFilter.set(filters.email || '');
+            this.roleFilter.set(filters.role || '');
+            this.companyFilter.set(filters.company || '');
+        }
+    }
+
+
+    scrollToTop(): void {
+        if (this.scrollTarget) {
+        this.scrollTarget.nativeElement.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
     loadUsers(): void {
+        this.loadFiltersFromLocalStorage();
         this.isLoading.set(true);
 
         const queryParams: UserQueryParams = {
@@ -72,6 +124,7 @@ export class AdminDashboardComponent {
             lastName: this.lastNameFilter(),
             email: this.emailFilter(),
             role: this.roleFilter(),
+            company: this.companyFilter(),
             pageIndex: this.pageIndex(),
             pageSize: this.pageSize(),
             sortBy: this.sortBy(),
@@ -109,22 +162,22 @@ export class AdminDashboardComponent {
 
     updateEmailFilter(value: string): void {
         this.emailFilter.set(value);
-        this.pageIndex.set(1);
+    }
+
+    updateCompanyFilter(value: string): void {
+        this.companyFilter.set(value);
     }
 
     updateRoleFilter(value: string): void {
         this.roleFilter.set(value);
-        this.pageIndex.set(1);
     }
 
     updateFirstNameFilter(value: string): void {
         this.firstNameFilter.set(value);
-        this.pageIndex.set(1);
     }
 
     updateLastNameFilter(value: string): void {
         this.lastNameFilter.set(value);
-        this.pageIndex.set(1);
     }
 
     private dialogSubscription?: Subscription;
@@ -180,7 +233,7 @@ export class AdminDashboardComponent {
     }
 
     sortByDate(): void {
-        this.sortBy.set('createdAt');
+        this.sortBy.set('createdOn');
         this.ascending.update((prev) => !prev);
         this.loadUsers();
     }
@@ -222,6 +275,7 @@ export class AdminDashboardComponent {
             },
         });
     }
+
 
     ngOnDestroy(): void {
         this.loaderService.disconnect();

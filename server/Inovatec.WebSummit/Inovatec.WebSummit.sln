@@ -35,6 +35,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Inovatec.WebSummit.UI", "..
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Inovatec.WebSummit.InterfacesUI", "..\Inovatec.WebSummit.InterfacesUI\Inovatec.WebSummit.InterfacesUI.csproj", "{2FB12F57-162C-409C-9440-174F3187F8F7}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Hubs", "Hubs", "{B518C38F-5EB1-4ED1-BE34-549F747913DB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Inovatec.WebSummit.Hubs", "..\Inovatec.WebSummit.Hubs\Inovatec.WebSummit.Hubs.csproj", "{AA89B802-AF17-453A-B0F9-FD7D3E33790F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -81,6 +85,10 @@ Global
 		{2FB12F57-162C-409C-9440-174F3187F8F7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2FB12F57-162C-409C-9440-174F3187F8F7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2FB12F57-162C-409C-9440-174F3187F8F7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AA89B802-AF17-453A-B0F9-FD7D3E33790F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AA89B802-AF17-453A-B0F9-FD7D3E33790F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AA89B802-AF17-453A-B0F9-FD7D3E33790F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AA89B802-AF17-453A-B0F9-FD7D3E33790F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -96,6 +104,7 @@ Global
 		{3D17D1E3-B6BD-4F50-BEE6-CD51051FBD67} = {058CB6C1-EBF7-4A01-BEC5-CACC98870B08}
 		{D871A42B-879B-4D4F-8BAD-867112CE752E} = {D9F49D1E-2728-477A-BC90-EC5782385DC6}
 		{2FB12F57-162C-409C-9440-174F3187F8F7} = {D9F49D1E-2728-477A-BC90-EC5782385DC6}
+		{AA89B802-AF17-453A-B0F9-FD7D3E33790F} = {B518C38F-5EB1-4ED1-BE34-549F747913DB}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {0269B6B5-8953-4D40-8D8A-77466EF6559A}

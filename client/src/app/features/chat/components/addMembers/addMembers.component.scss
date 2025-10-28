@@ -1,0 +1,279 @@
+.dialog-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    width: 500px;
+    max-width: 500px;
+    height: fit-content;
+    max-height: 700px;
+    box-sizing: border-box;
+
+    h2 {
+        font-weight: 500;
+    }
+}
+
+.dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 40px;
+}
+
+.select {
+    flex: 1;
+    min-width: fit-content;
+    max-width: 25%;
+    font-size: 18px;
+}
+
+.buttons {
+    display: flex;
+    align-self: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    min-height: fit-content;
+    gap: 30px;
+    padding: 15px;
+    padding-inline: 20px;
+    height: fit-content;
+    min-height: fit-content;
+}
+
+.add-wrapper {
+    width: 100%;
+    height: 60px;
+    position: relative;
+}
+
+.user-input {
+    width: 100%;
+    max-width: 100%;
+}
+
+.name-input {
+    width: 100%;
+}
+
+.close-icon:hover {
+    cursor: pointer;
+}
+
+.participants-container {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    width: 100%;
+
+    h2 {
+        padding: 0;
+        padding-bottom: 10px;
+        margin: 0;
+    }
+}
+
+.participants {
+    width: 100%;
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.participant {
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(85, 155, 212);
+    border-radius: 10px;
+    width: fit-content;
+    padding: 5px;
+
+    div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    background: #a0a0a094;
+    cursor: default;
+
+    &:hover {
+        background: #a0a0a094;
+    }
+}
+
+.participant-info {
+    font-weight: 500;
+    font-size: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+}
+
+.pfp {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+}
+
+::ng-deep #no-subscript .mat-mdc-form-field-subscript-wrapper {
+    display: none !important;
+}
+
+.user-list {
+    position: absolute;
+    border-radius: 5px;
+    background-color: white;
+    border: 1px solid #ccc;
+    width: 100%;
+    max-width: 100%;
+    max-height: 120px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    word-break: break-word;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    .user-added {
+        background-color: inherit;
+    }
+}
+
+.user-option {
+    padding: 8px;
+    position: relative;
+    justify-items: start;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+
+    &:hover {
+        cursor: pointer;
+        background-color: #f0f0f0;
+    }
+
+    .pfp-small {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+    }
+
+    .name,
+    .email {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        width: 100%;
+        max-width: 90%;
+    }
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+@media (max-width: 1024px) {
+    .dialog-container {
+        width: 100%;
+    }
+    .participant-info {
+        font-size: 14px;
+    }
+
+    .pfp {
+        width: 22px;
+        height: 22px;
+    }
+
+    .pfp-small {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dialog-container {
+        width: 100%;
+    }
+
+    .pfp-small {
+        width: 26px;
+        height: 26px;
+    }
+
+    .buttons {
+        align-items: stretch;
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .dialog-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .dialog-header {
+        padding-right: 20px;
+        gap: 0;
+    }
+
+    .title {
+        font-size: 20px;
+    }
+
+    .select {
+        min-width: 0;
+        max-width: 60px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .participants {
+        flex-direction: column;
+    }
+
+    .buttons {
+        align-items: stretch;
+        gap: 10px;
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 319px) {
+    .dialog-container {
+        width: 100%;
+        max-width: 100px;
+    }
+
+    .buttons {
+        align-items: stretch;
+        gap: 8px;
+        margin-top: 10px;
+    }
+}

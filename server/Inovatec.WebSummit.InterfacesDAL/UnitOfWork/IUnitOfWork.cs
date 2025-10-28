@@ -1,4 +1,6 @@
-﻿namespace Inovatec.WebSummit.InterfacesDAL.UnitOfWork
+﻿using Inovatec.WebSummit.Models.Entity;
+
+namespace Inovatec.WebSummit.InterfacesDAL.UnitOfWork
 {
     public interface IUnitOfWork : IDisposable
     {

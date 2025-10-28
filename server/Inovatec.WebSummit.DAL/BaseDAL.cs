@@ -115,11 +115,17 @@ namespace Inovatec.WebSummit.DAL
         public virtual async Task DeleteAsync(long id)
         {
             var entity = await FindByIdAsync(id);
+            await DeleteAsync(entity);
+        }
+
+        public virtual async Task DeleteAsync(T? entity)
+        {
             if (entity != null)
             {
                 _dbSet.Remove(entity);
             }
         }
+
         #endregion
     }
 

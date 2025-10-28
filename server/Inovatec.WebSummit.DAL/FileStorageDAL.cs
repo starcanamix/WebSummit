@@ -11,5 +11,19 @@ namespace Inovatec.WebSummit.DAL
             return await _context.FileStorages
                     .FirstOrDefaultAsync(f => f.ObjectType == type && f.ObjectTypeId == id);
         }
+
+        public async Task AddFileAsync(FileStorage fileStorage)
+        {
+            await _dbSet.AddAsync(fileStorage);
+        }
+
+        public async Task<List<FileStorage>> GetFilesByUserIdsAsync(List<long> userIds)
+        {
+            return await _context.FileStorages
+                .Where(f =>
+                    f.ObjectType == "User"
+                    && userIds.Contains(f.ObjectTypeId))
+                .ToListAsync();
+        }
     }
 }

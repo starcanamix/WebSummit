@@ -16,6 +16,8 @@ public partial class WebSummitDbContext : DbContext
 
     public virtual DbSet<Chat> Chats { get; set; }
 
+    public virtual DbSet<ChatParticipant> ChatParticipants { get; set; }
+
     public virtual DbSet<FileStorage> FileStorages { get; set; }
 
     public virtual DbSet<Message> Messages { get; set; }
@@ -30,27 +32,26 @@ public partial class WebSummitDbContext : DbContext
 
             entity.ToTable("Chat");
 
+            entity.Property(e => e.CreatedOn).HasColumnType("datetime");
             entity.Property(e => e.Name).HasMaxLength(255);
 
-            entity.HasOne(d => d.Admin).WithMany(p => p.Chats)
-                .HasForeignKey(d => d.AdminId)
-                .HasConstraintName("FK__Chat__AdminId__5AEE82B9");
+            entity.HasOne(d => d.LastMessage).WithMany(p => p.Chats)
+                .HasForeignKey(d => d.LastMessageId)
+                .HasConstraintName("FK_Chat_Message_LastMessage");
+        });
 
-            entity.HasMany(d => d.Users).WithMany(p => p.ChatsNavigation)
-                .UsingEntity<Dictionary<string, object>>(
-                    "ChatParticipant",
-                    r => r.HasOne<User>().WithMany()
-                        .HasForeignKey("UserId")
-                        .HasConstraintName("FK__ChatParti__UserI__628FA481"),
-                    l => l.HasOne<Chat>().WithMany()
-                        .HasForeignKey("ChatId")
-                        .OnDelete(DeleteBehavior.ClientSetNull)
-                        .HasConstraintName("FK_ChatParticipants_Chat"),
-                    j =>
-                    {
-                        j.HasKey("ChatId", "UserId");
-                        j.ToTable("ChatParticipants");
-                    });
+        modelBuilder.Entity<ChatParticipant>(entity =>
+        {
+            entity.HasKey(e => new { e.ChatId, e.UserId });
+
+            entity.HasOne(d => d.Chat).WithMany(p => p.ChatParticipants)
+                .HasForeignKey(d => d.ChatId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_ChatParticipants_Chat");
+
+            entity.HasOne(d => d.User).WithMany(p => p.ChatParticipants)
+                .HasForeignKey(d => d.UserId)
+                .HasConstraintName("FK__ChatParti__UserI__628FA481");
         });
 
         modelBuilder.Entity<FileStorage>(entity =>
@@ -72,17 +73,13 @@ public partial class WebSummitDbContext : DbContext
 
         modelBuilder.Entity<Message>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Message__3214EC074C6B6D71");
-
             entity.ToTable("Message");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Content).IsRequired();
 
             entity.HasOne(d => d.Chat).WithMany(p => p.Messages)
                 .HasForeignKey(d => d.ChatId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Message__ChatId__5DCAEF64");
+                .HasConstraintName("FK_Message_ChatId");
 
             entity.HasOne(d => d.Sender).WithMany(p => p.Messages)
                 .HasForeignKey(d => d.SenderId)

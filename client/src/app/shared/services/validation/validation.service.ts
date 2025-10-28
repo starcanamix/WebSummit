@@ -21,11 +21,7 @@ export class ValidationService {
         return false;
     }
 
-    public isPattern(x?: AbstractControl | null): boolean {
-        if (x?.errors?.['pattern']) {
-            return true;
-        }
-
-        return false;
+    public isPattern(control?: AbstractControl | null): boolean {
+        return !!control && control.hasError('pattern') && (control.dirty || control.touched);
     }
 }
