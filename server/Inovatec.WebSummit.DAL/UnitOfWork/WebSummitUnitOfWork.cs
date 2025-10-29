@@ -33,6 +33,7 @@ namespace Inovatec.WebSummit.DAL.UnitOfWork
         /// </summary>
         public IFileStorageDAL FileStorageDAL => GetOrInitDAL<FileStorageDAL>();
 
+        public INotificationDAL NotificationDAL => GetOrInitDAL<NotificationDAL>();
         public IChatParticipantDAL ChatParticipantDAL => GetOrInitDAL<ChatParticipantDAL>();
     }
 }

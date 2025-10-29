@@ -37,6 +37,8 @@ namespace Inovatec.WebSummit.Common.Config
         public static string StrapiContentType { get; private set; } = string.Empty;
         #endregion
 
+        public static int TimerInterval { get; private set; } = 0;
+
         #region CORS
 
         public static string AllowUrl { get; private set; } = string.Empty;
@@ -98,6 +100,8 @@ namespace Inovatec.WebSummit.Common.Config
             StrapiContentType = configuration["StrapiConfiguration:ContentType"]!;
 
             #endregion
+
+            TimerInterval = int.Parse(configuration["Notifications:LectureCheckIntervalInMinutes"]!);
 
             _isConfigurationSetUp = true;
         }

@@ -29,6 +29,7 @@ namespace Inovatec.WebSummit.ServiceInitializer
                 .ForMember(dest => dest.LastMessage, opt => opt.MapFrom(src => src.LastMessage))
                 .ReverseMap();
 
+            CreateMap<AddNotificationDto, Notification>().ReverseMap();
         }
     }
 }

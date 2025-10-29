@@ -144,5 +144,14 @@
     "alreadyParticipating": "Déjà inscrit.",
     "notParticipating": "L'utilisateur n'est pas un participant.",
     "successRegOffLecture": "Vous avez été désinscrit du cours.",
-    "aboutPresenter": "À propos du présentateur"
+    "aboutPresenter": "À propos du présentateur",
+    "notification": "Notification",
+    "lecture": "Cours",
+    "startsIn": "commence dans 10 minutes.",
+    "notifications": "Notifications",
+    "markAllAsRead": "Tout marquer comme lu",
+    "latest": "Dernières",
+    "markAsRead": "Marquer comme lu",
+    "markAsUnread": "Marquer comme non lu",
+    "noNotifications": "Aucune notification trouvée."
 }

@@ -59,5 +59,7 @@ public partial class User
 
     public virtual User ModifiedBy { get; set; }
 
+    public virtual ICollection<Notification> Notifications { get; set; } = new List<Notification>();
+
     public virtual FileStorage ProfilePictureNavigation { get; set; }
 }

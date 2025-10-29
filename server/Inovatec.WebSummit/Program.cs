@@ -1,4 +1,6 @@
 using Inovatec.WebSummit.Common.Config;
+using Inovatec.WebSummit.Common.Services.LectureNotificationService;
+using Inovatec.WebSummit.Hubs.NotificationHub;
 using Inovatec.WebSummit.Common.Extensions;
 using Inovatec.WebSummit.Hubs;
 using Inovatec.WebSummit.Middlewares;
@@ -64,6 +66,20 @@ builder.Services.AddCors(options =>
 builder.Services.AddAuthentication("Bearer")
     .AddJwtBearer("Bearer", options =>
     {
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                var accessToken = context.Request.Query["access_token"];
+                var path = context.HttpContext.Request.Path;
+                if (!string.IsNullOrEmpty(accessToken) && path.StartsWithSegments("/notificationHub"))
+                {
+                    context.Token = accessToken;
+                }
+                return Task.CompletedTask;
+            }
+        };
+
         options.TokenValidationParameters = new TokenValidationParameters
         {
             NameClaimType = ClaimTypes.NameIdentifier,
@@ -94,6 +110,8 @@ builder.Services.AddAuthentication("Bearer")
 
 builder.Services.InitializeServices();
 
+builder.Services.AddHostedService<LectureNotificationService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline
@@ -110,6 +128,9 @@ app.MapHub<ChatHub>("/chathub");
 
 app.UseHttpsRedirection();
 app.UseAuthorization();
+
+app.MapHub<NotificationHub>("/notificationHub");
+
 app.MapControllers();
 
 app.Run();

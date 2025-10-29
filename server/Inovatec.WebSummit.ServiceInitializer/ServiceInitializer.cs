@@ -40,6 +40,7 @@ namespace Inovatec.WebSummit.ServiceInitializer
             services.AddScoped<IUserUI, UserUI>();
             services.AddScoped<IChatUI, ChatUI>();
             services.AddScoped<IAgendaUI, AgendaUI>();
+            services.AddScoped<INotificationUI, NotificationUI>();
         }
 
         /// <summary>
@@ -53,6 +54,7 @@ namespace Inovatec.WebSummit.ServiceInitializer
             services.AddScoped<IChatBL, ChatBL>();
             services.AddScoped<IStrapiBL, StrapiBL>();
             services.AddScoped<IAgendaBL, AgendaBL>();
+            services.AddScoped<INotificationBL, NotificationBL>();
         }
 
         /// <summary>
@@ -98,6 +100,7 @@ namespace Inovatec.WebSummit.ServiceInitializer
             services.AddSignalR();
             services.AddSingleton<IStrapiProxy, StrapiProxy>();
             services.AddSingleton<IStrapiProxyAuth, StrapiProxyAuth>();
+            services.AddSignalR();
         }
     }
 }

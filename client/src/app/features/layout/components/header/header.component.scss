@@ -1,5 +1,4 @@
 @use '@angular/material' as mat;
-@include mat.core();
 
 #logo {
     width: 200px;
@@ -37,7 +36,6 @@ header {
     justify-content: center;
     align-items: center;
     gap: 15px;
-
 }
 #menu {
     display: flex;
@@ -181,6 +179,7 @@ header {
     flex-direction: column;
     align-items: center;
     padding-top: 50px;
+    gap: 5px;
 }
 
 .defCur {
@@ -197,6 +196,154 @@ header {
     width: 100%;
 }
 
+.notif {
+    cursor: pointer;
+}
+
+.menuItem {
+    width: 450px;
+    min-height: 60px;
+    margin-bottom: 10px;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-top: 5px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.menuTop {
+    margin-top: 10px;
+    width: 450px;
+    height: 70px;
+    margin-bottom: 3px;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-top: 5px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.menuBottom {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0;
+}
+
+.menuBottom p {
+    margin: 0;
+    color: rgb(56, 56, 56);
+    margin-bottom: -8px;
+}
+
+.menuItem:hover {
+    background-color: rgb(240, 240, 240);
+    cursor: pointer;
+}
+
+.menuHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.menuHeader h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.menuHeader p {
+    color: #2c4262;
+    cursor: pointer;
+    margin: 0;
+}
+
+.menuHeader p:hover {
+    text-decoration: underline;
+}
+
+::ng-deep .mat-mdc-menu-panel {
+    background-color: white !important;
+    color: black !important;
+    border-radius: 10px;
+}
+
+::ng-deep .mat-mdc-menu-content {
+    background-color: white !important;
+    max-height: 500px;
+    overflow-y: auto;
+    border-radius: 10px;
+}
+
+.menuHeader h2 {
+    font-weight: 500;
+}
+
+#menuTitle {
+    font-weight: 600;
+}
+
+.msgText {
+    margin: 0px;
+    margin-top: 5px;
+    color: rgb(94, 94, 94);
+    max-width: 70%;
+    max-height: 100px;
+    overflow-y: auto;
+}
+
+::ng-deep .mat-mdc-menu-panel {
+    max-width: 800px !important;
+    border-radius: 10px !important;
+}
+
+.divTime {
+    display: flex;
+    gap: 10px;
+}
+
+.textTime {
+    color: gray;
+    margin: 0;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+#rightside,
+#upper {
+    @include mat.badge-overrides(
+        (
+            background-color: #6abeb9,
+        )
+    );
+}
+
+.divTime {
+    @include mat.badge-overrides(
+        (
+            background-color: #6abeb9,
+        )
+    );
+}
+
+.nonotif {
+    margin-left: 15px;
+}
+
+@include mat.progress-spinner-overrides(
+    (
+        active-indicator-color: #2c4262,
+    )
+);
+
+.divTime {
+    max-width: 70%;
+}
 .active-link {
     color: rgba(0, 0, 0, 0.9);
 }
@@ -207,11 +354,11 @@ header {
     margin-right: 50px;
 }
 
-#sepDiv{
+#sepDiv {
     width: 24px;
     height: 24px;
 }
 
-.dropTranslate{
+.dropTranslate {
     transform: scale(0.9);
 }

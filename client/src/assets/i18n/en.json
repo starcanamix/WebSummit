@@ -145,7 +145,9 @@
     "notParticipating": "User is not participant.",
     "successRegOffLecture": "You have been unregistered of lecture.",
     "aboutPresenter": "About Presenter",
-
+    "notification": "Notification",
+    "lecture": "Lecture",
+    "startsIn": "starts in 10 minutes.",
     "seeAllLectures": "See All Lectures",
     "attendLectures": "Attend the Lectures",
     "reserveSpot": "Reserve Your Spot",
@@ -175,6 +177,11 @@
     "noChatsSelected": "No chats selected",
     "typeMessage": "Type a message",
     "atLeastThreeCharacters": "Enter at least 3 characters...",
-    "chatHubNotConnected": "Chat hub not connected. Dialog closed."
-
+    "chatHubNotConnected": "Chat hub not connected. Dialog closed.",
+    "notifications": "Notifications",
+    "markAllAsRead": "Mark all as read",
+    "latest": "Latest",
+    "markAsRead": "Mark as read",
+    "markAsUnread": "Mark as unread",
+    "noNotifications": "No notifications found."
 }

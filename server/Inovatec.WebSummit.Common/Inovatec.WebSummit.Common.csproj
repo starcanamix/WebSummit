@@ -16,6 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Inovatec.WebSummit.Hubs\Inovatec.WebSummit.Hubs.csproj" />
     <ProjectReference Include="..\Inovatec.WebSummit.Models\Inovatec.WebSummit.Models.csproj" />
   </ItemGroup>
 	

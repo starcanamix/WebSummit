@@ -18,7 +18,7 @@ import { TranslateService } from '../../../core/internationalization/translate.s
     providedIn: 'root',
 })
 export class UserService {
-    private readonly apiUrl = `${environment.backendUrl}/api/user`;
+    private readonly apiUrl = `${environment.BACK_URL}/api/user`;
     private readonly http: HttpClient = inject(HttpClient);
     private readonly translateService: TranslateService = inject(TranslateService);
 

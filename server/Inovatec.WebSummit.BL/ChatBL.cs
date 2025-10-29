@@ -606,6 +606,7 @@ namespace Inovatec.WebSummit.BL
 
                 chat.LastMessageId = message.Id;
                 uow.ChatDAL.UpdateSpecificProperties(chat, c => c.LastMessageId);
+                await uow.SaveChangesAsync();
 
                 FileStorage? file = await uow.FileStorageDAL.GetFileByTypeAsync("User", (int)senderId);
                 MessageDto messageDto = _mapper.Map<MessageDto>(message);

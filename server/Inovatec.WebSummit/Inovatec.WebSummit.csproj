@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Inovatec.WebSummit.Common\Inovatec.WebSummit.Common.csproj" />
+    <ProjectReference Include="..\Inovatec.WebSummit.Hubs\Inovatec.WebSummit.Hubs.csproj" />
     <ProjectReference Include="..\Inovatec.WebSummit.InterfacesUI\Inovatec.WebSummit.InterfacesUI.csproj" />
     <ProjectReference Include="..\Inovatec.WebSummit.Models\Inovatec.WebSummit.Models.csproj" />
     <ProjectReference Include="..\Inovatec.WebSummit.ServiceInitializer\Inovatec.WebSummit.ServiceInitializer.csproj" />

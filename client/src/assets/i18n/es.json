@@ -144,5 +144,14 @@
     "alreadyParticipating": "Ya está participando.",
     "notParticipating": "El usuario no es participante.",
     "successRegOffLecture": "Se ha cancelado su registro en la conferencia.",
-    "aboutPresenter": "Sobre el presentador"
+    "aboutPresenter": "Sobre el presentador",
+    "notification": "Notificación",
+    "lecture": "Clase",
+    "startsIn": "comienza en 10 minutos.",
+    "notifications": "Notificaciones",
+    "markAllAsRead": "Marcar todo como leído",
+    "latest": "Últimas",
+    "markAsRead": "Marcar como leído",
+    "markAsUnread": "Marcar como no leído",
+    "noNotifications": "No se encontraron notificaciones."
 }

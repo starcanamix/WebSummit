@@ -6,6 +6,7 @@
         IChatDAL ChatDAL{ get; }
         IMessageDAL MessageDAL { get; }
         IFileStorageDAL FileStorageDAL { get; }
+        INotificationDAL NotificationDAL { get; }
         IChatParticipantDAL ChatParticipantDAL{ get; }
     }
 }

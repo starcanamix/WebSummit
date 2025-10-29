@@ -26,4 +26,6 @@ public partial class Chat
     public virtual Message LastMessage { get; set; }
 
     public virtual ICollection<Message> Messages { get; set; } = new List<Message>();
+
+    public virtual ICollection<Notification> Notifications { get; set; } = new List<Notification>();
 }

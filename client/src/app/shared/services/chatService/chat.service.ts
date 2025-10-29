@@ -13,7 +13,7 @@ import { Message } from '../../models/message.model';
 })
 export class ChatService {
     http: HttpClient = inject(HttpClient);
-    private readonly apiUrl = `${environment.backendUrl}/api/chat`;
+    private readonly apiUrl = `${environment.BACK_URL}/api/chat`;
 
     getUserChats(userId: number, name: string, skip: number, take: number): Observable<Response<Chat[]>> {
         let params = new HttpParams().set('userId', userId.toString());

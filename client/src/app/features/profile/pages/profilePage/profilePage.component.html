@@ -263,7 +263,9 @@
                                 @if(isUserParticipant(lecture)) {
                                     <p class="lec">{{lecture.title}} / {{lecture.event_Time_Start | date:dateFormat}} /
                                         {{lecture.event_Time_Start | date:timeFormat}} - {{lecture.event_Time_End | date:timeFormat}}
-                                        <mat-icon class="infoIcon" (click)="openInfo(lecture)">info</mat-icon>
+                                        @if(getLoggedUserId() == user.id) {
+                                            <mat-icon class="infoIcon" (click)="openInfo(lecture)">info</mat-icon>
+                                        }
                                     </p>
                                 }
                             } @empty {

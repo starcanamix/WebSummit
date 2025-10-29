@@ -15,7 +15,7 @@ import { UserDto } from '../../models/userDto.model';
     providedIn: 'root',
 })
 export class AuthService {
-    private readonly apiUrl = `${environment.backendUrl}/api/auth`;
+    private readonly apiUrl = `${environment.BACK_URL}/api/auth`;
 
     private readonly http: HttpClient = inject(HttpClient);
     private readonly localStorageService: LocalStorageService = inject(LocalStorageService);

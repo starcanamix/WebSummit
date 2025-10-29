@@ -144,5 +144,14 @@
     "alreadyParticipating": "Već ste prijavljeni.",
     "notParticipating": "Korisnik nije učesnik.",
     "successRegOffLecture": "Uspešno ste se odjavili sa predavanja.",
-    "aboutPresenter": "O predavaču"
+    "aboutPresenter": "O predavaču",
+    "notification": "Obaveštenje",
+    "lecture": "Predavanje",
+    "startsIn": "počinje za 10 minuta.",
+    "notifications": "Obaveštenja",
+    "markAllAsRead": "Označi sve kao pročitano",
+    "latest": "Najnovije",
+    "markAsRead": "Označi kao pročitano",
+    "markAsUnread": "Označi kao nepročitano",
+    "noNotifications": "Nema obaveštenja."
 }

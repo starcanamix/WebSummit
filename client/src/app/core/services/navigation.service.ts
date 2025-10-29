@@ -59,4 +59,8 @@ export class NavigationService {
     goToLectures(): void {
         this.router.navigate(['lectures']);
     }
+
+    isChatRoute(): boolean {
+        return this.router.url == '/chats';
+    }
 }

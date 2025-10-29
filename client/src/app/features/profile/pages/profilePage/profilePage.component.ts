@@ -1,14 +1,7 @@
 import { LoaderService } from './../../../../shared/services/loaderService/loader.service';
 import { ChatHubService } from './../../../../shared/services/chatHubService/chat-hub.service';
 import { ChangePasswordDTO } from './../../../../shared/models/changePasswordDTO';
-import {
-    Component,
-    inject,
-    OnInit,
-    signal,
-    Signal,
-    WritableSignal,
-} from '@angular/core';
+import { Component, inject, OnInit, signal, Signal, WritableSignal } from '@angular/core';
 import { UserService } from '../../../../shared/services/userService/user.service';
 import { ActivatedRoute } from '@angular/router';
 import { LocalStorageService } from '../../../../shared/services/localStorage/localStorage.service';
@@ -73,8 +66,8 @@ export class ProfilePageComponent implements OnInit {
     }
     agendaReady: WritableSignal<boolean> = signal(false);
 
-    readonly dateFormat = environment.dateFormats.shortDate
-    readonly timeFormat = environment.dateFormats.time
+    readonly dateFormat = environment.dateFormats.shortDate;
+    readonly timeFormat = environment.dateFormats.time;
 
     user!: UserProfileDTO;
 
@@ -99,10 +92,12 @@ export class ProfilePageComponent implements OnInit {
         });
     }
 
+    userPageId!: number;
     imageSrc!: string;
     getUser(change: boolean = false): void {
         this.activatedRoute.paramMap.subscribe((params) => {
             const id = Number(params.get('id'));
+            this.userPageId = id;
             this.userService.getUser(id).subscribe({
                 next: (user: UserProfileDTO) => {
                     if (user != null) {
@@ -340,7 +335,6 @@ export class ProfilePageComponent implements OnInit {
             if (res.success && res.data) {
                 await this.chatHubService.addUsersToGroup(res.data!.id, users);
                 this.goToChats(res.data!.id);
-
             }
         } catch (error) {
             console.error('Error removing participant:', error);
@@ -348,7 +342,7 @@ export class ProfilePageComponent implements OnInit {
             this.isLoading.set(false);
         }
     }
-    
+
     openInfo(agenda: AgendaDTO): void {
         this.dialog.open(LectureDetailsComponent, {
             data: agenda,
@@ -356,9 +350,6 @@ export class ProfilePageComponent implements OnInit {
     }
 
     isUserParticipant(agenda: AgendaDTO): boolean {
-        return (
-            agenda.participants?.some((p) => p.user_Id == this.localStorageService.getUserId()) ??
-            false
-        );
+        return agenda.participants?.some((p) => p.user_Id == this.userPageId) ?? false;
     }
 }

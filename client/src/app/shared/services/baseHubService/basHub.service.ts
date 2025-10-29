@@ -12,7 +12,7 @@ export class BaseHubService {
 
     private async startConnection(hubUrl: string): Promise<void> {
         this.hubConnection = new signalR.HubConnectionBuilder()
-            .withUrl(`${environment.backendUrl}/${hubUrl}`, {
+            .withUrl(`${environment.BACK_URL}/${hubUrl}`, {
                 accessTokenFactory: () => {
                     return localStorage.getItem(LocalStorageConstants.jwt) || '';
                 },
