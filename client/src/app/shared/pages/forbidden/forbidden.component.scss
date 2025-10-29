@@ -1,3 +1,5 @@
+@use 'variables' as *;
+
 .error-page {
     text-align: center;
     color: #333;
@@ -16,7 +18,7 @@
 .error-page button {
     padding: 10px 20px;
     font-size: 1em;
-    background-color: #777777;
+    background-color: $navy;
     color: white;
     border: none;
     border-radius: 4px;

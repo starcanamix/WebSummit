@@ -55,8 +55,8 @@ export class NavigationService {
         if(chatId) this.router.navigate([`chats`], { queryParams: { selectedChatId: chatId }});
         else this.router.navigate(['/chats']);
     }
-    
+
     goToLectures(): void {
-        this.router.navigate(["lectures"]);
+        this.router.navigate(['lectures']);
     }
 }

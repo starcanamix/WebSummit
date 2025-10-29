@@ -1,5 +1,5 @@
 {
-    "mainTitle": "Welcome to WebSummit!",
+    "mainTitle": "Welcome to Inovatec WebSummit 2026",
     "mainDesc": "We're heading west for the Inovatec Summit 2026, landing in Victoria, BC on the southern tip of Vancouver Island, in June🌲🌊",
     "agendaTitle": "Agenda",
     "home": "Home",
@@ -146,6 +146,11 @@
     "successRegOffLecture": "You have been unregistered of lecture.",
     "aboutPresenter": "About Presenter",
 
+    "seeAllLectures": "See All Lectures",
+    "attendLectures": "Attend the Lectures",
+    "reserveSpot": "Reserve Your Spot",
+    "resrveDesc": "Click the button below to get your lecture spot for the Inovatec Summit 2026.",
+    "filters": "Filters",
     "keepMessages": "Keep messages",
     "emptyChat": "Empty chat",
     "nameOrEmail": "User Name or Email",

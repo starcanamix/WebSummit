@@ -2,10 +2,14 @@
 @include mat.core();
 
 #logo {
-    width: 150px;
+    width: 200px;
 }
 
 header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
     display: flex;
     padding: 7px;
     padding-left: 15px;
@@ -13,10 +17,11 @@ header {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    background-color: white;
+    background-color: rgba(255, 255, 255, 0.938);
     font-size: 18px;
     flex-wrap: wrap;
-    min-height: 40px;
+    height: 64px;
+    z-index: 50;
 }
 
 #pfp {
@@ -32,17 +37,27 @@ header {
     justify-content: center;
     align-items: center;
     gap: 15px;
+
 }
 #menu {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 15px;
+    color: rgba(0, 0, 0, 0.55);
+    font-weight: 700;
 }
 
 #menu p {
     margin: 0;
     margin-top: 4px;
+    font-size: 18px;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+#leftside {
+    padding-left: 30px;
+    gap: 50px;
 }
 
 #rightside p:hover {
@@ -61,14 +76,6 @@ header {
     cursor: pointer;
 }
 
-:root {
-    @include mat.menu-overrides(
-        (
-            container-color: rgb(202, 29, 29),
-        )
-    );
-}
-
 .pfp-right {
     float: right;
     margin-right: 0;
@@ -78,6 +85,7 @@ header {
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-right: 50px;
 }
 
 #burger {
@@ -105,11 +113,12 @@ header {
     align-items: center;
     justify-content: space-between;
     gap: 5px;
+    font-size: 16px;
 }
 
 #sideMenu #pfp {
-    width: 100px;
-    height: 100px;
+    width: 70px;
+    height: 70px;
 }
 
 #sideMenu p {
@@ -128,7 +137,7 @@ header {
 }
 
 /* Responsive */
-@media (max-width: 660px) {
+@media (max-width: 1050px) {
     #burger {
         display: block;
     }
@@ -146,7 +155,9 @@ header {
     }
     header {
         justify-content: space-between;
-        height: 42px;
+    }
+    #leftside {
+        padding-left: 0px;
     }
 }
 
@@ -184,4 +195,23 @@ header {
     height: 1px;
     background-color: rgb(189, 189, 189);
     width: 100%;
+}
+
+.active-link {
+    color: rgba(0, 0, 0, 0.9);
+}
+
+#loginReg {
+    color: rgba(0, 0, 0, 0.55);
+    font-weight: 700;
+    margin-right: 50px;
+}
+
+#sepDiv{
+    width: 24px;
+    height: 24px;
+}
+
+.dropTranslate{
+    transform: scale(0.9);
 }

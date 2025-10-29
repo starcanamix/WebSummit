@@ -56,8 +56,8 @@
             </div>
 
             <div class="buttons">
-                <button mat-flat-button color="primary" (click)="applyFilters()">{{"apply" | transloco}}</button>
-                <button mat-flat-button color="primary" (click)="clearFilters()">Clear</button>
+                <button mat-flat-button class="applyButton" (click)="applyFilters()">{{"apply" | transloco}}</button>
+                <button mat-flat-button class="applyButton" (click)="clearFilters()">Clear</button>
             </div>
         </mat-card-content>
     </mat-expansion-panel>
@@ -125,7 +125,7 @@
                     </td>
                     <td>
                         @if(user.role !== "Admin" && !user?.editingStatus()) {
-                        <mat-icon class="edit-icon" (click)="startEditingStatus(user)"
+                        <mat-icon class="edit-icon cur" (click)="startEditingStatus(user)"
                             >edit</mat-icon
                         >
                         } @if(user?.editingStatus()) {
@@ -135,14 +135,14 @@
                                 color="warn"
                                 (click)="cancelEditingStatus(user)"
                             >
-                                <mat-icon class="status-icon">close</mat-icon>
+                                <mat-icon class="status-icon cur">close</mat-icon>
                             </button>
                             <button
                                 mat-icon-button
                                 color="primary"
                                 (click)="confirmStatusChange(user)"
                             >
-                                <mat-icon class="status-icon">check</mat-icon>
+                                <mat-icon class="status-icon cur">check</mat-icon>
                             </button>
                         </div>
                         }
@@ -151,7 +151,7 @@
                     <td class="actions-cell">
                         <button
                             mat-button
-                            color="warn"
+                            class="resetButton"
                             (click)="resetPassword(user.email)"
                             [disabled]="isLoading()"
                         >
@@ -168,7 +168,7 @@
         </table>
 
         <div class="paginator-wrapper">
-            <mat-paginator
+            <mat-paginator class="pag"
                 [length]="totalCount()"
                 [pageSize]="10"
                 [pageSizeOptions]="[5, 10, 25, 100]"

@@ -14,9 +14,9 @@ namespace Inovatec.WebSummit.BL.ExternalSystems.Strapi
         #region Endpoints
 
         private const string GetAgendaEndpoint = "agendas?fields=title,description,event_time_start,event_time_end,about_presenter,presenter,isLecture&populate[participants][fields]=user_id&populate[picture][populate]&sort=event_time_start";
-        private const string GetAgendaSortedEndpoint = "agendas?fields=title,description,event_time_start,event_time_end,presenter,about_presenter,isLecture&populate[participants][fields]=user_id&populate[picture][populate]";
+        private const string GetAgendaSortedEndpoint = "agendas?fields=title,description,event_time_start,event_time_end,presenter,about_presenter,isLecture&populate[participants][fields]=user_id&populate[picture][populate]&filters[isLecture][$eq]=true";
         private const string GetAgendaBaseURL = "agendas";
-        private const string GetDaysAndPresentersEndpoint = "agendas?fields=event_time_start,presenter,isLecture";
+        private const string GetDaysAndPresentersEndpoint = "agendas?fields=event_time_start,presenter,isLecture&filters[isLecture][$eq]=true";
 
         #endregion
 
@@ -194,6 +194,7 @@ namespace Inovatec.WebSummit.BL.ExternalSystems.Strapi
             return responseArr;
         }
 
+        /// <inheritdoc cref="IStrapiProxy.GetAllDaysAndPresentersAsync()"/>
         public async Task<ActionResultResponse<List<AgendaDaysAndPresentersModel>>> GetAllDaysAndPresentersAsync()
         {
             string endpoint = $"{ConfigProvider.StrapiUrl}/{GetDaysAndPresentersEndpoint}";

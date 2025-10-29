@@ -1,11 +1,17 @@
 <main>
-    <h1 class="mainTitle">{{"mainTitle" | transloco}}</h1>
-    <p class="mainDesc">
-        {{"mainDesc" | transloco}}
-    </p>
-    <div id="arrow" (click)="scrollToSection()">
-        <mat-icon>arrow_downward</mat-icon>
+    <div id="leftside">
+        <h1 class="mainTitle">{{"mainTitle" | transloco}}</h1>
+        <p class="mainDesc">
+            {{"mainDesc" | transloco}}
+        </p>
+        <div id="arrow" (click)="scrollToSection()">
+            <mat-icon>arrow_downward</mat-icon>
+        </div>
     </div>
+    <div id="rightside">
+        <img src="assets/images/banner2.jpg" alt="" id="bannerPic">
+    </div>
+
 </main>
 <div id="agenda">
     <div id="header">
@@ -16,12 +22,12 @@
             <mat-accordion id="panels">
             @for (day of grouped | keyvalue; let i = $index ; track day.key) {
                 <mat-expansion-panel (opened)="panelOpenState.set(true)" (closed)="panelOpenState.set(false)" class="panel">
-                    <mat-expansion-panel-header [ngStyle]="{ 'background-color': getColor(i) }">
+                    <mat-expansion-panel-header class="panelHeader" >
                         <mat-panel-title class="panelTitle"> {{day.key}} </mat-panel-title>
                     </mat-expansion-panel-header>
                     @for (item of day.value;let last = $last; track item.id) {
                         <div class="item" >
-                            <p class="time">{{ item.event_Time_Start | date:timeFormat}} - {{ item.event_Time_End | date:timeFormat}}</p>
+                            <p class="time">{{ item.event_Time_Start | date: timeFormat}} - {{ item.event_Time_End | date: timeFormat}}</p>
                             <div class="info">
                                 <p class="title">{{ item.title }}</p>
                                 <p class="desc">{{ item.description }}</p>
@@ -48,4 +54,12 @@
             </div>
         }
     </div>
+    @if (ready()) {
+        <button matButton="filled" (click)="goToLectures()" id="lectureButton">{{"seeAllLectures" | transloco}}</button>
+    }
+</div>
+<div id="attend">
+    <h1> {{"reserveSpot" | transloco}}</h1>
+    <p>{{"resrveDesc" | transloco}}</p>
+    <button matButton="filled" (click)="goToLectures()" id="attendButton">{{"attendLectures" | transloco}}</button>
 </div>

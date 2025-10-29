@@ -1,38 +1,20 @@
 @use '@angular/material' as mat;
-
-#banner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    max-width: 1100px;
-    padding: 20px;
-    border-radius: 10px;
-}
-
-#banner img {
-    max-width: 500px;
-    border-radius: 10px;
-    transition: 0.8s;
-}
+@use 'variables' as *;
 
 .mainTitle {
-    font-size: 70px;
-    color: white;
+    font-size: 60px;
     margin: 0;
     transition: 0.8s;
-    text-shadow: 0px 0px 15px black;
     line-height: 70px;
+    color: white;
 }
 
 .mainDesc {
-    color: white;
-    font-size: 30px;
+    color: $navy;
+    font-size: 20px;
     max-width: 800px;
-    text-align: center;
+    color: white;
     line-height: 35px;
-    text-shadow: 0px 0px 15px black;
     margin: 0;
 }
 
@@ -46,16 +28,42 @@
     flex-direction: column;
     gap: 10px;
 }
+
 main {
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
     padding-top: 0px;
-    width: 100dvw;
-    height: 100%;
+    gap: 200px;
+    min-width: 100dvw;
+    height: 100dvh;
     background-repeat: no-repeat;
     background-size: cover;
+    background: linear-gradient(to right, $navy, $teal);
+    clip-path: polygon(0 15%, 100% 0, 100% 85%, 0 100%);
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+@media (width <= 1300px) {
+    main {
+        flex-direction: column;
+        gap: 40px;
+        clip-path: none;
+    }
+}
+
+@media (width <= 700px) {
+    #bannerPic {
+        width: 300px;
+        transition: 0.8s;
+    }
+}
+
+@media (height <= 745px) {
+    main {
+        clip-path: none;
+    }
 }
 
 @media (width <= 1059px) {
@@ -107,11 +115,11 @@ main {
     justify-content: center;
     align-items: center;
     margin-top: 10px;
-    padding: 15px;
+    padding: 8px;
     border-radius: 50%;
-    background-color: white;
+    background-color: $teal;
+    color: white;
     cursor: pointer;
-
     animation-name: down2;
     animation-timing-function: ease-in-out;
     animation-iteration-count: infinite;
@@ -149,9 +157,10 @@ main {
     justify-content: flex-start;
     align-items: center;
     padding-top: 0px;
-    background-color: #09263a8e;;
-    width: 100dvw;
-    height: 100%;
+    background-color: rgb(248, 249, 251);
+    min-width: 100dvw;
+    height: 100dvh;
+    padding-bottom: 78px;
 }
 
 #list {
@@ -162,14 +171,10 @@ main {
     max-width: 95%;
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
-    padding-top: 5px;
+    padding-top: 30px;
     margin-left: 5px;
     margin-right: 5px;
-    max-height: 90%;
     margin-bottom: 30px;
-    overflow-y: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
 }
 
 #list::-webkit-scrollbar {
@@ -183,12 +188,13 @@ main {
     border-top-right-radius: 10px;
     color: white;
     font-size: 12px;
-    margin-top: 10px;
+    margin-top: 160px;
 }
 
 #header h1 {
     font-size: 60px;
-    text-shadow: 0px 0px 15px black;
+    color: rgb(79, 98, 124);
+    font-weight: 600;
 }
 
 .item {
@@ -262,7 +268,7 @@ main {
 #load {
     @include mat.progress-spinner-overrides(
         (
-            active-indicator-color: white,
+            active-indicator-color: $navy,
         )
     );
 }
@@ -273,11 +279,77 @@ main {
 }
 
 .noAgendaText {
-    color: white;
+    color: $navy;
     text-align: center;
 }
 
 .panelTitle {
     color: white;
     font-size: 24px;
+}
+
+#leftside {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-width: 600px;
+}
+
+.panelHeader {
+    height: 70px;
+}
+
+#lectureButton {
+    background-color: $orange;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+#attendButton {
+    background-color: $orange;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+#bannerPic {
+    border-radius: 24px;
+    max-width: 670px;
+    transition: 0.8s;
+}
+
+#attend {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    padding-top: 100px;
+    padding-bottom: 50px;
+    color: white;
+    background-color: $navy;
+    gap: 20px;
+    padding-bottom: 100px;
+}
+
+#attend h1 {
+    font-size: 50px;
+    margin: 0;
+    font-weight: 600;
+    line-height: 50px;
+}
+
+#panels .panel:nth-child(3n + 1) .panelHeader {
+    background-color: rgb(194, 147, 156);
+}
+#panels .panel:nth-child(3n + 2) .panelHeader {
+    background-color: rgb(131, 201, 197);
+}
+#panels .panel:nth-child(3n + 3) .panelHeader {
+    background-color: rgb(234, 174, 110);
 }

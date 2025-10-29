@@ -1,3 +1,5 @@
+@use 'variables' as *;
+
 .dialog-container {
     display: flex;
     flex-direction: column;
@@ -17,4 +19,8 @@
     align-self: center;
     justify-content: space-between;
     width: 70%;
+}
+
+button.answer {
+    color: $navy;
 }

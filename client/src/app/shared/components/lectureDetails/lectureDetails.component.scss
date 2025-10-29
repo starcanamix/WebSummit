@@ -1,3 +1,5 @@
+@use 'variables' as *;
+
 .popup-container {
     padding: 10px;
 }
@@ -45,13 +47,15 @@ p {
     min-width: 250px;
 }
 
-.regButton {
+button.regButton {
     align-self: center;
     border-radius: 10px;
+    background-color: $navy;
 }
 
-.unregButton {
+button.unregButton {
     border-radius: 10px;
+    color: $navy;
 }
 
 .bottomDetails {

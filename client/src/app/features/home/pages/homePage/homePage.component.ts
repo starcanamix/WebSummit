@@ -11,27 +11,29 @@ import { AgendaService } from '../../../../shared/services/agendaService/agenda.
 import { Response } from '../../../../shared/models/response.model';
 import { AgendaDTO } from '../../../../shared/models/agendaDTO';
 import { environment } from '../../../../../environments/environment';
+import { NavigationService } from '../../../../core/services/navigation.service';
 
 @Component({
     selector: 'app-homePage.component',
-    imports: [
-        SharedImportsModule,
-    ],
+    imports: [SharedImportsModule],
     templateUrl: './homePage.component.html',
     styleUrl: './homePage.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomePageComponent implements OnInit {
     private readonly agendaService: AgendaService = inject(AgendaService);
+    private readonly navigationService: NavigationService = inject(NavigationService);
+
     readonly panelOpenState = signal(false);
     public ready: WritableSignal<boolean> = signal(false);
     public notFound: WritableSignal<boolean> = signal(false);
 
-    readonly dateFormat = environment.dateFormats.shortDate
-    readonly timeFormat = environment.dateFormats.time
+    readonly dateFormat = environment.dateFormats.shortDate;
+    readonly timeFormat = environment.dateFormats.time;
 
     agenda: AgendaDTO[] | null | undefined;
-    scrollToSection() {
+
+    scrollToSection(): void {
         const element = document.getElementById('agenda');
         if (element) {
             element.scrollIntoView({ behavior: 'smooth' });
@@ -73,10 +75,7 @@ export class HomePageComponent implements OnInit {
         return grouped;
     }
 
-    getColor(index: number): string {
-        const hue = 200;
-        const saturation = 90;
-        const lightness = 30 + ((index * 15) % 100);
-        return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+    goToLectures(): void {
+        this.navigationService.goToLectures();
     }
 }

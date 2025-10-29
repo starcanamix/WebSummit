@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, Signal, signal } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, Signal, signal } from '@angular/core';
 import { NavigationService } from '../../../../core/services/navigation.service';
 import { LocalStorageService } from '../../../../shared/services/localStorage/localStorage.service';
 import { UserService } from '../../../../shared/services/userService/user.service';
@@ -6,6 +6,7 @@ import { UserProfile } from '../../../../shared/models/userProfile.model';
 import { SharedImportsModule } from '../../../../shared/modules/sharedImports.module';
 import { AuthService } from '../../../../shared/services/authService/auth.service';
 import { TranslateMenuComponent } from '../../../../shared/components/translateMenu/translateMenu.component';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
     selector: 'app-header',
@@ -18,9 +19,13 @@ export class HeaderComponent implements OnInit {
     private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
     private readonly userService: UserService = inject(UserService);
     private readonly authService: AuthService = inject(AuthService);
+    private destroyRef = inject(DestroyRef);
+    private readonly activatedRoute: ActivatedRoute = inject(ActivatedRoute);
 
     imageSrc = this.userService.imageSrc;
     isLoggedIn: Signal<boolean> = signal(this.localStorageService.isLoggedIn()).asReadonly();
+
+    currentRoute: string = '';
 
     logout(): void {
         this.localStorageService.logout();
@@ -41,6 +46,7 @@ export class HeaderComponent implements OnInit {
     }
 
     user!: UserProfile;
+
     ngOnInit(): void {
         this.userService.getUser(this.localStorageService.getUserId()).subscribe({
             next: (user: UserProfile) => {
@@ -53,6 +59,11 @@ export class HeaderComponent implements OnInit {
             },
             error: (err) => {},
         });
+    }
+
+    isActive(path: string): boolean {
+        const currentUrl = (this.activatedRoute.snapshot as any)._routerState.url;
+        return currentUrl.includes(path);
     }
 
     menuVisible = false;

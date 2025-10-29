@@ -1,19 +1,19 @@
 .layout-container {
     display: flex;
     flex-direction: column;
-    height: 100dvh;
-    //background: linear-gradient(148deg, rgba(83, 181, 219, 1) 0%, rgba(162, 184, 169, 1) 100%);
-    background-image: url('../../../../../assets/images/bg.jpg');
+    min-height: 100dvh;
+    background-color: white;
     width: 100dvw;
     background-repeat: no-repeat;
     background-size: cover;
 }
 
-.main-content {
+#main-content {
     flex: 1;
     max-width: 100%;
     display: flex;
     justify-content: center;
     overflow-y: auto;
     overflow-x: hidden;
+    padding-top: 78px;
 }

@@ -49,6 +49,13 @@ namespace Inovatec.WebSummit.InterfacesBL.ExternalSystems.Strapi
         /// <returns>An ActionResultResponse containing a success message or error if not participating.</returns>
         Task<ActionResultResponse<string>> RemoveAgendaParticipantAsync(string agendaId, int userId);
 
+        /// <summary>
+        /// Retrieves all agenda days and presenters.
+        /// </summary>
+        /// <returns>
+        /// An <see cref="ActionResultResponse{T}"/> containing a list of <see cref="AgendaDaysAndPresentersModel"/> 
+        /// if the request is successful; otherwise, contains error information.
+        /// </returns>
         Task<ActionResultResponse<List<AgendaDaysAndPresentersModel>>> GetAllDaysAndPresentersAsync();
     }
 }

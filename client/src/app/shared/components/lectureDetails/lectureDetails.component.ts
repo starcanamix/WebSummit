@@ -53,13 +53,16 @@ export class LectureDetailsComponent implements OnInit {
     readonly dateFormat = environment.dateFormats.shortDate
     readonly timeFormat = environment.dateFormats.time
 
+    constructor() {
+        this.loaderService.connectToSignal(this.isLoading);
+    }
+
     ngOnInit(): void {
         if (this.data?.picture?.url ?? false) {
             this.url = `${this.url}${this.data.picture.url}`;
         } else {
             this.url = './assets/images/profile-placeholder.jpg';
         }
-        this.loaderService.connectToSignal(this.isLoading);
     }
 
     private dialogSubscription?: Subscription;

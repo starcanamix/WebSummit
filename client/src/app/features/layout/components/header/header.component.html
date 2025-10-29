@@ -3,18 +3,18 @@
     <div id="leftside">
         <img src="assets/images/company-logo.png" alt="" id="logo" (click)="goToHome()" />
         <div id="menu">
-            <p (click)="goToHome()">{{"home" | transloco}}</p>
-             @if (getRole() == "Admin") {
-                <p (click)="goToAdminDashboard()">{{"adminDash" | transloco}}</p>
+            <p (click)="goToHome()" [ngClass]="{ 'active-link': isActive('/home') }" >{{"home" | transloco}} </p>
+            @if (getRole() == "Admin") {
+                <p (click)="goToAdminDashboard()" [ngClass]="{ 'active-link': isActive('/admin-dashboard') }">{{"adminDash" | transloco}}</p>
             }
-            <p (click)="goToChats()">Chats</p>
-            <p (click)="goToLectures()">{{ 'lectures' | transloco }}</p>
+            <p (click)="goToChats()" [ngClass]="{ 'active-link': isActive('/chats') }">Chats</p>
+            <p (click)="goToLectures()" [ngClass]="{ 'active-link': isActive('/lectures') }">{{ 'lectures' | transloco }}</p>
         </div>
         @if(menuVisible) {
             <nav id="sideMenu" [class.active]="menuVisible">
                 @if (isLoggedIn()) {
                     <div id="upper">
-                        <app-translate-menu></app-translate-menu>
+                        <app-translate-menu class="dropTranslate"></app-translate-menu>
                         <div class="details">
                             @if (imageSrc()) {
                                 <img [src]="imageSrc()" id="pfp" class="pfp-right defCur"/>
@@ -23,21 +23,17 @@
                             }
                             <p class="defCur marZero">{{ user.firstName }} {{ user.lastName }}</p>
                         </div>
-                        <button mat-menu-item (click)="goToHome()"><mat-icon>home</mat-icon>{{"home" | transloco}}</button>
+                        <button mat-menu-item (click)="goToHome()" ><mat-icon>home</mat-icon>{{"home" | transloco}}</button>
                         @if (getRole() == "Admin") {
                             <button mat-menu-item (click)="goToAdminDashboard()"><mat-icon>dashboard</mat-icon>{{"adminDash" | transloco}}</button>
                         }
+                        <button mat-menu-item (click)="goToChats()"><mat-icon>chat</mat-icon>Chats</button>
                         <button mat-menu-item (click)="goToLectures()"><mat-icon>book</mat-icon>{{ 'lectures' | transloco }}</button>
-                    <div class="sep"></div>
-                    <button mat-menu-item (click)="goToProfile()">
-                        <mat-icon>person</mat-icon> {{"myProfile" | transloco}}
-                    </button>
+                        <div class="sep"></div>
+                        <button mat-menu-item (click)="goToProfile()">
+                            <mat-icon>person</mat-icon> {{"myProfile" | transloco}}
+                        </button>
                     </div>
-                    <button mat-menu-item (click)="goToHome()"><mat-icon>home</mat-icon>Home</button>
-                    <button mat-menu-item (click)="goToAdminDashboard()"><mat-icon>dashboard</mat-icon>Admin Dashboard</button>
-                    <button mat-menu-item (click)="goToChats()"><mat-icon>chat</mat-icon>Chats</button>
-                    <div style="height: 1px; background-color: rgb(189, 189, 189); width: 100%;"></div>
-                    <button mat-menu-item (click)="goToProfile()"><mat-icon>person</mat-icon>My Profile</button>
                     <button mat-menu-item (click)="logout()" id="lastItem"><mat-icon>exit_to_app</mat-icon>{{"logout" | transloco}}</button>
 
 
@@ -47,19 +43,13 @@
             </nav>
         }
     </div>
-    <div></div>
+    <div id="sepDiv"></div>
     <div id="rightside">
         <app-translate-menu></app-translate-menu>
 
         @if (isLoggedIn()) {
             @if (imageSrc()) {
                 <img matButton [matMenuTriggerFor]="menu" [src]="imageSrc()" id="pfp" class="pfp-right" />
-                <mat-menu #menu="matMenu" xPosition="after">
-                    <button mat-menu-item (click)="goToProfile()">
-                        <mat-icon>person</mat-icon> {{"myProfile" | transloco}}
-                    </button>
-                    <button mat-menu-item (click)="logout()"><mat-icon>exit_to_app</mat-icon>{{"logout" | transloco}}</button>
-                </mat-menu>
             } @else {
                 <img
                     matButton
@@ -67,15 +57,15 @@
                     src="assets/images/profile-placeholder.jpg"
                     id="pfp"
                 />
-                <mat-menu #menu="matMenu" xPosition="after">
-                    <button mat-menu-item (click)="goToProfile()">
-                        <mat-icon>person</mat-icon> {{"myProfile" | transloco}}
-                    </button>
-                    <button mat-menu-item (click)="logout()"><mat-icon>exit_to_app</mat-icon>{{"logout" | transloco}}</button>
-                </mat-menu>
             }
+            <mat-menu #menu="matMenu" xPosition="after">
+                <button mat-menu-item (click)="goToProfile()">
+                    <mat-icon>person</mat-icon> {{"myProfile" | transloco}}
+                </button>
+                <button mat-menu-item (click)="logout()"><mat-icon>exit_to_app</mat-icon>{{"logout" | transloco}}</button>
+            </mat-menu>
         } @else {
-            <p (click)="goToLogin()">{{"logReg" | transloco}}</p>
+            <p (click)="goToLogin()" id="loginReg">{{"logReg" | transloco}} </p>
         }
     </div>
 </header>

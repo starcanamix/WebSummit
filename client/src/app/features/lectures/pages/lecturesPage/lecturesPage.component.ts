@@ -1,4 +1,5 @@
 import {
+    ChangeDetectionStrategy,
     Component,
     DestroyRef,
     inject,
@@ -6,7 +7,7 @@ import {
     OnInit,
     Signal,
     signal,
-    WritableSignal,
+    WritableSignal
 } from '@angular/core';
 import { SharedImportsModule } from '../../../../shared/modules/sharedImports.module';
 import { TranslateService } from '../../../../core/internationalization/translate.service';
@@ -32,6 +33,7 @@ import { environment } from '../../../../../environments/environment';
     imports: [SharedImportsModule],
     templateUrl: './lecturesPage.component.html',
     styleUrl: './lecturesPage.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LecturesPageComponent implements OnInit, OnDestroy {
     private readonly translateService: TranslateService = inject(TranslateService);
@@ -62,6 +64,8 @@ export class LecturesPageComponent implements OnInit, OnDestroy {
     public pageIndex: WritableSignal<number> = signal<number>(1);
     public pageSize: WritableSignal<number> = signal<number>(10);
 
+    readonly panelOpenState = signal(false);
+
     constructor() {
         this.loaderService.connectToSignal(this.isLoading);
     }
@@ -74,6 +78,7 @@ export class LecturesPageComponent implements OnInit, OnDestroy {
     openInfo(agenda: AgendaDTO): void {
         this.dialog.open(LectureDetailsComponent, {
             data: agenda,
+            width: '800px',
         });
     }
 
@@ -88,15 +93,13 @@ export class LecturesPageComponent implements OnInit, OnDestroy {
                 this.presenters = Array.from(
                     new Set(
                         response.data
-                            ?.filter((x) => x.isLecture)
-                            .map((x) => x.presenter)
+                            ?.map((x) => x.presenter)
                             .filter((p) => !!p)
                     )
                 );
                 this.days = Array.from(
                     new Set(
                         response.data
-                            ?.filter((x) => x.isLecture)
                             ?.map((x) => new Date(x.event_Time_Start).toISOString().split('T')[0])
                             .filter((p) => !!p)
                     )
@@ -145,9 +148,9 @@ export class LecturesPageComponent implements OnInit, OnDestroy {
             .subscribe({
                 next: (response: Response<AgendaDTO[]>) => {
                     if (response.success) {
-                        this.agenda = response.data?.filter((x) => x.isLecture);
+                        this.agenda = response.data
                         this.ready.set(true);
-                        this.totalCount.set(this.agenda?.length!);
+                        this.totalCount.set(response.count);
                     } else {
                         this.notFound.set(true);
                     }
@@ -266,5 +269,11 @@ export class LecturesPageComponent implements OnInit, OnDestroy {
         this.loaderService.disconnect();
         this.dialogSubscription?.unsubscribe();
         this.dialogSubscription2?.unsubscribe();
+    }
+
+    agendaColors: string[] = ['rgb(194, 147, 156)', 'rgb(131, 201, 197)', 'rgb(234, 174, 110)'];
+
+    getColor(index: number): string {
+        return this.agendaColors[index % this.agendaColors.length];
     }
 }
