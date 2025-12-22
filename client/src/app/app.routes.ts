@@ -1,3 +1,4 @@
+import { LectureDetailsComponent } from './shared/components/lectureDetails/lectureDetails.component';
 import { Routes } from '@angular/router';
 import { unauthorizedGuard } from './core/guards/unauthorized.guard';
 import { roleGuard } from './core/guards/role.guard';
@@ -49,6 +50,13 @@ export const routes: Routes = [
                         (m) => m.LecturesPageComponent
                     ),
             },
+            {
+                    path: 'lectures/:id',
+                    loadComponent: () =>
+                        import('./features/lectures/pages/lectureDetails/lectureDetails.component').then(
+                        (m) => m.LectureDetailsComponent
+                    )
+            },
         ],
     },
     {
@@ -83,6 +91,13 @@ export const routes: Routes = [
         loadComponent: () =>
             import('./shared/pages/forbiddenComponent/forbidden.component').then(
                 (m) => m.ForbiddenComponent
+            ),
+    },
+    {
+        path: 'not-found',
+        loadComponent: () =>
+            import('./shared/pages/notFound/notFound.component').then(
+                (m) => m.NotFoundComponent
             ),
     },
     {

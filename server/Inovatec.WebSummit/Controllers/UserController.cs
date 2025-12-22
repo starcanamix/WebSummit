@@ -22,9 +22,9 @@ namespace Inovatec.WebSummit.Controllers
         }
 
         [HttpGet("get-users")]
-        public async Task<IActionResult> GetUsers([FromQuery] string? firstName, [FromQuery] string? lastName, [FromQuery] string? email, [FromQuery] string? role, [FromQuery] string? sortBy, [FromQuery] bool? ascending, [FromQuery] string? username, [FromQuery] string? company, [FromQuery] int pageIndex = 1, [FromQuery] int pageSize = 10)
+        public async Task<IActionResult> GetUsers([FromQuery] GetUsersDto request)
         {
-            return Ok(await _userUI.GetUsersAsync(firstName, lastName, email, role, pageIndex, pageSize, sortBy, ascending, username, company));
+            return Ok(await _userUI.GetUsersAsync(request));
         }
 
         [HttpPut("{id}/approval")]
@@ -101,6 +101,12 @@ namespace Inovatec.WebSummit.Controllers
         public async Task<IActionResult> GetCompanies([FromQuery] string company)
         {
             return Ok(await _userUI.GetCompaniesAsync(company));
+        }
+
+        [HttpGet("company-users")]
+        public async Task<IActionResult> GetUsersByCompanyName([FromQuery] string company, [FromQuery] string username)
+        {
+            return Ok(await _userUI.GetUsersByCompanyNameAsync(username, company));
         }
     }
 }

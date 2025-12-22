@@ -10,34 +10,34 @@
     </h1>
 </div>
 @if(this.isLoading()) {
-<div id="load">
-    <mat-spinner diameter="50"></mat-spinner>
-</div>
+    <div id="load">
+        <mat-spinner diameter="50"></mat-spinner>
+    </div>
 } @else {
-<div class="news">
-    <div
-        class="news-slider"
-        (mousedown)="onMouseDown($event)"
-        (mouseup)="onMouseUp()"
-        (mousemove)="onMouseMove($event)"
-        (mouseleave)="onMouseLeave()"
-    >
-    <div class="slider-track"
-        [style.transform]="transformStyle()" #slider>
-        @for (news of newsList(); track $index) {
-        <div class="news-card">
-            <img class="image" [src]="getPicture(news)" />
-            <div class="content">
-                <div class="title-container">
-                    <h2 class="title">{{ news.title }}</h2>
-                    <mat-icon class="info" (click)="openNewsDetails(news)">info</mat-icon>
+    <div class="news">
+        <div
+            class="news-slider"
+            (mousedown)="onMouseDown($event)"
+            (mouseup)="onMouseUp()"
+            (mousemove)="onMouseMove($event)"
+            (mouseleave)="onMouseLeave()"
+        >
+        <div class="slider-track"
+            [style.transform]="transformStyle()" #slider>
+            @for (news of newsList(); track $index) {
+                <div class="news-card">
+                    <img class="image" [src]="getPicture(news)" />
+                    <div class="content">
+                        <div class="title-container">
+                            <h2 class="title">{{ news.title }}</h2>
+                            <mat-icon class="info" (click)="openNewsDetails(news)">info</mat-icon>
+                        </div>
+                        <p class="description">{{ news.description }}</p>
+                        <p class="publish-time">{{ news.publishTime | date : 'dd.MM.yyyy' }}</p>
+                    </div>
                 </div>
-                <p class="description">{{ news.description }}</p>
-                <p class="publish-time">{{ news.publishTime | date : 'dd.MM.yyyy' }}</p>
-            </div>
+            }
         </div>
-        }
+        </div>
     </div>
-    </div>
-</div>
 }

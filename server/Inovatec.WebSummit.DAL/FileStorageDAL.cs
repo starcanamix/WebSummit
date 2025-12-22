@@ -1,4 +1,5 @@
-﻿using Inovatec.WebSummit.InterfacesDAL;
+﻿using Inovatec.WebSummit.Common.Constants;
+using Inovatec.WebSummit.InterfacesDAL;
 using Inovatec.WebSummit.Models.Entity;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,7 +22,7 @@ namespace Inovatec.WebSummit.DAL
         {
             return await _context.FileStorages
                 .Where(f =>
-                    f.ObjectType == "User"
+                    f.ObjectType == RolesConst.User
                     && userIds.Contains(f.ObjectTypeId))
                 .ToListAsync();
         }

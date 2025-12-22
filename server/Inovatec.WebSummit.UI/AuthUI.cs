@@ -2,6 +2,7 @@
 using Inovatec.WebSummit.InterfacesBL;
 using Inovatec.WebSummit.InterfacesUI;
 using Inovatec.WebSummit.Models.Common;
+using Inovatec.WebSummit.Models.Request.Auth;
 using Inovatec.WebSummit.Models.ViewModels;
 
 namespace Inovatec.WebSummit.UI
@@ -24,64 +25,30 @@ namespace Inovatec.WebSummit.UI
         #region Implementation of IAuthUI
 
         ///<inheritdoc cref="IAuthUI.LoginAsync">
-        public async Task<ActionResultResponse<LoginResponse>> LoginAsync(string email, string password)
+        public Task<ActionResultResponse<LoginResponse>> LoginAsync(LoginRequest request)
         {
-            return await _authBL.LoginAsync(email, password);
+            return _authBL.LoginAsync(request);
         }
 
-        public async Task<ActionResultResponse<SignupResponse>> SignupAsync(SignupRequest request)
+        public Task<ActionResultResponse<SignupResponse>> SignupAsync(SignupRequest request)
         {
-            return await _authBL.SignupAsync(request);
+            return _authBL.SignupAsync(request);
         }
 
-        public async Task<ActionResultResponse<string>> RequestPasswordResetAsync(string email)
+        public Task<ActionResultResponse<string>> RequestPasswordResetAsync(ForgotPasswordRequest request)
         {
-            return await _authBL.GenerateResetTokenAsync(email);
+            return _authBL.GenerateResetTokenAsync(request);
         }
 
-        public async Task<ActionResultResponse<ResetPasswordResponse>> ConfirmPasswordResetAsync(string token, string newPassword)
+        public Task<ActionResultResponse<string>> ConfirmPasswordResetAsync(ResetPasswordRequest request)
         {
 
-            var success = await _authBL.ResetPasswordAsync(token, newPassword);
-
-            if (!success)
-            {
-                return new ActionResultResponse<ResetPasswordResponse>
-                {
-                    Success = false,
-                    Errors = new List<string> { "Invalid or expired token" }
-                };
-            }
-
-            return new ActionResultResponse<ResetPasswordResponse>
-            {
-                Success = true,
-                Data = new ResetPasswordResponse
-                {
-                    Message = "Password has been reset successfully."
-                }
-            };
-
+            return _authBL.ResetPasswordAsync(request);
         }
 
-        public async Task<ActionResultResponse<bool>> ValidateResetTokenAsync(string token)
+        public Task<ActionResultResponse<string>> ValidateResetTokenAsync(string token)
         {
-           var success =  await _authBL.ValidateResetTokenAsync(token);
-
-            if (!success)
-            {
-                return new ActionResultResponse<bool>
-                {
-                    Success = false,
-                    Errors = new List<string> { "Invalid or expired token" }
-                };
-            }
-
-            return new ActionResultResponse<bool>
-            {
-                Success = true,
-                Data = true,
-            };
+            return _authBL.ValidateResetTokenAsync(token);
         }
 
         #endregion

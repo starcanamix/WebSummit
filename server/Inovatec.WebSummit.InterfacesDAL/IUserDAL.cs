@@ -39,7 +39,7 @@ namespace Inovatec.WebSummit.InterfacesDAL
         /// <param name="sortBy">The field to sort by (e.g., "name", "createdAt").</param>
         /// <param name="ascending">Specifies whether sorting should be in ascending order.</param>
         /// <returns>A paginated result containing the list of users and the total count.</returns>
-        Task<PaginationResult<User>> GetUsersAsync(string? firstName, string? lastName, string? email, string? role, int pageIndex, int pageSize, string? sortBy, bool? ascending, string? username, string? company);
+        Task<PaginationResult<User>> GetUsersAsync(GetUsersDto data);
         /// <summary>
         /// Retrieves a user entity from the database based on the provided id.
         /// </summary>
@@ -55,7 +55,7 @@ namespace Inovatec.WebSummit.InterfacesDAL
 
         Task<List<User>> GetUsersByIdsAsync(List<long> userIds);
 
-        Task<List<User>> GetUsersByCompanyNameAsync(string companyName);
+        Task<List<User>> GetUsersByCompanyNameAsync(string company, string? username);
 
         Task<List<string>> GetCompaniesAsync(string company);
     }

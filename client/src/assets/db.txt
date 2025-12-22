@@ -1,0 +1,76 @@
+CREATE TABLE dbo.Chat (
+    Id BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    IsGroup BIT NOT NULL,
+    Name NVARCHAR(255) NULL,
+    LastMessageId BIGINT NULL,
+    CreatedOn DATETIME NULL,
+    IsCompany BIT NOT NULL CONSTRAINT DF_Chat_IsCompany DEFAULT(0),
+    AdminId BIGINT NULL,
+    CONSTRAINT FK_Chat_LastMessage FOREIGN KEY (LastMessageId) REFERENCES dbo.Message(Id),
+    CONSTRAINT FK_Chat_Admin FOREIGN KEY (AdminId) REFERENCES dbo.[User](Id),
+    CONSTRAINT FK_Chat_LastMessage FOREIGN KEY (LastMessageId) REFERENCES dbo.Message(Id) ON DELETE SET NULL
+);
+
+CREATE TABLE dbo.[User] (
+    Id BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    FirstName NVARCHAR(50) NOT NULL,
+    LastName NVARCHAR(50) NOT NULL,
+    Email NVARCHAR(50) NOT NULL,
+    Password NVARCHAR(200) NOT NULL,
+    CreatedById BIGINT NULL,
+    CreatedOn DATETIME NULL,
+    ModifiedById BIGINT NULL,
+    ModifiedOn DATETIME NULL,
+    ApprovalStatus INT NOT NULL,
+    ResetPasswordToken NVARCHAR(100) NULL,
+    ResetPasswordTokenExpiry DATETIME NULL,
+    Role NVARCHAR(50) NOT NULL,
+    JobTitle VARCHAR(255) NULL,
+    Company VARCHAR(255) NULL,
+    Department VARCHAR(255) NULL,
+    OfficeLocation VARCHAR(255) NULL,
+    Position VARCHAR(255) NULL,
+    ProfilePicture INT NULL,
+    CONSTRAINT UQ_User_Email UNIQUE (Email)
+);
+
+CREATE TABLE dbo.ChatParticipants (
+    ChatId BIGINT NOT NULL,
+    UserId BIGINT NOT NULL,
+    CONSTRAINT PK_ChatParticipants PRIMARY KEY (ChatId, UserId),
+    CONSTRAINT FK_ChatParticipants_Chat FOREIGN KEY (ChatId) REFERENCES dbo.Chat(Id) ON DELETE CASCADE,
+    CONSTRAINT FK_ChatParticipants_User FOREIGN KEY (UserId) REFERENCES dbo.[User](Id) ON DELETE CASCADE
+);
+
+CREATE TABLE dbo.FileStorage (
+    Id INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    ObjectType VARCHAR(255) NOT NULL,
+    ObjectTypeId INT NOT NULL,
+    ObjectData VARBINARY(MAX) NOT NULL,
+    MimeType VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE dbo.Message (
+    Id BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    ChatId BIGINT NOT NULL,
+    SenderId BIGINT NOT NULL,
+    Content NVARCHAR(MAX) NOT NULL,
+    Timestamp DATETIME2(7) NOT NULL,
+    CONSTRAINT FK_Message_Chat FOREIGN KEY (ChatId) REFERENCES dbo.Chat(Id) ON DELETE CASCADE,
+    CONSTRAINT FK_Message_Sender FOREIGN KEY (SenderId) REFERENCES dbo.[User](Id) ON DELETE CASCADE
+);
+
+
+CREATE TABLE dbo.Notification (
+    Id BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    UserId BIGINT NOT NULL,
+    Title VARCHAR(255) NULL,
+    Message VARCHAR(MAX) NULL,
+    NotificationType INT NULL,
+    IsRead BIT NOT NULL CONSTRAINT DF_Notification_IsRead DEFAULT(0),
+    RecievedAt DATETIME NULL CONSTRAINT DF_Notification_RecievedAt DEFAULT(GETDATE()),
+    ChatId BIGINT NULL,
+    CONSTRAINT FK_Notification_User FOREIGN KEY (UserId) REFERENCES dbo.[User](Id) ON DELETE CASCADE,
+    CONSTRAINT FK_Notification_Chat FOREIGN KEY (ChatId) REFERENCES dbo.Chat(Id) ON DELETE CASCADE
+);
+

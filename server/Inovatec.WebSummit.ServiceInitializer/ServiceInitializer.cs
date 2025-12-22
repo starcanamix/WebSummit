@@ -42,6 +42,7 @@ namespace Inovatec.WebSummit.ServiceInitializer
             services.AddScoped<IAgendaUI, AgendaUI>();
             services.AddScoped<INewsUI, NewsUI>();
             services.AddScoped<INotificationUI, NotificationUI>();
+            services.AddScoped<ILectureFeedbackUI, LectureFeedbackUI>();
         }
 
         /// <summary>
@@ -57,6 +58,7 @@ namespace Inovatec.WebSummit.ServiceInitializer
             services.AddScoped<IAgendaBL, AgendaBL>();
             services.AddScoped<INewsBL, NewsBL>();
             services.AddScoped<INotificationBL, NotificationBL>();
+            services.AddScoped<ILectureFeedbackBL, LectureFeedbackBL>();
         }
 
         /// <summary>

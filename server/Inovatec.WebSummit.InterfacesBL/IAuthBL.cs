@@ -1,5 +1,6 @@
-﻿﻿using Inovatec.WebSummit.Models.Entity;
 ﻿using Inovatec.WebSummit.Models.Common;
+using Inovatec.WebSummit.Models.Entity;
+using Inovatec.WebSummit.Models.Request.Auth;
 using Inovatec.WebSummit.Models.ViewModels;
 
 namespace Inovatec.WebSummit.InterfacesBL
@@ -14,7 +15,8 @@ namespace Inovatec.WebSummit.InterfacesBL
         /// <returns>
         /// A <see cref="User"/> object if the credentials are valid; otherwise, <c>null</c>.
         /// </returns>
-        Task<ActionResultResponse<LoginResponse>> LoginAsync(string email, string password);
+        Task<ActionResultResponse<LoginResponse>> LoginAsync(LoginRequest request);
+
         Task<ActionResultResponse<SignupResponse>> SignupAsync(SignupRequest request);
 
         /// <summary>
@@ -23,7 +25,7 @@ namespace Inovatec.WebSummit.InterfacesBL
         /// </summary>
         /// <param name="email">The email address of the user requesting a password reset.</param>
         /// <returns>An ActionResultResponse containing a success message or error if the user is not found.</returns>
-        Task<ActionResultResponse<string>> GenerateResetTokenAsync(string email);
+        Task<ActionResultResponse<string>> GenerateResetTokenAsync(ForgotPasswordRequest request);
 
         /// <summary>
         /// Resets the user's password using a valid reset token.
@@ -32,7 +34,7 @@ namespace Inovatec.WebSummit.InterfacesBL
         /// <param name="token">The reset token used to identify the user.</param>
         /// <param name="newPassword">The new password to be set.</param>
         /// <returns>True if the password was successfully reset; otherwise, false.</returns>
-        Task<bool> ResetPasswordAsync(string token, string newPassword);
+        Task<ActionResultResponse<string>> ResetPasswordAsync(ResetPasswordRequest request);
 
         /// <summary>
         /// Validates whether a password reset token is still valid and unused.
@@ -40,6 +42,6 @@ namespace Inovatec.WebSummit.InterfacesBL
         /// </summary>
         /// <param name="token">The reset token to validate.</param>
         /// <returns>True if the token is valid; otherwise, false.</returns>
-        Task<bool> ValidateResetTokenAsync(string token);
+        Task<ActionResultResponse<string>> ValidateResetTokenAsync(string token);
     }
 }

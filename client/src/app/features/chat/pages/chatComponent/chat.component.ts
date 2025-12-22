@@ -51,6 +51,7 @@ export class ChatComponent implements OnInit {
 
     usersTyping: WritableSignal<User[]> = signal<User[]>([]);
     isLoading: WritableSignal<boolean> = signal<boolean>(false);
+    isLoadingChats: WritableSignal<boolean> = signal<boolean>(false);
     searchFieldToggled: WritableSignal<boolean> = signal<boolean>(false);
     chats: WritableSignal<Chat[]> = signal<Chat[]>([]);
     selectedChat: WritableSignal<Chat | null> = signal<Chat | null>(null);
@@ -194,16 +195,21 @@ export class ChatComponent implements OnInit {
     };
 
     chatCreatedListener = (chatId: number, creatorId: number) => {
+
         this.chatService.getChatById(chatId).subscribe((res) => {
             if (res.success && res.data) {
                 const chat = res.data;
-                if (!chat.isGroup && this.currentUserId != creatorId) return;
+                if ((!chat.isGroup && this.currentUserId != creatorId)) return;
+                if (this.chats().findIndex((c) => c.id == chat.id) == -1) {
+                    this.chats.update((chats) => [chat, ...chats]);
+                }
                 if (this.chats().findIndex((c) => c.id == chat.id) == -1) {
                     this.chats.update((chats) => [chat, ...chats]);
                 }
 
-                if ((chat.isGroup && chat.adminId == this.currentUserId) || !chat.isGroup)
+                if ((chat.isGroup && !chat.isCompany && chat.adminId == this.currentUserId) || !chat.isGroup || (chat.isCompany && creatorId == this.currentUserId)) {
                     this.selectChat(chat);
+                }
             }
         });
 
@@ -296,11 +302,43 @@ export class ChatComponent implements OnInit {
                         }
                     });
 
-                this.loadChats();
+                this.loadChats()
+                .then(() => {
+                    this.route.queryParams.pipe(takeUntilDestroyed(this.destroyRef))
+                    .subscribe((params) => {
+                        const selectedChatId = Number(params['selectedChatId']);
+                        if (selectedChatId) {
+                            this.fetchChat(selectedChatId);
+                        }
+                    })
+                })
+                .catch((err: string) => console.error(err));
+
+
+
                 this.loadListeners();
             })
             .catch((err) => console.error(err));
     }
+
+    fetchChat(chatId: number): void {
+        console.log(chatId);
+
+        this.chatService.getChatById(chatId).subscribe((res) => {
+            if (res.success && res.data) {
+                const chat = res.data;
+                if (this.chats().findIndex((c) => c.id == chat.id) == -1) {
+                    this.chats.update((chats) => [chat, ...chats]);
+                }
+                this.selectChat(chat);
+            } else {
+                console.log(res.errors[0]);
+
+            }
+        });
+
+        this.sortChats();
+    };
 
     toggleChatMenu(): void {
         this.chatMenuVisible.update((prev) => !prev);
@@ -396,7 +434,7 @@ export class ChatComponent implements OnInit {
         const container = this.chatsContainer?.nativeElement;
         if (!container || this.isLoading() || this.allChatsLoaded) return;
 
-        if (container.scrollTop >= container.scrollHeight - container.clientHeight) {
+        if (container.scrollTop >= container.scrollHeight - container.clientHeight - 5) {
             this.loadChats(true)
                 .then(() => {
                     this.prevChatsHeight = container.scrollHeight;
@@ -534,11 +572,12 @@ export class ChatComponent implements OnInit {
     }
 
     async loadChats(append: boolean = false): Promise<void> {
-        if (this.allChatsLoaded && append) {
+        if (this.allChatsLoaded || this.isLoadingChats()) {
             return;
         }
 
-        this.isLoading.set(true);
+        if(this.chats().length == 0) this.isLoading.set(true);
+        else this.isLoadingChats.set(true);
 
         const skip = append ? this.chats().length : 0;
         const take = ChatConstants.chatsTake;
@@ -563,14 +602,8 @@ export class ChatComponent implements OnInit {
 
         this.sortChats();
 
-        this.route.queryParams.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
-            const selectedChatId = Number(params['selectedChatId']);
-            if (selectedChatId) {
-                this.chatHubService.chatCreated(selectedChatId, this.currentUserId);
-            }
-        });
-
-        this.isLoading.set(false);
+        this.isLoadingChats.set(false);
+        if(!this.selectedChat())this.isLoading.set(false);
     }
 
     async loadMessages(chatId: number, append: boolean = false): Promise<void> {

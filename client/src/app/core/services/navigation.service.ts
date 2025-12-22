@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LocalStorageService } from '../../shared/services/localStorage/localStorage.service';
+import { AgendaDTO } from '../../shared/models/agendaDTO';
 
 @Injectable({
     providedIn: 'root',
@@ -24,6 +25,10 @@ export class NavigationService {
 
     goToForbidden(): void {
         this.router.navigate(['forbidden']);
+    }
+
+    goToNotFound(): void {
+        this.router.navigate(['not-found']);
     }
 
     goToResetPassword(): void {
@@ -60,7 +65,12 @@ export class NavigationService {
         this.router.navigate(['lectures']);
     }
 
+    goToLecture(lectureId: string): void {
+        this.router.navigate([`lectures/${lectureId}`])
+    }
+
     isChatRoute(): boolean {
         return this.router.url == '/chats';
     }
+
 }

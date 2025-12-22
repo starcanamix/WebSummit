@@ -4,6 +4,8 @@ using Inovatec.WebSummit.Common.Helper.ExternalSystems;
 using Inovatec.WebSummit.InterfacesBL.ExternalSystems.Strapi;
 using Inovatec.WebSummit.Models.ExternalSystems.Strapi;
 using Inovatec.WebSummit.Models.ViewModels;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System.Net;
 
 namespace Inovatec.WebSummit.BL.ExternalSystems.Strapi
@@ -12,11 +14,16 @@ namespace Inovatec.WebSummit.BL.ExternalSystems.Strapi
     {
         #region Endpoints
 
-        private const string GetAgendaEndpoint = "agendas?fields=title,description,event_time_start,event_time_end,about_presenter,presenter,isLecture&populate[participants][fields]=user_id&populate[picture][populate]&sort=event_time_start";
-        private const string GetAgendaSortedEndpoint = "agendas?fields=title,description,event_time_start,event_time_end,presenter,about_presenter,isLecture&populate[participants][fields]=user_id&populate[picture][populate]&filters[isLecture][$eq]=true";
+        private const string GetAgendasEndpoint = "?fields=title,description,event_time_start,event_time_end,about_presenter,presenter,isLecture" +
+            "&populate[participants][fields]=user_id&populate[picture][populate]&populate=lecture_feedbacks&sort=event_time_start";
+        private const string GetAgendaEndpoint = "?fields=title,description,event_time_start,event_time_end,about_presenter,presenter,isLecture" +
+            "&populate[participants][fields]=user_id&populate[picture][populate]&populate=lecture_feedbacks";
+        private const string GetAgendaSortedEndpoint = "agendas?fields=title,description,event_time_start,event_time_end,presenter,about_presenter,isLecture&filters[isLecture][$eq]=true" +
+            "&populate[participants][fields]=user_id&populate[picture][populate]&populate=lecture_feedbacks";
         private const string GetAgendaBaseURL = "agendas";
         private const string GetNewsEndpoint = "news?populate=picture";
         private const string GetDaysAndPresentersEndpoint = "agendas?fields=event_time_start,presenter,isLecture&filters[isLecture][$eq]=true";
+        private const string LectureFeedbackBaseURL = "lecture-feedbacks";
 
         #endregion
 
@@ -38,7 +45,7 @@ namespace Inovatec.WebSummit.BL.ExternalSystems.Strapi
         {
             Func<string?, Task<HttpResponseMessage?>> requestFunc = (jwt) =>
                 ExternalServiceHttpCommunication.SendRequestAsync(
-                    $"{ConfigProvider.StrapiUrl}/{GetAgendaEndpoint}",
+                    $"{ConfigProvider.StrapiUrl}/{GetAgendaBaseURL}/{GetAgendaEndpoint}",
                     HttpMethod.Get,
                     GetAuthHeader(jwt)
                 );
@@ -57,6 +64,132 @@ namespace Inovatec.WebSummit.BL.ExternalSystems.Strapi
                 arr.Data = null;
                 arr.Errors = responseArr.Errors;
             }
+
+            return arr;
+        }
+
+        public async Task<ActionResultResponse<AgendaModel>> GetAgendaAsync(string agendaId)
+        {
+            Func<string?, Task<HttpResponseMessage?>> requestFunc = (jwt) =>
+                ExternalServiceHttpCommunication.SendRequestAsync(
+                    $"{ConfigProvider.StrapiUrl}/{GetAgendaBaseURL}/{agendaId}/{GetAgendasEndpoint}",
+                    HttpMethod.Get,
+                    GetAuthHeader(jwt)
+                );
+
+            ActionResultResponse<string> responseArr = await HandleResponseWithRetryAsync(requestFunc);
+            ActionResultResponse<AgendaModel> arr = new ActionResultResponse<AgendaModel>();
+
+            if (responseArr.Success)
+            {
+                arr.Success = true;
+                arr.Data = JsonHelper.DeserializeObject<StrapiResponse<AgendaModel>>(responseArr.Data!).Data;
+            }
+            else
+            {
+                arr.Success = false;
+                arr.Data = null;
+                arr.Errors = responseArr.Errors;
+            }
+
+            return arr;
+        }
+
+        public async Task<ActionResultResponse<AgendaModel>> GetLectureAsync(string lectureId)
+        {
+            Func<string?, Task<HttpResponseMessage?>> requestFunc = (jwt) =>
+                ExternalServiceHttpCommunication.SendRequestAsync(
+                    $"{ConfigProvider.StrapiUrl}/{GetAgendaBaseURL}/{lectureId}/{GetAgendasEndpoint}",
+                    HttpMethod.Get,
+                    GetAuthHeader(jwt)
+                );
+
+            ActionResultResponse<string> responseArr = await HandleResponseWithRetryAsync(requestFunc);
+            ActionResultResponse<AgendaModel> arr = new ActionResultResponse<AgendaModel>();
+
+            if (responseArr.Success)
+            {
+                arr.Success = true;
+                arr.Data = JsonHelper.DeserializeObject<StrapiResponse<AgendaModel>>(responseArr.Data!).Data;
+            }
+            else
+            {
+                arr.Success = false;
+                arr.Data = null;
+                arr.Errors = responseArr.Errors;
+            }
+
+            return arr;
+        }
+
+        public async Task<ActionResultResponse<PaginationResult<LectureFeedback>>> GetLectureFeedbacksAsync(string agendaId, int pageIndex, int pageSize)
+        {
+            string baseUrl = $"{ ConfigProvider.StrapiUrl }/{ LectureFeedbackBaseURL}";
+
+            Func<string?, Task<HttpResponseMessage?>> requestFunc = (jwt) =>
+                ExternalServiceHttpCommunication.SendRequestAsync(
+                    $"{baseUrl}{GetLectureFeedbacksEndpoint(agendaId, pageIndex, pageSize, true)}",
+                    HttpMethod.Get,
+                    GetAuthHeader(jwt)
+                );
+
+            ActionResultResponse<string> responseArr = await HandleResponseWithRetryAsync(requestFunc);
+            ActionResultResponse<PaginationResult<LectureFeedback>> arr = new ();
+
+            if (responseArr.Success)
+            {
+                arr.Success = true;
+                arr.Data = new PaginationResult<LectureFeedback>();
+                arr.Data.Items = JsonHelper.DeserializeObject<StrapiResponse<List<LectureFeedback>>>(responseArr.Data!).Data;
+                arr.Data.Count = await GetTotalCountAsync($"{baseUrl}{GetLectureFeedbacksEndpoint(agendaId, 0, 0, false)}");
+            }
+            else
+            {
+                arr.Success = false;
+                arr.Data = null;
+                arr.Errors = responseArr.Errors;
+            }
+
+            return arr;
+        }
+
+        private static string GetLectureFeedbacksEndpoint(string agendaId,int pageIndex, int pageSize, bool pagination)
+        {
+            string endpoint = $"?filters[agenda][documentId][$eq]={agendaId}";
+
+            if (pagination)
+            {
+                endpoint += $"&sort[0]=updatedAt:desc&populate=agenda&pagination[page]={pageIndex}&pagination[pageSize]={pageSize}";
+            }
+
+            return endpoint;
+        }
+
+        public async Task<ActionResultResponse<LectureFeedback>> GetLectureFeedbackAsync(string feedbackId)
+        {
+            Func<string?, Task<HttpResponseMessage?>> requestFunc = (jwt) =>
+                ExternalServiceHttpCommunication.SendRequestAsync(
+                    $"{ConfigProvider.StrapiUrl}/{LectureFeedbackBaseURL}/{feedbackId}?populate=agenda",
+                    HttpMethod.Get,
+                    GetAuthHeader(jwt)
+                );
+
+            ActionResultResponse<string> responseArr = await HandleResponseWithRetryAsync(requestFunc);
+            ActionResultResponse<LectureFeedback> arr = new ActionResultResponse<LectureFeedback>();
+
+            if (responseArr.Success)
+            {
+                arr.Success = true;
+                arr.Data = JsonHelper.DeserializeObject<StrapiResponse<LectureFeedback>>(responseArr.Data!).Data;
+            }
+            else
+            {
+                arr.Success = false;
+                arr.Data = null;
+                arr.Errors = responseArr.Errors;
+            }
+
+            Console.WriteLine(arr.Data);
 
             return arr;
         }
@@ -84,8 +217,6 @@ namespace Inovatec.WebSummit.BL.ExternalSystems.Strapi
                 arr.Data = null;
                 arr.Errors = responseArr.Errors;
             }
-
-            Console.WriteLine(arr.Data);
 
             return arr;
         }
@@ -153,6 +284,120 @@ namespace Inovatec.WebSummit.BL.ExternalSystems.Strapi
             if (responseArr.Success)
             {
                 responseArr.Data = "successRegOnLecture";
+            }
+
+            return responseArr;
+        }
+
+        public async Task<ActionResultResponse<LectureFeedback>> SaveLectureFeedbacksAsync(LectureFeedbackDTO lectureFeedbackDTO)
+        {    
+            if (lectureFeedbackDTO == null)
+            {
+                return new ActionResultResponse<LectureFeedback>
+                {
+                    Success = false,
+                    Errors = { "Invalid feedback data." },
+                };
+            }
+
+            string endpoint = $"{ConfigProvider.StrapiUrl}/{LectureFeedbackBaseURL}?populate=agenda";
+
+            string payload = JsonConvert.SerializeObject(new
+            {
+                data = lectureFeedbackDTO,
+            });
+
+            Func<string?, Task<HttpResponseMessage?>> requestFunc = (jwt) =>
+                ExternalServiceHttpCommunication.SendRequestAsync(
+                    endpoint,
+                    HttpMethod.Post,
+                    GetAuthHeader(jwt),
+                    payload,
+                    ConfigProvider.StrapiContentType
+                );
+
+            ActionResultResponse<string> responseArr = await HandleResponseWithRetryAsync(requestFunc);
+
+            Console.WriteLine(responseArr);
+
+            ActionResultResponse<LectureFeedback> arr = new();
+
+            if (responseArr.Success)
+            {
+                arr.Success = true;
+                arr.Data = JsonHelper.DeserializeObject<StrapiResponse<LectureFeedback>>(responseArr.Data!).Data;
+                arr.StatusCode = responseArr.StatusCode;
+            }
+            else
+            {
+                arr.Success = false;
+                arr.Data = null;
+                arr.Errors = responseArr.Errors;
+                arr.StatusCode = responseArr.StatusCode;
+            }
+
+            return arr;
+        }
+
+        public async Task<ActionResultResponse<string>> UpdateLectureFeedbackAsync(LectureFeedbackDTO lectureFeedbackDTO, string feedbackId)
+        {
+            
+            string endpoint = $"{ConfigProvider.StrapiUrl}/{LectureFeedbackBaseURL}/{feedbackId}";
+
+
+            if (lectureFeedbackDTO == null)
+            {
+                return new ActionResultResponse<string>
+                {
+                    Success = false,
+                    Data = null,
+                    Errors = { "Invalid feedback data." }
+                };
+            }
+
+            string payload = JsonConvert.SerializeObject(new
+            {
+                data = JObject.FromObject(lectureFeedbackDTO),
+            });
+
+            Console.WriteLine(payload);
+
+            Func<string?, Task<HttpResponseMessage?>> requestFunc = (jwt) =>
+                ExternalServiceHttpCommunication.SendRequestAsync(
+                    endpoint,
+                    HttpMethod.Put,
+                    GetAuthHeader(jwt),
+                    payload,
+                    ConfigProvider.StrapiContentType
+                );
+
+            ActionResultResponse<string> responseArr = await HandleResponseWithRetryAsync(requestFunc);
+
+            if (responseArr.Success)
+            {
+                responseArr.Data = "Feedback succesfully updated.";
+            }
+
+            return responseArr;
+        }
+
+        public async Task<ActionResultResponse<string>> DeleteLectureFeedbackAsync(string feedbackId)
+        {
+
+            string endpoint = $"{ConfigProvider.StrapiUrl}/{LectureFeedbackBaseURL}/{feedbackId}";
+
+            Func<string?, Task<HttpResponseMessage?>> requestFunc = (jwt) =>
+                    ExternalServiceHttpCommunication.SendRequestAsync(
+                        endpoint,
+                        HttpMethod.Delete,
+                        GetAuthHeader(jwt)
+                    );
+
+            ActionResultResponse<string> responseArr = await HandleResponseWithRetryAsync(requestFunc);
+
+            if (responseArr.Success)
+            {
+                responseArr.Data = "Feedback successfully deleted.";
             }
 
             return responseArr;
@@ -279,7 +524,7 @@ namespace Inovatec.WebSummit.BL.ExternalSystems.Strapi
 
             if (query.Search != null)
             {
-                endpoint += $"&filters[$or][0][title][$containsi]={query.Search}&filters[$or][1][presenter][$containsi]={query.Search}";
+                endpoint += $"&filters[$or][0][title][$contains]={query.Search}&filters[$or][1][presenter][$contains]={query.Search}";
             }
 
             if (query.Presenter != null)
@@ -311,6 +556,7 @@ namespace Inovatec.WebSummit.BL.ExternalSystems.Strapi
         /// <returns>A dictionary containing the authorization header.</returns>
         private static Dictionary<string, string> GetAuthHeader(string ?token)
         {
+            Console.WriteLine(token);
             return new Dictionary<string, string>
             {
                 {ConfigProvider.StrapiAuthHeaderKey, $"{ConfigProvider.StrapiScheme} {token}" }
@@ -478,6 +724,10 @@ namespace Inovatec.WebSummit.BL.ExternalSystems.Strapi
                 List<AgendaModel> data = JsonHelper.DeserializeObject<StrapiResponse<List<AgendaModel>>>(responseArr.Data!).Data;
                 count = data.Count;
             }
+
+            Console.WriteLine("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
+            Console.WriteLine(responseArr.Data);
+            Console.WriteLine("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
 
             return count;
         }

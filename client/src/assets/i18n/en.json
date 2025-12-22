@@ -179,10 +179,29 @@
     "atLeastThreeCharacters": "Enter at least 3 characters...",
     "chatHubNotConnected": "Chat hub not connected. Dialog closed.",
     "news": "News",
+    "companyChatExists": "This chat already exists, please contact company admin to add you.",
     "notifications": "Notifications",
     "markAllAsRead": "Mark all as read",
     "latest": "Latest",
     "markAsRead": "Mark as read",
     "markAsUnread": "Mark as unread",
-    "noNotifications": "No notifications found."
+    "noNotifications": "No notifications found.",
+
+
+    "edit": "Edit",
+    "delete": "Delete",
+    "rating": "Rating",
+    "averageRating": "Rating",
+    "lectureReviews": "Lecture Reviews",
+    "noComment": "No Comment",
+    "comment": "Comment",
+    "ratingRequired": "Rating is required.",
+    "noReviews": "No Reviews",
+    "feedbackSaved": "Feedback succesfully saved.",
+    "NF": "Not Found",
+    "pageNotFound": "Page Not Found.",
+    "AF": "Access Forbidden",
+    "accessForbidden": "You do not have permission to view this page.",
+    "feedbackLoadError": "Error in loading users",
+    "noInfo": "No Information"
 }

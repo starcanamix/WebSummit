@@ -1,3 +1,4 @@
+import { Response } from './../../models/response.model';
 import { UpdateApprovalModel } from './../../models/updateApproval.model';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../../environments/environment';
@@ -10,7 +11,6 @@ import { UserProfileDTO } from '../../models/UserProfileDTO';
 import { signal, WritableSignal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { catchError, map, throwError } from 'rxjs';
-import { Response } from '../../models/response.model';
 import { ChangePasswordDTO } from '../../models/changePasswordDTO';
 import { TranslateService } from '../../../core/internationalization/translate.service';
 
@@ -23,10 +23,9 @@ export class UserService {
     private readonly translateService: TranslateService = inject(TranslateService);
 
     getUsers(params: UserQueryParams): Observable<PaginationResult<User>> {
-
         let httpParams = new HttpParams();
 
-        if(params.username) {
+        if (params.username) {
             httpParams = httpParams.set('username', params.username);
         }
 
@@ -42,7 +41,7 @@ export class UserService {
             httpParams = httpParams.set('email', params.email);
         }
 
-        if(params.company) {
+        if (params.company) {
             httpParams = httpParams.set('company', params.company);
         }
 
@@ -55,18 +54,32 @@ export class UserService {
         }
 
         if (params.ascending != null) {
-            httpParams = httpParams.set('ascending', params.ascending );
+            httpParams = httpParams.set('ascending', params.ascending);
         }
 
         if (params.pageIndex) {
             httpParams = httpParams.set('pageIndex', params.pageIndex);
         }
 
-         if (params.pageSize) {
+        if (params.pageSize) {
             httpParams = httpParams.set('pageSize', params.pageSize);
         }
 
-        return this.http.get<PaginationResult<User>>(`${this.apiUrl}/get-users`, { params: httpParams });
+        return this.http.get<PaginationResult<User>>(`${this.apiUrl}/get-users`, {
+            params: httpParams,
+        });
+    }
+
+    getUsersByCompanyName(params: UserQueryParams, company: string): Observable<Response<User[]>> {
+        let httpParams = new HttpParams();
+
+        if (params.username) {
+            httpParams = httpParams.set('username', params.username);
+        }
+
+        httpParams = httpParams.set("company", company);
+
+        return this.http.get<Response<User[]>>(`${this.apiUrl}/company-users`, {params: httpParams});
     }
 
     updateApproval(userId: number, updateApprovalModel: UpdateApprovalModel): Observable<void> {
@@ -76,7 +89,7 @@ export class UserService {
     private imageSrcSignal: WritableSignal<string | null> = signal(null);
 
     getUserById(id: number): Observable<Response<User>> {
-        return this.http.get<Response<User>>(`${this.apiUrl}/get/${id}`)
+        return this.http.get<Response<User>>(`${this.apiUrl}/get/${id}`);
     }
 
     getUser(id: number): Observable<UserProfileDTO> {
@@ -85,7 +98,7 @@ export class UserService {
                 const data = response.data;
 
                 if (!data) {
-                    throw new Error(this.translateService.translate("userNotFound"));
+                    throw new Error(this.translateService.translate('userNotFound'));
                 }
 
                 return new UserProfileDTO(
@@ -100,7 +113,7 @@ export class UserService {
                     data.position,
                     data.profilePicture,
                     data.profilePictureFile ?? null,
-                    data.mimeType,
+                    data.mimeType
                 );
             }),
             catchError((error: HttpErrorResponse) => {
@@ -135,6 +148,6 @@ export class UserService {
 
     getCompanies(company: string): Observable<Response<string[]>> {
         const params = new HttpParams().set('company', company);
-        return this.http.get<Response<string[]>>(`${this.apiUrl}/companies`, {params});
+        return this.http.get<Response<string[]>>(`${this.apiUrl}/companies`, { params });
     }
 }

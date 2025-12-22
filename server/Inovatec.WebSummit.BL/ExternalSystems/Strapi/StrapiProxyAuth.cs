@@ -17,6 +17,7 @@ namespace Inovatec.WebSummit.BL.ExternalSystems.Strapi
         #region Token
 
         private static string? Token = null;
+        private static readonly object lockObj = new();
 
         #endregion
 
@@ -25,9 +26,12 @@ namespace Inovatec.WebSummit.BL.ExternalSystems.Strapi
         /// <inheritdoc cref="IStrapiProxyAuth.AuthenticateAsync(bool)"/>
         public async Task<string?> AuthenticateAsync(bool forceNewToken)
         {
-            if (!forceNewToken && Token != null && !JwtTokenHelper.IsTokenExpired(Token))
+            lock (lockObj)
             {
-                return Token;
+                if (!forceNewToken && Token != null && !JwtTokenHelper.IsTokenExpired(Token))
+                {
+                    return Token;
+                }
             }
 
             string payload = GetLoginPayload();
@@ -38,7 +42,10 @@ namespace Inovatec.WebSummit.BL.ExternalSystems.Strapi
                 string content = await response.Content.ReadAsStringAsync();
                 string jwt = JsonHelper.DeserializeObject<StrapiLoginResponse>(content).Jwt;
 #pragma warning disable S2696 // Instance members should not write to "static" fields
-                Token = jwt;
+                lock (lockObj)
+                {
+                    Token = jwt;
+                }
 #pragma warning restore S2696 // Instance members should not write to "static" fields
                 return jwt;
             }

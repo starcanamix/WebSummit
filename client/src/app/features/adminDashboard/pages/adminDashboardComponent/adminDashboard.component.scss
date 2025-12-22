@@ -32,6 +32,8 @@
     padding: 20px;
 }
 
+
+
 .buttons {
     display: flex;
     justify-content: space-evenly;
@@ -46,16 +48,17 @@ mat-card-content {
     flex-wrap: wrap;
     gap: 20px;
     flex-direction: column;
+    color: $white;
 }
 
 .filters {
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
+    color: $white;
 }
 
 .table-wrapper {
-    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
     outline: 2px solid #154a72;
     position: relative;
     width: 90%;
@@ -192,13 +195,15 @@ button.resetButton {
 }
 
 .paginator-wrapper {
+    background: #f4f6f8;
     align-self: center;
     justify-self: center;
-    background: #f4f6f8;
     padding: 12px;
     display: flex;
     justify-content: center;
     border-top: 1px solid #e0e0e0;
+    width: 100%;
+    background-color: $navy;
 }
 
 .pag {
@@ -328,7 +333,7 @@ button.resetButton {
     }
     .actions-cell button {
         font-size: 12px;
-        word-break: break-all;
+        word-break: break-word;
     }
     .scroll-body {
         max-height: 300px;
@@ -361,6 +366,11 @@ button.resetButton {
     .filters mat-form-field {
         width: 100%;
     }
+
+    ::ng-deep #pag .mat-mdc-paginator-container {
+        flex-direction: column !important;
+    }
+
     .users-table th,
     .users-table td {
         padding: 6px;
@@ -375,38 +385,4 @@ button.resetButton {
         word-wrap: break-word;
         overflow-wrap: break-word;
     }
-}
-
-@media (max-width: 320px) {
-    .filters {
-        flex-direction: column;
-        gap: 8px;
-    }
-    .users-table th,
-    .users-table td {
-        padding: 4px;
-        font-size: 10px;
-        white-space: normal;
-        word-wrap: break-word;
-        overflow-wrap: break-word;
-    }
-    .actions-cell button {
-        font-size: 10px;
-    }
-    .scroll-body {
-        max-height: 200px;
-    }
-    .paginator-wrapper {
-        padding: 8px;
-    }
-
-    .status-buttons .status-icon {
-        font-size: 10px;
-        word-wrap: break-word;
-        overflow-wrap: break-word;
-    }
-}
-
-.cur {
-    cursor: pointer;
 }

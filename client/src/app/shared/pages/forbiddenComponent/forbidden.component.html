@@ -1,5 +1,5 @@
 <div>
-    <h2>403 - Access Forbidden</h2>
-    <p>You don't have permission to view this page.</p>
-    <button mat-raised-button color="primary" (click)="goToGome()">Go to Home</button>
+    <h2>403 - {{"AF" | transloco}}</h2>
+    <p>{{"accessForbidden" | transloco}}</p>
+    <button (click)="goToHome()">{{"goBackHome" | transloco}}</button>
 </div>

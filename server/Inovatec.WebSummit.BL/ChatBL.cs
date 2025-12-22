@@ -1,9 +1,12 @@
 ﻿using AutoMapper;
+using Inovatec.WebSummit.Common.Constants;
 using Inovatec.WebSummit.InterfacesBL;
 using Inovatec.WebSummit.InterfacesDAL.UnitOfWork;
 using Inovatec.WebSummit.Models.Entity;
 using Inovatec.WebSummit.Models.Request.Chat;
 using Inovatec.WebSummit.Models.ViewModels;
+using Microsoft.AspNetCore.Http;
+using System.Security.Claims;
 
 namespace Inovatec.WebSummit.BL
 {
@@ -13,11 +16,13 @@ namespace Inovatec.WebSummit.BL
 
         private readonly IUnitOfWorkProvider _unitOfWorkProvider;
         private readonly IMapper _mapper;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public ChatBL(IUnitOfWorkProvider unitOfWorkProvider, IMapper mapper)
+        public ChatBL(IUnitOfWorkProvider unitOfWorkProvider, IMapper mapper, IHttpContextAccessor httpContextAccessor)
         {
             _unitOfWorkProvider = unitOfWorkProvider;
             _mapper = mapper;
+            _httpContextAccessor = httpContextAccessor;
         }
 
         #endregion 
@@ -51,8 +56,11 @@ namespace Inovatec.WebSummit.BL
 
                 string companyName = "";
                 int index = -1;
-                if(chat.Name != null) index = chat.Name.IndexOf("+");
-                if(index >= 0) companyName = chat.Name.Substring(0, index).Trim();
+                if (chat.Name != null)
+                {
+                    index = chat.Name.IndexOf("+");
+                    companyName = index >= 0 ? chat.Name!.Substring(0, index).Trim() : chat.Name;
+                }
 
                 if (chat.IsCompany && !string.IsNullOrEmpty(companyName))
                 {
@@ -133,8 +141,11 @@ namespace Inovatec.WebSummit.BL
 
                 string companyName = "";
                 int index = -1;
-                if(chat.Name != null) index = chat.Name.IndexOf("+");
-                if (index >= 0) companyName = chat.Name.Substring(0, index).Trim();;
+                if (chat.Name != null)
+                {
+                    index = chat.Name.IndexOf("+");
+                    companyName = index >= 0 ? chat.Name!.Substring(0, index).Trim(): chat.Name;
+                }
                 if (chat.IsCompany && !string.IsNullOrEmpty(companyName))
                 {
                     User? user = await uow.UserDAL.GetUserByIdAsync(userId);
@@ -142,7 +153,18 @@ namespace Inovatec.WebSummit.BL
                     {
                         bool isCompanyMember = user.Company == companyName;
                         if (!isCompanyMember)
+                        {
+                            if(index == -1 )
+                            {
+                                return new ActionResultResponse<string>
+                                {
+                                    Success = false,
+                                    Errors = new List<string> { "Cannot add external user to company chat." }
+                                };
+                            }
+
                             chat.Name = $"{chat.Name}, {user.FirstName} {user.LastName}";
+                        }
                     }
                 }
 
@@ -189,7 +211,7 @@ namespace Inovatec.WebSummit.BL
 
                 if (chatParticipant != null)
                 {
-
+                    // Potential stored procedure
                     chatParticipant.UnreadMessagesCount = 0;
                     await uow.SaveChangesAsync();
                 }
@@ -201,10 +223,36 @@ namespace Inovatec.WebSummit.BL
             };
         }
 
+        private bool IsCurrentUser(long userId)
+        {
+            string? userIdString = _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (!long.TryParse(userIdString, out long tokenUserId))
+            {
+                throw new Exception("Invalid user ID in token.");
+            }
+
+            if (tokenUserId != userId) return false;
+
+            return true;
+        }
+
         public async Task<ActionResultResponse<List<ChatDto>>> GetUserChatsAsync(long userId, string name, int skip, int take)
         {
             using (var uow = _unitOfWorkProvider.Begin())
             {
+                if (!IsCurrentUser(userId))
+                {
+                    return new ActionResultResponse<List<ChatDto>>
+                    {
+                        Success = false,
+                        Errors = new List<string>()
+                        {
+                            "Cannot get chats from other users."
+                        }
+                    };
+                }
+
                 var chats = await uow.ChatDAL.GetUserChatsAsync(userId, name, skip, take);
 
                 if (chats == null)
@@ -225,7 +273,7 @@ namespace Inovatec.WebSummit.BL
                 {
                     foreach (var user in chatDto.Users)
                     {
-                        var file = await uow.FileStorageDAL.GetFileByTypeAsync("User", (int)user.Id);
+                        var file = await uow.FileStorageDAL.GetFileByTypeAsync(RolesConst.User, (int)user.Id);
                         user.ProfilePicture = file?.ConvertToBase64();
                     }
                 }
@@ -242,6 +290,18 @@ namespace Inovatec.WebSummit.BL
         {
             using (var uow = _unitOfWorkProvider.Begin())
             {
+                if (!IsCurrentUser(userId))
+                {
+                    return new ActionResultResponse<List<long>>
+                    {
+                        Success = false,
+                        Errors = new List<string>()
+                        {
+                            "Cannot get chats from other users."
+                        }
+                    };
+                }
+
                 List<long> chatIds = await uow.ChatDAL.GetUserChatIdsAsync(userId);
 
                 return new ActionResultResponse<List<long>>
@@ -269,12 +329,24 @@ namespace Inovatec.WebSummit.BL
                     };
                 }
 
+                if(!chat.ChatParticipants.Any(p => IsCurrentUser(p.UserId)))
+                {
+                    return new ActionResultResponse<ChatDto>
+                    {
+                        Success = false,
+                        Errors = new List<string>()
+                        {
+                            "Cannot get chats from other users."
+                        }
+                    };
+                }
+
                 ChatDto chatDto = _mapper.Map<ChatDto>(chat);
 
 
                 foreach (var user in chatDto.Users)
                 {
-                    var file = await uow.FileStorageDAL.GetFileByTypeAsync("User", (int)user.Id);
+                    var file = await uow.FileStorageDAL.GetFileByTypeAsync(RolesConst.User, (int)user.Id);
                     user.ProfilePicture = file?.ConvertToBase64();
                 }
 
@@ -315,7 +387,7 @@ namespace Inovatec.WebSummit.BL
 
                         foreach (var userDto in chatDto.Users)
                         {
-                            var file = await uow.FileStorageDAL.GetFileByTypeAsync("User", (int)userDto.Id);
+                            var file = await uow.FileStorageDAL.GetFileByTypeAsync(RolesConst.User, (int)userDto.Id);
                             userDto.ProfilePicture = file?.ConvertToBase64();
                         }
 
@@ -357,7 +429,7 @@ namespace Inovatec.WebSummit.BL
 
                 foreach (var userDto in result.Users)
                 {
-                    var file = await uow.FileStorageDAL.GetFileByTypeAsync("User", (int)userDto.Id);
+                    var file = await uow.FileStorageDAL.GetFileByTypeAsync(RolesConst.User, (int)userDto.Id);
                     userDto.ProfilePicture = file?.ConvertToBase64();
                 }
 
@@ -383,7 +455,7 @@ namespace Inovatec.WebSummit.BL
                     };
                 }
 
-                List<User> companyUsers = await uow.UserDAL.GetUsersByCompanyNameAsync(request.Company);
+                List<User> companyUsers = await uow.UserDAL.GetUsersByCompanyNameAsync(request.Company, null);
                 if (companyUsers.Count == 0)
                 {
                     return new ActionResultResponse<ChatDto>
@@ -427,7 +499,7 @@ namespace Inovatec.WebSummit.BL
 
                     foreach (var userDto in chatDto.Users)
                     {
-                        var file = await uow.FileStorageDAL.GetFileByTypeAsync("User", (int)userDto.Id);
+                        var file = await uow.FileStorageDAL.GetFileByTypeAsync(RolesConst.User, (int)userDto.Id);
                         userDto.ProfilePicture = file?.ConvertToBase64();
                     }
 
@@ -457,7 +529,7 @@ namespace Inovatec.WebSummit.BL
 
                 foreach (var userDto in result.Users)
                 {
-                    var file = await uow.FileStorageDAL.GetFileByTypeAsync("User", (int)userDto.Id);
+                    var file = await uow.FileStorageDAL.GetFileByTypeAsync(RolesConst.User, (int)userDto.Id);
                     userDto.ProfilePicture = file?.ConvertToBase64();
                 }
 
@@ -608,7 +680,7 @@ namespace Inovatec.WebSummit.BL
                 uow.ChatDAL.UpdateSpecificProperties(chat, c => c.LastMessageId);
                 await uow.SaveChangesAsync();
 
-                FileStorage? file = await uow.FileStorageDAL.GetFileByTypeAsync("User", (int)senderId);
+                FileStorage? file = await uow.FileStorageDAL.GetFileByTypeAsync(RolesConst.User, (int)senderId);
                 MessageDto messageDto = _mapper.Map<MessageDto>(message);
                 messageDto.Sender.ProfilePicture = file?.ConvertToBase64();
 

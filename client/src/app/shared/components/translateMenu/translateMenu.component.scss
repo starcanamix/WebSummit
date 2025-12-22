@@ -7,14 +7,14 @@
     }
 
     ::ng-deep .mdc-text-field {
-        padding: 0px;
-        max-height: 25px;
+        padding: 0;
+        height: 31px;
+        max-height: 31px;
     }
 
     ::ng-deep .mdc-text-field .mat-mdc-form-field-infix {
-        padding: 0px 0px;
-        padding-top: 0px;
-        padding-bottom: 0px;
+        padding: 4px 7px;
+        padding-bottom: 10px;
         max-height: 25px;
         display: flex;
     }

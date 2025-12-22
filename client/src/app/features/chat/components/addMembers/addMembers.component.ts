@@ -1,3 +1,4 @@
+import { UserQueryParams } from './../../../adminDashboard/models/userQueryParams';
 import { ChatHubService } from './../../../../shared/services/chatHubService/chat-hub.service';
 import { ChatService } from './../../../../shared/services/chatService/chat.service';
 import { UserService } from './../../../../shared/services/userService/user.service';
@@ -6,7 +7,6 @@ import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core
 import { SharedImportsModule } from '../../../../shared/modules/sharedImports.module';
 import { AbstractControl, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { User } from '../../../../shared/models/user.model';
-import { UserQueryParams } from '../../../adminDashboard/models/userQueryParams';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Response } from '../../../../shared/models/response.model';
 import { Chat } from '../../../../shared/models/chat.model';
@@ -112,12 +112,29 @@ export class AddMembersComponent implements OnInit {
                 username: this.user?.value,
             };
 
-            this.userService.getUsers(userParams).subscribe((res) => {
-                const users = res.items;
-                if (users) {
-                    this.fetchedUsers.set([...users]);
-                }
-            });
+            if (this.chat().isCompany && !this.chat().name.includes('+')) {
+                this.userService
+                    .getUsersByCompanyName(userParams, this.chat().name)
+                    .subscribe((res) => {
+                        if(res.success && res.data) {
+                            const users = res.data;
+                            if (users) {
+                                this.fetchedUsers.set([...users]);
+                            }
+                        }
+                        else {
+                            console.log(res.errors);
+                        }
+                    });
+            } else {
+                this.userService.getUsers(userParams)
+                .subscribe((res) => {
+                    const users = res.items;
+                    if (users) {
+                        this.fetchedUsers.set([...users]);
+                    }
+                });
+            }
         }
     }
 
@@ -130,6 +147,7 @@ export class AddMembersComponent implements OnInit {
             if (event) event.stopPropagation();
             return;
         }
+
         this.participants.update((participants) => [...participants, participant]);
         this.fetchedUsers.set([]);
         this.user?.setValue('');

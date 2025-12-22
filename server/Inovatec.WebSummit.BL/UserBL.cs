@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Inovatec.WebSummit.Common.Constants;
 using Inovatec.WebSummit.Common.Helper;
 using Inovatec.WebSummit.Common.Services.EmailService;
 using Inovatec.WebSummit.InterfacesBL;
@@ -28,11 +29,11 @@ namespace Inovatec.WebSummit.BL
 
         #region Implementations
 
-        public async Task<PaginationResult<UserDto>> GetUsersAsync(string? firstName, string? lastName, string? email, string? role, int pageIndex, int pageSize, string? sortBy, bool? ascending, string? username, string? company)
+        public async Task<PaginationResult<UserDto>> GetUsersAsync(GetUsersDto data)
         {
             using (var uow = _unitOfWorkProvider.Begin())
             {
-                 PaginationResult<User> users = await uow.UserDAL.GetUsersAsync(firstName, lastName, email, role, pageIndex, pageSize, sortBy, ascending, username, company);
+                PaginationResult<User> users = await uow.UserDAL.GetUsersAsync(data);
 
                 List<UserDto> userDtos = _mapper.Map<List<UserDto>>(users.Items);
 
@@ -47,12 +48,27 @@ namespace Inovatec.WebSummit.BL
         {
             using (var uow = _unitOfWorkProvider.Begin())
             {
-                 List<string> companies = await uow.UserDAL.GetCompaniesAsync(company);
+                List<string> companies = await uow.UserDAL.GetCompaniesAsync(company);
 
                 return new ActionResultResponse<List<string>>
                 {
                     Success = true,
                     Data = companies,
+                };
+            }
+        }
+        public async Task<ActionResultResponse<List<UserDto>>> GetUsersByCompanyNameAsync(string username, string company)
+        {
+            using (var uow = _unitOfWorkProvider.Begin())
+            {
+                List<User> users = await uow.UserDAL.GetUsersByCompanyNameAsync(company, username);
+
+                List<UserDto> userDtos = _mapper.Map<List<UserDto>>(users);
+
+                return new ActionResultResponse<List<UserDto>>
+                {
+                    Success = true,
+                    Data = userDtos,
                 };
             }
         }
@@ -90,7 +106,7 @@ namespace Inovatec.WebSummit.BL
             using (var unitOfWork = _unitOfWorkProvider.Begin())
             {
                 ActionResultResponse<User?> arr = new ActionResultResponse<User?>();
-                var user =  await unitOfWork.UserDAL.GetUserProfileAsync(id);
+                var user = await unitOfWork.UserDAL.GetUserProfileAsync(id);
                 if (user != null)
                 {
                     arr.Success = true;
@@ -146,7 +162,7 @@ namespace Inovatec.WebSummit.BL
             using (var unitOfWork = _unitOfWorkProvider.Begin())
             {
 
-                FileStorage? existingFile = await unitOfWork.FileStorageDAL.GetFileByTypeAsync("User", userId);
+                FileStorage? existingFile = await unitOfWork.FileStorageDAL.GetFileByTypeAsync(RolesConst.User, userId);
 
                 if (existingFile != null)
                 {
@@ -158,7 +174,7 @@ namespace Inovatec.WebSummit.BL
                 {
                     FileStorage fileStorage = new FileStorage
                     {
-                        ObjectType = "User",
+                        ObjectType = RolesConst.User,
                         ObjectTypeId = userId,
                         ObjectData = fileData,
                         MimeType = mimeType,
@@ -216,9 +232,9 @@ namespace Inovatec.WebSummit.BL
 
         public async Task<User?> GetUserAsync(long id)
         {
-            using(var uow = _unitOfWorkProvider.Begin())
+            using (var uow = _unitOfWorkProvider.Begin())
             {
-                return await uow.UserDAL.GetUserByIdAsync(id); 
+                return await uow.UserDAL.GetUserByIdAsync(id);
             }
         }
 

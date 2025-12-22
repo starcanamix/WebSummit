@@ -75,6 +75,15 @@ export class CreateChatComponent implements OnInit {
             next: (res: Response<Chat>) => {
                 if (res.success) {
                     const chat = res.data!
+                    console.log(chat);
+
+                    if(chat.users.findIndex(u => u.id == this.currentUserId) == -1) {
+                        this.companyName?.setErrors({ chatExists: true });
+                        return;
+                    }
+
+                    this.companyName?.setErrors({ chatExists: false });
+
                     this.chatHubService.addUsersToGroup(chat.id, chat.users.map(u => u.id));
                     this.dialogRef.close(chat);
                 } else {

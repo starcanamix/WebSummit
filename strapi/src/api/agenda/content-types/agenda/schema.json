@@ -99,6 +99,12 @@
         }
       },
       "default": true
+    },
+    "lecture_feedbacks": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::lecture-feedback.lecture-feedback",
+      "mappedBy": "agenda"
     }
   }
 }

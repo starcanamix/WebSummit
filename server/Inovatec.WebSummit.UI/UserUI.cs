@@ -7,7 +7,7 @@ using Inovatec.WebSummit.Models.ViewModels;
 
 namespace Inovatec.WebSummit.UI
 {
-    public class UserUI: IUserUI
+    public class UserUI : IUserUI
     {
         #region Injected services
 
@@ -24,9 +24,9 @@ namespace Inovatec.WebSummit.UI
 
         #region Implementation of IUserUI
 
-        public Task<PaginationResult<UserDto>> GetUsersAsync(string? firstName, string? lastName, string? email, string? role, int pageIndex, int pageSize, string? sortBy, bool? ascending, string? username, string? company)
+        public Task<PaginationResult<UserDto>> GetUsersAsync(GetUsersDto request)
         {
-            return _userBL.GetUsersAsync(firstName, lastName, email, role, pageIndex, pageSize, sortBy, ascending, username, company);
+            return _userBL.GetUsersAsync(request);
         }
 
         public Task<bool> UpdateApprovalAsync(int id, ApprovalStatus approvalStatus)
@@ -48,7 +48,7 @@ namespace Inovatec.WebSummit.UI
             User? user = await _userBL.GetUserAsync(id);
             ActionResultResponse<UserDto> response = new();
 
-            if(user != null)
+            if (user != null)
             {
                 UserDto userDto = _mapper.Map<UserDto>(user);
                 response.Success = true;
@@ -90,6 +90,10 @@ namespace Inovatec.WebSummit.UI
         public Task<ActionResultResponse<List<string>>> GetCompaniesAsync(string company)
         {
             return _userBL.GetCompaniesAsync(company);
+        }
+        public Task<ActionResultResponse<List<UserDto>>> GetUsersByCompanyNameAsync(string username, string company)
+        {
+            return _userBL.GetUsersByCompanyNameAsync(username, company);
         }
 
         #endregion

@@ -1,3 +1,5 @@
+@use 'variables' as *;
+
 .dialog-container {
     display: flex;
     flex-direction: column;
@@ -24,8 +26,18 @@
 .select {
     flex: 1;
     min-width: fit-content;
-    max-width: 25%;
+    max-width: 30%;
     font-size: 18px;
+    overflow: hidden;
+    padding: 10px !important;
+}
+#keepMessages,
+#emptyChat {
+    flex: 1;
+    padding: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: normal;
 }
 
 .buttons {
@@ -33,6 +45,16 @@
     align-self: center;
     justify-content: space-between;
     width: 100%;
+}
+
+.button {
+    background-color: $navy;
+    border-radius: 10px;
+
+    &:disabled {
+              background-color: rgba(128, 128, 128, 0.301);
+    }
+
 }
 
 .form {
@@ -157,6 +179,15 @@
     }
 }
 
+.option {
+    padding: 10px !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+    overflow-x: hidden;
+    word-break: normal;
+    text-overflow: ellipsis !important;
+}
+
 .user-option {
     padding: 8px;
     position: relative;
@@ -204,6 +235,10 @@
         font-size: 14px;
     }
 
+    .mat-option {
+        font-size: 10px;
+    }
+
     .pfp {
         width: 22px;
         height: 22px;
@@ -249,9 +284,18 @@
     .select {
         min-width: 0;
         max-width: 60px;
+        max-height: 100%;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+    }
+
+    .option {
+        display: flex;
+        flex-direction: column;
+        font-size: 15px;
+        align-items: flex-start;
+        justify-content: center;
     }
 
     .participants {
@@ -265,15 +309,8 @@
     }
 }
 
-@media (max-width: 319px) {
-    .dialog-container {
-        width: 100%;
-        max-width: 100px;
-    }
-
-    .buttons {
-        align-items: stretch;
-        gap: 8px;
-        margin-top: 10px;
+@media (max-width: 360px) {
+    .option {
+        font-size: 13px;
     }
 }

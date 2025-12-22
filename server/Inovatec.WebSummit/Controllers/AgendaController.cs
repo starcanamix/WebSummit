@@ -25,9 +25,21 @@ namespace Inovatec.WebSummit.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAgenda()
+        public async Task<IActionResult> GetAgendas()
         {
             return Ok(await _agendaUI.GetAgendasAsync());
+        }
+
+        [HttpGet("{agendaId}")]
+        public async Task<IActionResult> GetAgenda(string agendaId)
+        {
+            return Ok(await _agendaUI.GetAgendaAsync(agendaId));
+        }
+
+        [HttpGet("lecture/{lectureId}")]
+        public async Task<IActionResult> GetLecture(string lectureId)
+        {
+            return Ok(await _agendaUI.GetLectureAsync(lectureId));
         }
 
         [HttpGet("sorted")]

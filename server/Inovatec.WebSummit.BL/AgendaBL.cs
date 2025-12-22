@@ -29,6 +29,16 @@ namespace Inovatec.WebSummit.BL
             return await _strapiBL.GetNewsAsync();
         }
 
+        public async Task<ActionResultResponse<AgendaModel>> GetAgendaAsync(string agendaId)
+        {
+            return await _strapiBL.GetAgendaAsync(agendaId);
+        }
+
+        public async Task<ActionResultResponse<AgendaModel>> GetLectureAsync(string lectureId)
+        {
+            return await _strapiBL.GetLectureAsync(lectureId);
+        }
+
         public async Task<ActionResultResponse<List<AgendaModel>>> GetAgendasSortedAsync(AgendaQueryParams query)
         {
             return await _strapiBL.GetAgendasSortedAsync(query);

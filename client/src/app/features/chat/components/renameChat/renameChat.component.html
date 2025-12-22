@@ -12,10 +12,10 @@
         </form>
     </div>
     <div mat-dialog-actions class="buttons" align="end">
-        <button mat-flat-button color="primary" (click)="close()">{{ 'close' | transloco }}</button>
+        <button mat-flat-button class="button" (click)="close()">{{ 'close' | transloco }}</button>
         <button
             mat-flat-button
-            color="primary"
+            class="button"
             (click)="renameChat()"
             [disabled]="chatName?.hasError('required') && chatName?.enabled"
         >

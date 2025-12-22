@@ -1,5 +1,6 @@
 ﻿using Azure.Core;
 using Inovatec.WebSummit.Common.Config;
+using Inovatec.WebSummit.Common.Constants;
 using Inovatec.WebSummit.Common.Helper;
 using Inovatec.WebSummit.Common.Services.EmailService;
 using Inovatec.WebSummit.InterfacesBL;
@@ -7,6 +8,7 @@ using Inovatec.WebSummit.InterfacesDAL.UnitOfWork;
 using Inovatec.WebSummit.Models.Common;
 using Inovatec.WebSummit.Models.Entity;
 using Inovatec.WebSummit.Models.Enum;
+using Inovatec.WebSummit.Models.Request.Auth;
 using Inovatec.WebSummit.Models.ViewModels;
 
 namespace Inovatec.WebSummit.BL
@@ -29,68 +31,70 @@ namespace Inovatec.WebSummit.BL
         #region Implementations
 
         /// <inheritdoc cref="IAuthBL.LoginAsync" />
-        public async Task<ActionResultResponse<LoginResponse>> LoginAsync(string email, string password)
+        public async Task<ActionResultResponse<LoginResponse>> LoginAsync(LoginRequest request)
         {
+            User? user;
+
             using (var unitOfWork = _unitOfWorkProvider.Begin())
             {
-                var user = await unitOfWork.UserDAL.FindUserByEmailAsync(email);
+                user = await unitOfWork.UserDAL.FindUserByEmailAsync(request.Email);
+            }
 
-                if (user == null)
-                {
-                    return new ActionResultResponse<LoginResponse>
-                    {
-                        Success = false,
-                        Errors = new List<string>()
-                        {
-                            "invalidCredentials"
-                        }
-                    };
-                }
-
-                if((ApprovalStatus)(user.ApprovalStatus) == ApprovalStatus.Pending || (ApprovalStatus)(user.ApprovalStatus) == ApprovalStatus.Disapproved)
-                {
-                    return new ActionResultResponse<LoginResponse>
-                    {
-                        Success = false,
-                        Errors = new List<string>()
-                    {
-                        "accNotApproved"
-                    }
-                    };
-
-                }
-
-                bool isPasswordValid = false;
-
-                try
-                {
-                    isPasswordValid = PasswordHelper.Verify(password, user.Password) ? true : false;
-                }
-                catch (Exception ex)
-                {
-                }
-
-                if (!isPasswordValid)
-                {
-                    return new ActionResultResponse<LoginResponse>
-                    {
-                        Success = false,
-                        Errors = new List<string>()
-                        {
-                            "invalidCredentials"
-                        }
-                    };
-                }
-
+            if (user == null)
+            {
                 return new ActionResultResponse<LoginResponse>
                 {
-                    Success = true,
-                    Data = new LoginResponse
+                    Success = false,
+                    Errors = new List<string>()
                     {
-                        Token = JwtTokenHelper.CreateToken(user),
+                        "invalidCredentials"
                     }
                 };
             }
+
+            if ((ApprovalStatus)(user.ApprovalStatus) == ApprovalStatus.Pending || (ApprovalStatus)(user.ApprovalStatus) == ApprovalStatus.Disapproved)
+            {
+                return new ActionResultResponse<LoginResponse>
+                {
+                    Success = false,
+                    Errors = new List<string>()
+                {
+                    "accNotApproved"
+                }
+                };
+
+            }
+
+            bool isPasswordValid = false;
+
+            try
+            {
+                isPasswordValid = PasswordHelper.Verify(request.Password, user.Password) ? true : false;
+            }
+            catch (Exception ex)
+            {
+            }
+
+            if (!isPasswordValid)
+            {
+                return new ActionResultResponse<LoginResponse>
+                {
+                    Success = false,
+                    Errors = new List<string>()
+                    {
+                        "invalidCredentials"
+                    }
+                };
+            }
+
+            return new ActionResultResponse<LoginResponse>
+            {
+                Success = true,
+                Data = new LoginResponse
+                {
+                    Token = JwtTokenHelper.CreateToken(user),
+                }
+            };
         }
 
         /// <inheritdoc cref="IAuthBL.SignupAsync(SingupRequest)" />
@@ -117,28 +121,16 @@ namespace Inovatec.WebSummit.BL
                     LastName = request.LastName,
                     Email = request.Email,
                     Password = PasswordHelper.EncryptPassword(request.Password),
-                    CreatedById = 6,
+                    CreatedById = 1,
                     CreatedBy = await unitOfWork.UserDAL.GetUserByIdAsync(6),
                     CreatedOn = DateTime.UtcNow,
                     ApprovalStatus = (int)ApprovalStatus.Pending,
                     Company = request.Company,
+                    Role = RolesConst.User,
                 };
 
                 await unitOfWork.UserDAL.InsertAsync(user);
                 await unitOfWork.SaveChangesAsync();
-
-                var insertedUser = await unitOfWork.UserDAL.FindUserByEmailAsync(user.Email);
-                if(insertedUser == null)
-                {
-                    return new ActionResultResponse<SignupResponse>
-                    {
-                        Success = false,
-                        Errors = new List<string>()
-                        {
-                            "failedToAdd"
-                        }
-                    };
-                }
 
                 return new ActionResultResponse<SignupResponse>
                 {
@@ -152,11 +144,14 @@ namespace Inovatec.WebSummit.BL
         }
 
         /// <inheritdoc cref="IAuthBL.GenerateResetTokenAsync(string)" />
-        public async Task<ActionResultResponse<string>> GenerateResetTokenAsync(string email)
+        public async Task<ActionResultResponse<string>> GenerateResetTokenAsync(ForgotPasswordRequest request)
         {
-            using(var uow = _unitOfWorkProvider.Begin())
+            string token;
+            User? user;
+
+            using (var uow = _unitOfWorkProvider.Begin())
             {
-                var user = await uow.UserDAL.FindUserByEmailAsync(email);
+                user = await uow.UserDAL.FindUserByEmailAsync(request.Email);
                 if (user == null)
                 {
                     return new ActionResultResponse<string>
@@ -168,59 +163,75 @@ namespace Inovatec.WebSummit.BL
                         }
                     };
                 }
-               
-                var token = Guid.NewGuid().ToString();
+
+                token = Guid.NewGuid().ToString();
                 user.ResetPasswordToken = token;
                 user.ResetPasswordTokenExpiry = DateTime.UtcNow.AddMinutes(5);
-                user.ResetPasswordTokenUsed = false;
                 Console.WriteLine(user.ResetPasswordToken);
 
                 await uow.SaveChangesAsync();
-
-                var template = EmailTemplateHelper.LoadTemplate("ResetPasswordTemplate.html");
-                var resetLink = $"{ConfigProvider.FrontendUrl}/reset-password?token={token}";
-
-                var body = EmailTemplateHelper.ReplacePlaceholders(template, new Dictionary<string, string>
-                {
-                    { "ResetLink", resetLink }
-                });
-
-                await _emailService.SendEmailAsync(user.Email, "Password Reset", body);
-
-                return new ActionResultResponse<string>
-                {
-                    Success = true,
-                    Data = "passResetMail"
-                };
             }
+
+            var template = EmailTemplateHelper.LoadTemplate("ResetPasswordTemplate.html");
+            var resetLink = $"{ConfigProvider.FrontendUrl}/reset-password?token={token}";
+
+            var body = EmailTemplateHelper.ReplacePlaceholders(template, new Dictionary<string, string>
+            {
+                { "ResetLink", resetLink }
+            });
+
+            await _emailService.SendEmailAsync(user.Email, "Password Reset", body);
+
+            return new ActionResultResponse<string>
+            {
+                Success = true,
+                Data = "passResetMail"
+            };
         }
 
         /// <inheritdoc cref="IAuthBL.ResetPasswordAsync(string, string)" />
-        public async Task<bool> ResetPasswordAsync(string token, string newPassword)
+        public async Task<ActionResultResponse<string>> ResetPasswordAsync(ResetPasswordRequest request)
         {
             using (var uow = _unitOfWorkProvider.Begin())
             {
-                var user = await uow.UserDAL.GetUserByResetTokenAsync(token);
-                if(user == null || user.ResetPasswordTokenExpiry < DateTime.UtcNow) return false;
+                var user = await uow.UserDAL.GetUserByResetTokenAsync(request.Token);
+                if (user == null || user.ResetPasswordTokenExpiry < DateTime.UtcNow)
+                {
+                    return new ActionResultResponse<string>
+                    {
+                        Success = false,
+                        Data = "Invalid reset password token.",
+                    };
+                }
 
-                user.Password = PasswordHelper.EncryptPassword(newPassword);
+                user.Password = PasswordHelper.EncryptPassword(request.Password);
                 user.ResetPasswordToken = null;
                 user.ResetPasswordTokenExpiry = null;
 
                 await uow.SaveChangesAsync();
-                return true;
+
+                return new ActionResultResponse<string>
+                {
+                    Success = true,
+                };
             }
         }
 
         /// <inheritdoc cref="IAuthBL.ValidateResetTokenAsync(string)" />
-        public async Task<bool> ValidateResetTokenAsync(string token)
+        public async Task<ActionResultResponse<string>> ValidateResetTokenAsync(string token)
         {
-            using(var uow = _unitOfWorkProvider.Begin())
+            using (var uow = _unitOfWorkProvider.Begin())
             {
                 var user = await uow.UserDAL.GetUserByResetTokenAsync(token);
 
                 if (user == null)
-                    return false;
+                {
+                    return new ActionResultResponse<string>
+                    {
+                        Success = false,
+                        Data = "Invalid reset password token.",
+                    };
+                }
 
                 if (user.ResetPasswordTokenExpiry < DateTime.UtcNow)
                 {
@@ -229,10 +240,17 @@ namespace Inovatec.WebSummit.BL
 
                     await uow.SaveChangesAsync();
 
-                    return false;
+                    return new ActionResultResponse<string>
+                    {
+                        Success = false,
+                        Data = "Reset password token expired.",
+                    };
                 }
 
-                return true;
+                return new ActionResultResponse<string>
+                {
+                    Success = true,
+                };
             }
         }
 

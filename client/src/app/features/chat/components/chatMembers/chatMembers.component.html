@@ -20,7 +20,7 @@
                             @for (user of fetchedUsers(); track user.id) {
                                  @if(user.id != currentUserId) {
                                     <div
-                                        (click)="addParticipant(user)"
+                                        (click)="addParticipant(user, $event)"
                                         [ngClass]="[userExists(user) ? 'user-added' : '', 'user-option']"
                                     >
                                         @if(userExists(user)) {
@@ -69,6 +69,6 @@
         </form>
     </div>
     <div mat-dialog-actions class="buttons" align="end">
-        <button mat-flat-button color="primary" (click)="close()">{{"close" | transloco}}</button>
+        <button mat-flat-button class="button" (click)="close()">{{"close" | transloco}}</button>
     </div>
 </div>

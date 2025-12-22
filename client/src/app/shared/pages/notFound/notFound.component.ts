@@ -3,14 +3,12 @@ import { NavigationService } from '../../../core/services/navigation.service';
 import { SharedImportsModule } from '../../modules/sharedImports.module';
 
 @Component({
-    selector: 'app-forbidden',
-    imports: [
-        SharedImportsModule,
-    ],
-    templateUrl: './forbidden.component.html',
-    styleUrl: './forbidden.component.scss',
+    selector: 'app-not-found',
+    imports: [SharedImportsModule],
+    templateUrl: './notFound.component.html',
+    styleUrl: './notFound.component.scss',
 })
-export class ForbiddenComponent {
+export class NotFoundComponent {
     private readonly navigationService: NavigationService = inject(NavigationService);
 
     goToHome(): void {

@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Inovatec.WebSummit.Models.Entity;
+using Inovatec.WebSummit.Models.ExternalSystems.Strapi;
 using Inovatec.WebSummit.Models.ViewModels;
 
 namespace Inovatec.WebSummit.ServiceInitializer
@@ -30,6 +31,14 @@ namespace Inovatec.WebSummit.ServiceInitializer
                 .ReverseMap();
 
             CreateMap<AddNotificationDto, Notification>().ReverseMap();
+
+            CreateMap<SaveLectureFeedbackRequest, LectureFeedbackDTO>()
+                .ForMember(dest => dest.user_id, opt => opt.MapFrom(src => src.UserId))
+                .ForMember(dest => dest.agenda, opt => opt.MapFrom(src => src.AgendaId));
+
+
+            CreateMap<LectureFeedback, LectureFeedbackDTO>()
+                .ForMember(dest => dest.agenda, opt => opt.MapFrom(src => src.Agenda.DocumentId));
         }
     }
 }

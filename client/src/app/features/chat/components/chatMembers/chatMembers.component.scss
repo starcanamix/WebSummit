@@ -1,3 +1,5 @@
+@use 'variables' as *;
+
 ::ng-deep #no-subscript .mat-mdc-form-field-subscript-wrapper {
     display: none !important;
 }
@@ -25,6 +27,11 @@
     margin-top: 40px;
     justify-content: flex-start;
     width: 100%;
+}
+
+.button {
+    background-color: $navy;
+    border-radius: 10px;
 }
 
 .form {
@@ -81,7 +88,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: rgb(85, 155, 212);
+    background-color: $navy;
     border-radius: 10px;
     width: fit-content;
     padding: 5px;

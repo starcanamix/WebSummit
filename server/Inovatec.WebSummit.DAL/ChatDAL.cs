@@ -31,6 +31,9 @@ namespace Inovatec.WebSummit.DAL
         public async Task<Chat?> GetCompanyChatByNameAsync(string chatName)
         {
             return await _context.Chats
+                .Include(c => c.ChatParticipants)
+                .ThenInclude(cp => cp.User)
+                .Include(c => c.LastMessage)
                 .FirstOrDefaultAsync(c =>
                     c.IsCompany &&
                     c.Name == chatName

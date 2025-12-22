@@ -1,4 +1,6 @@
-﻿namespace Inovatec.WebSummit.Models.ExternalSystems.Strapi
+﻿using System.Text.Json.Serialization;
+
+namespace Inovatec.WebSummit.Models.ExternalSystems.Strapi
 {
     public class AgendaModel
     {
@@ -13,6 +15,9 @@
         public string? About_Presenter { get; set; }
         public PictureModel? Picture { get; set; }
         public bool IsLecture { get; set; }
+
+        public List<LectureFeedback> Lecture_Feedbacks { get; set; } = new();
+        public double? AverageRating { get; set; }
     }
 
     public class PictureModel

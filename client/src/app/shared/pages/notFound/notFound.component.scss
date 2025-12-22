@@ -1,0 +1,40 @@
+@use 'variables' as *;
+
+div {
+    padding-top: 50px;
+    display: flex;
+    flex-direction: column;
+    background-color: $white;
+    width: full;
+    height: 100vh;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: $orange;
+    line-height: 40px;
+}
+
+p {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+button {
+    background-color: $navy;
+    display: block;
+    margin: 0 auto;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    color: $white;
+    border-radius: 5px;
+
+    &:hover {
+        cursor: pointer;
+        background-color: rgb(51, 86, 119);
+    }
+}

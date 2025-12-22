@@ -1,3 +1,4 @@
+import { NavigationService } from './../../../../core/services/navigation.service';
 import {
     ChangeDetectionStrategy,
     Component,
@@ -7,7 +8,7 @@ import {
     OnInit,
     Signal,
     signal,
-    WritableSignal
+    WritableSignal,
 } from '@angular/core';
 import { SharedImportsModule } from '../../../../shared/modules/sharedImports.module';
 import { TranslateService } from '../../../../core/internationalization/translate.service';
@@ -21,10 +22,8 @@ import { LocalStorageService } from '../../../../shared/services/localStorage/lo
 import { AgendaUpdateParticipantDTO } from '../../../../shared/models/agendaUpdateParticipantDTO';
 import { ParticipantDTO } from '../../../../shared/models/participantDTO';
 import { LoaderService } from '../../../../shared/services/loaderService/loader.service';
-import { NavigationService } from '../../../../core/services/navigation.service';
-import { LectureDetailsComponent } from '../../../../shared/components/lectureDetails/lectureDetails.component';
 import { PageEvent } from '@angular/material/paginator';
-import { Subscription } from 'rxjs';
+import { finalize, Subscription } from 'rxjs';
 import { AgendaDaysAndPresentersDTO } from '../../../../shared/models/agendaDaysAndPresentersDTO';
 import { environment } from '../../../../../environments/environment';
 
@@ -36,29 +35,30 @@ import { environment } from '../../../../../environments/environment';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LecturesPageComponent implements OnInit, OnDestroy {
+
     private readonly translateService: TranslateService = inject(TranslateService);
     private readonly agendaService: AgendaService = inject(AgendaService);
     private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
     private readonly loaderService: LoaderService = inject(LoaderService);
     private readonly navigationService: NavigationService = inject(NavigationService);
-    isLoggedIn: Signal<boolean> = signal(this.localStorageService.isLoggedIn()).asReadonly();
 
-    private destroyRef = inject(DestroyRef);
+    isLoggedIn: Signal<boolean> = signal(this.localStorageService.isLoggedIn()).asReadonly();
     public ready: WritableSignal<boolean> = signal(false);
     public notFound: WritableSignal<boolean> = signal(false);
     public daysReady: WritableSignal<boolean> = signal(false);
     public changed: WritableSignal<boolean> = signal(false);
     public presentersReady: WritableSignal<boolean> = signal(false);
     public dialog: MatDialog = inject(MatDialog);
+    isLoading: WritableSignal<boolean> = signal(false);
 
     agenda: AgendaDTO[] | null | undefined;
     presenters!: string[];
     days!: string[];
 
-    isLoading: WritableSignal<boolean> = signal(false);
+    agendaColors: string[] = ['rgb(194, 147, 156)', 'rgb(131, 201, 197)', 'rgb(234, 174, 110)'];
 
-    readonly dateFormat = environment.dateFormats.shortDate
-    readonly timeFormat = environment.dateFormats.time
+    readonly dateFormat = environment.dateFormats.shortDate;
+    readonly timeFormat = environment.dateFormats.time;
 
     public totalCount: WritableSignal<number> = signal<number>(0);
     public pageIndex: WritableSignal<number> = signal<number>(1);
@@ -75,11 +75,8 @@ export class LecturesPageComponent implements OnInit, OnDestroy {
         this.getAgendaSorted();
     }
 
-    openInfo(agenda: AgendaDTO): void {
-        this.dialog.open(LectureDetailsComponent, {
-            data: agenda,
-            width: '800px',
-        });
+    openInfoPage(agendaId: string): void {
+        this.navigationService.goToLecture(agendaId);
     }
 
     search: WritableSignal<string> = signal<string>('');
@@ -91,11 +88,7 @@ export class LecturesPageComponent implements OnInit, OnDestroy {
         this.agendaService.getDaysAndPresenters().subscribe({
             next: (response: Response<AgendaDaysAndPresentersDTO[]>) => {
                 this.presenters = Array.from(
-                    new Set(
-                        response.data
-                            ?.map((x) => x.presenter)
-                            .filter((p) => !!p)
-                    )
+                    new Set(response.data?.map((x) => x.presenter).filter((p) => !!p))
                 );
                 this.days = Array.from(
                     new Set(
@@ -148,7 +141,7 @@ export class LecturesPageComponent implements OnInit, OnDestroy {
             .subscribe({
                 next: (response: Response<AgendaDTO[]>) => {
                     if (response.success) {
-                        this.agenda = response.data
+                        this.agenda = response.data;
                         this.ready.set(true);
                         this.totalCount.set(response.count);
                     } else {
@@ -185,24 +178,35 @@ export class LecturesPageComponent implements OnInit, OnDestroy {
 
                 const data = new AgendaUpdateParticipantDTO(userId);
 
-                this.agendaService.registerParticipant(data, agendaId).subscribe({
-                    next: (response: Response<string>) => {
-                        if (response.success) {
-                            existingParticipants.push({
-                                id: Date.now(),
-                                user_Id: userId,
-                            });
-                        }
-                        this.isLoading.set(false);
-                        const popupData = {
-                            title: title,
-                            message: this.translateService.translate(response.data!),
-                        };
-                        this.dialog.open(PopupComponent, {
-                            data: popupData,
-                        });
-                    },
-                });
+                this.agendaService
+                    .registerParticipant(data, agendaId)
+                    .pipe(finalize(() => this.isLoading.set(false)))
+                    .subscribe({
+                        next: (response: Response<string>) => {
+                            if (response.success) {
+                                existingParticipants.push({
+                                    id: Date.now(),
+                                    user_Id: userId,
+                                });
+
+                                const popupData = {
+                                    title: title,
+                                    message: this.translateService.translate(response.data!),
+                                };
+                                this.dialog.open(PopupComponent, {
+                                    data: popupData,
+                                });
+                            } else {
+                                const popupData = {
+                                    title: title,
+                                    message: this.translateService.translate(response.errors[0]),
+                                };
+                                this.dialog.open(PopupComponent, {
+                                    data: popupData,
+                                });
+                            }
+                        },
+                    });
             }
         });
     }
@@ -229,28 +233,35 @@ export class LecturesPageComponent implements OnInit, OnDestroy {
             if (result) {
                 this.isLoading.set(true);
 
-                const data = new AgendaUpdateParticipantDTO(userId);
+                this.agendaService
+                    .removeParticipant(agendaId, userId)
+                    .pipe(finalize(() => this.isLoading.set(false)))
+                    .subscribe({
+                        next: (response: Response<string>) => {
+                            if (response.success) {
+                                existingParticipants.push({
+                                    id: Date.now(),
+                                    user_Id: userId,
+                                });
 
-                this.agendaService.removeParticipant(agendaId, userId).subscribe({
-                    next: (response: Response<string>) => {
-                        if (response.success) {
-                            const index = existingParticipants.findIndex(
-                                (p) => p.user_Id == userId
-                            );
-                            if (index !== -1) {
-                                existingParticipants.splice(index, 1);
+                                const popupData = {
+                                    title: title,
+                                    message: this.translateService.translate(response.data!),
+                                };
+                                this.dialog.open(PopupComponent, {
+                                    data: popupData,
+                                });
+                            } else {
+                                const popupData = {
+                                    title: title,
+                                    message: this.translateService.translate(response.errors[0]),
+                                };
+                                this.dialog.open(PopupComponent, {
+                                    data: popupData,
+                                });
                             }
-                        }
-                        this.isLoading.set(false);
-                        const popupData = {
-                            title: title,
-                            message: this.translateService.translate(response.data!),
-                        };
-                        this.dialog.open(PopupComponent, {
-                            data: popupData,
-                        });
-                    },
-                });
+                        },
+                    });
             }
         });
     }
@@ -265,15 +276,13 @@ export class LecturesPageComponent implements OnInit, OnDestroy {
         this.getAgendaSorted();
     }
 
+    getColor(index: number): string {
+        return this.agendaColors[index % this.agendaColors.length];
+    }
+
     ngOnDestroy(): void {
         this.loaderService.disconnect();
         this.dialogSubscription?.unsubscribe();
         this.dialogSubscription2?.unsubscribe();
-    }
-
-    agendaColors: string[] = ['rgb(194, 147, 156)', 'rgb(131, 201, 197)', 'rgb(234, 174, 110)'];
-
-    getColor(index: number): string {
-        return this.agendaColors[index % this.agendaColors.length];
     }
 }

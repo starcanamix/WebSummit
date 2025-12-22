@@ -6,8 +6,8 @@
             [value]="keepMessages()"
             (selectionChange)="this.keepMessages.set($event.value)"
         >
-            <mat-option class="option" [value]="true">{{ 'keepMessages' | transloco }}</mat-option>
-            <mat-option class="option" [value]="false">{{ 'emptyChat' | transloco }}</mat-option>
+            <mat-option id="keepMessages" [title]="'keepMessages' | transloco" class="option" [value]="true">{{ 'keepMessages' | transloco }}</mat-option>
+            <mat-option id="emptyChat" [title]="'emptyChat' | transloco" class="option" [value]="false">{{ 'emptyChat' | transloco }}</mat-option>
         </mat-select>
     </div>
     <div class="content" ng-container>
@@ -93,10 +93,10 @@
         </form>
     </div>
     <div mat-dialog-actions class="buttons" align="end">
-        <button mat-flat-button color="primary" (click)="cancel()">{{"close" | transloco}}</button>
+        <button mat-flat-button class="button" (click)="cancel()">{{"close" | transloco}}</button>
         <button
             mat-flat-button
-            color="primary"
+            class="button"
             (click)="createChat()"
             [disabled]="this.participants().length < 3 || (chatName?.hasError('required') && chatName?.enabled)"
         >

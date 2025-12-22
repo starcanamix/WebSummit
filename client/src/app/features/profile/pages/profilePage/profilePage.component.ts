@@ -148,6 +148,10 @@ export class ProfilePageComponent implements OnInit {
         return 0;
     }
 
+    goToLecturePage(lectureId: string) {
+        this.navigationService.goToLecture(lectureId);
+    }
+
     changeMode(): void {
         this.editMode.update((x) => !x);
     }

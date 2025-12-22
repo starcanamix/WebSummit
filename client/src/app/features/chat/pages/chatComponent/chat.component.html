@@ -22,8 +22,8 @@
                         class="chat-name-input"
                     />
                     <div class="buttons">
-                        <button matButton="tonal" class="apply-button" (click)="filterChats()">Apply</button>
-                        <button matButton="tonal" class="clear-button" (click)="clearFilter()">Clear</button>
+                        <button mat-raised-button class="apply-button button" (click)="filterChats()">Apply</button>
+                        <button mat-raised-button class="clear-button button" (click)="clearFilter()">Clear</button>
                     </div>
                 </div>
             }
@@ -57,11 +57,14 @@
                                 </div>
                                 <div class="last-message">{{ chat.lastMessage.content }}</div>
                             } @else {
-                                <i>{{ "noMessages" | transloco }}</i>
+                                <i class="no-messages">{{ "noMessages" | transloco }}</i>
                             }
                         </p>
                     </div>
                 }
+            }
+            @if(isLoadingChats()) {
+                <mat-spinner class="spinner" diameter="50"></mat-spinner>
             }
         </div>
     </div>
@@ -161,7 +164,7 @@
                         (keydown.enter)="onEnter($event)"
                         (keydown)="this.startedTyping()"
                     ></textarea>
-                    <button mat-flat-button color="primary" (click)="sendMessage()">{{ "send" | transloco }}</button>
+                    <button mat-flat-button id="send-button" (click)="sendMessage()">{{ "send" | transloco }}</button>
                 </div>
             </div>
         } @else {
@@ -170,7 +173,7 @@
                         <mat-icon>chat</mat-icon>
                     </button>
             </mat-toolbar>
-            <div class="no-messages">{{ "noChatsSelected" | transloco }}</div>
+            <div class="no-chat">{{ "noChatsSelected" | transloco }}</div>
         }
     </div>
 </div>

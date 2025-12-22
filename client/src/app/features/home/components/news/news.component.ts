@@ -6,6 +6,7 @@ import { SharedImportsModule } from '../../../../shared/modules/sharedImports.mo
 import { environment } from '../../../../../environments/environment';
 import { MatDialog } from '@angular/material/dialog';
 import { NewsDetailsComponent } from '../newsDetails/newsDetails.component';
+import { NewsConstants } from '../../../../shared/constants/news.constants';
 
 @Component({
     selector: 'app-news',
@@ -103,7 +104,7 @@ export class NewsComponent {
     }
 
     getPicture(news: News): string {
-        let url = './assets/images/news-image.webp';
+        let url = NewsConstants.defaultPictureUrl;
         if (news?.picture?.url ?? false) {
             url = `${environment.STRAPI_URL}${news.picture.url}`;
         }
@@ -145,12 +146,12 @@ export class NewsComponent {
     }
 
     scrollLeft() {
-        this.currentOffset = Math.min(this.currentOffset + this.cardWidth, 0);
+        this.currentOffset = Math.min(this.currentOffset + this.cardWidth + this.gap, 0);
         this.transformStyle.set(`translateX(${this.currentOffset}px)`);
     }
 
     scrollRight() {
-        this.currentOffset = Math.max(this.currentOffset - this.cardWidth, this.maxOffset);
+        this.currentOffset = Math.max(this.currentOffset - this.cardWidth - this.gap, this.maxOffset);
         this.transformStyle.set(`translateX(${this.currentOffset}px)`);
     }
 }

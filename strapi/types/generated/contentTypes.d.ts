@@ -483,6 +483,10 @@ export interface ApiAgendaAgenda extends Struct.CollectionTypeSchema {
         };
       }> &
       Schema.Attribute.DefaultTo<true>;
+    lecture_feedbacks: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::lecture-feedback.lecture-feedback'
+    >;
     locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::agenda.agenda'>;
     participants: Schema.Attribute.Component<'shared.list-of-numbers', true> &
@@ -515,6 +519,46 @@ export interface ApiAgendaAgenda extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiLectureFeedbackLectureFeedback
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'lecture_feedbacks';
+  info: {
+    displayName: 'LectureFeedback';
+    pluralName: 'lecture-feedbacks';
+    singularName: 'lecture-feedback';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    agenda: Schema.Attribute.Relation<'manyToOne', 'api::agenda.agenda'>;
+    comment: Schema.Attribute.Text;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::lecture-feedback.lecture-feedback'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    rating: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 5;
+          min: 1;
+        },
+        number
+      >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    user_id: Schema.Attribute.BigInteger;
   };
 }
 
@@ -1061,6 +1105,7 @@ declare module '@strapi/strapi' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::agenda.agenda': ApiAgendaAgenda;
+      'api::lecture-feedback.lecture-feedback': ApiLectureFeedbackLectureFeedback;
       'api::news-item.news-item': ApiNewsItemNewsItem;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;

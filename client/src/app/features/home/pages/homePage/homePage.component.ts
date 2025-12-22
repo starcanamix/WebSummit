@@ -11,13 +11,12 @@ import { AgendaService } from '../../../../shared/services/agendaService/agenda.
 import { Response } from '../../../../shared/models/response.model';
 import { AgendaDTO } from '../../../../shared/models/agendaDTO';
 import { environment } from '../../../../../environments/environment';
+import { NewsComponent } from "../../components/news/news.component";
 import { NavigationService } from '../../../../core/services/navigation.service';
 
 @Component({
     selector: 'app-homePage.component',
-    imports: [
-        SharedImportsModule,
-    ],
+    imports: [SharedImportsModule, NewsComponent],
     templateUrl: './homePage.component.html',
     styleUrl: './homePage.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,

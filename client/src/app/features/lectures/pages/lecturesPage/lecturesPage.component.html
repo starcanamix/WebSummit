@@ -52,7 +52,7 @@
             @for (item of agenda; let i = $index ;track item.documentId) {
                 <div class="item"  >
                     <p class="mainTitle">{{ item.title }}</p>
-                    <mat-icon class="infoIcon" (click)="openInfo(item)">info</mat-icon>
+                    <mat-icon class="infoIcon" (click)="openInfoPage(item.documentId)">info</mat-icon>
                     <div class="details">
                         <div class="basic">
                             <div class="info">

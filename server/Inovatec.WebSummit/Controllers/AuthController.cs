@@ -28,9 +28,9 @@ namespace Inovatec.WebSummit.Controllers
         /// A <see cref="LoginResponse"/> object containing user information and a JWT token if authentication is successful; otherwise, an error response.
         /// </returns>
         [HttpPost("login")]
-        public async Task<IActionResult> Login([FromBody] LoginRequest loginRequest)
+        public async Task<IActionResult> Login([FromBody] LoginRequest request)
         {
-            return Ok(await _authUI.LoginAsync(loginRequest.Email, loginRequest.Password));
+            return Ok(await _authUI.LoginAsync(request));
         }
 
         [HttpPost("signup")]
@@ -42,13 +42,13 @@ namespace Inovatec.WebSummit.Controllers
         [HttpPost("request-reset")]
         public async Task<IActionResult> RequestReset([FromBody] ForgotPasswordRequest request)
         {
-            return Ok(await _authUI.RequestPasswordResetAsync(request.Email));
+            return Ok(await _authUI.RequestPasswordResetAsync(request));
         }
 
         [HttpPost("confirm-reset")]
         public async Task<IActionResult> ConfirmReset([FromBody] ResetPasswordRequest request)
         {
-            return Ok(await _authUI.ConfirmPasswordResetAsync(request.Token, request.Password));
+            return Ok(await _authUI.ConfirmPasswordResetAsync(request));
         }
 
         [HttpGet("validate-reset-token")]

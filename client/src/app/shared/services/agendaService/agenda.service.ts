@@ -1,6 +1,6 @@
+import { Response } from './../../models/response.model';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Response } from '../../models/response.model';
 import { AgendaDTO } from '../../models/agendaDTO';
 import { environment } from '../../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
@@ -49,5 +49,9 @@ export class AgendaService {
         return this.http.delete<Response<string>>(
             `${this.apiUrl}/${agendaId}/participants/${userId}`
         );
+    }
+
+    getLectureById(lectureId: string): Observable<Response<AgendaDTO>> {
+        return this.http.get<Response<AgendaDTO>>(`${this.apiUrl}/${lectureId}`)
     }
 }

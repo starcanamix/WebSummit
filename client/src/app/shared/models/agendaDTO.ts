@@ -1,3 +1,4 @@
+import { LectureFeedback } from './lectureFeedback.model';
 import { ParticipantDTO } from './participantDTO';
 
 export interface AgendaDTO {
@@ -12,6 +13,7 @@ export interface AgendaDTO {
      about_Presenter: string;
      picture: PictureModel;
      isLecture: boolean;
+     averageRating?: number;
 }
 
 class PictureModel {

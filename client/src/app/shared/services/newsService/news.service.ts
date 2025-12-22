@@ -9,7 +9,7 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root'
 })
 export class NewsService {
-    private readonly apiUrl = `${environment.backendUrl}/api/news`;
+    private readonly apiUrl = `${environment.BACK_URL}/api/news`;
     private readonly http: HttpClient = inject(HttpClient);
 
     getNews(): Observable<Response<News[]>> {

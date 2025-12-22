@@ -24,6 +24,16 @@ namespace Inovatec.WebSummit.UI
         {
             return _agendaBL.GetAgendasAsync();
         }
+
+        public Task<ActionResultResponse<AgendaModel>> GetAgendaAsync(string agendaId)
+        {
+            return _agendaBL.GetAgendaAsync(agendaId);
+        }
+
+        public Task<ActionResultResponse<AgendaModel>> GetLectureAsync(string lectureId)
+        {
+            return _agendaBL.GetLectureAsync(lectureId);
+        }
         public Task<ActionResultResponse<List<AgendaModel>>> GetAgendasSortedAsync(AgendaQueryParams query)
         {
             return _agendaBL.GetAgendasSortedAsync(query);

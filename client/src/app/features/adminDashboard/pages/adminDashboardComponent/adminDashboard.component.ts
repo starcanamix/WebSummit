@@ -35,19 +35,19 @@ export class AdminDashboardComponent {
     localStorageService: LocalStorageService = inject(LocalStorageService);
     loaderService: LoaderService = inject(LoaderService);
 
-    protected sortBy: WritableSignal<string> = signal<string>('createdOn');
-    protected ascending: WritableSignal<boolean> = signal<boolean>(true);
-    protected approvalStatus: WritableSignal<number> = signal<number>(0);
-    protected users: WritableSignal<User[]> = signal<User[]>([]);
-    protected totalCount: WritableSignal<number> = signal<number>(0);
-    protected  pageIndex: WritableSignal<number> = signal<number>(1);
-    protected pageSize: WritableSignal<number> = signal<number>(10);
-    protected firstNameFilter: WritableSignal<string> = signal<string>('');
-    protected lastNameFilter: WritableSignal<string> = signal<string>('');
-    protected emailFilter: WritableSignal<string> = signal<string>('');
-    protected companyFilter: WritableSignal<string> = signal<string>('');
-    protected roleFilter: WritableSignal<string> = signal<string>('');
-    protected isLoading: WritableSignal<boolean> = signal<boolean>(false);
+    sortBy: WritableSignal<string> = signal<string>('createdOn');
+    ascending: WritableSignal<boolean> = signal<boolean>(true);
+    approvalStatus: WritableSignal<number> = signal<number>(0);
+    users: WritableSignal<User[]> = signal<User[]>([]);
+    totalCount: WritableSignal<number> = signal<number>(0);
+    pageIndex: WritableSignal<number> = signal<number>(1);
+    pageSize: WritableSignal<number> = signal<number>(10);
+    firstNameFilter: WritableSignal<string> = signal<string>('');
+    lastNameFilter: WritableSignal<string> = signal<string>('');
+    emailFilter: WritableSignal<string> = signal<string>('');
+    companyFilter: WritableSignal<string> = signal<string>('');
+    roleFilter: WritableSignal<string> = signal<string>('');
+    isLoading: WritableSignal<boolean> = signal<boolean>(false);
 
     roleControl = new FormControl('');
     private destroyRef = inject(DestroyRef);
@@ -146,7 +146,7 @@ export class AdminDashboardComponent {
                 this.isLoading.set(false);
             },
             error: () => {
-                this.snackBar.open(this.translateService.translate('userLoadError'), 'Close', {
+                this.snackBar.open(this.translateService.translate('userLoadError'), this.translateService.translate('close'), {
                     duration: 3000,
                 });
                 this.isLoading.set(false);

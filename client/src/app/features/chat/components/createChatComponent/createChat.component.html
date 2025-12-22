@@ -3,6 +3,7 @@
         <div class="chat-type-toggle">
             <button
                 mat-button
+                class="type-button"
                 [ngClass]="chatType() === 'personal' ? 'active' : ''"
                 (click)="chatType.set('personal')"
             >
@@ -10,6 +11,7 @@
             </button>
             <button
                 mat-button
+                class="type-button"
                 [ngClass]="chatType() === 'company' ? 'active' : ''"
                 (click)="chatType.set('company')"
             >
@@ -94,9 +96,6 @@
                     <mat-form-field appearance="outline" class="name-input">
                         <mat-label>{{ 'chatName' | transloco }}</mat-label>
                         <input matInput formControlName="chatName" />
-                        @if(chatName?.hasError('required') && chatName?.enabled) {
-                            <mat-error>{{ 'chatNameRequired' | transloco }}</mat-error>
-                        }
                     </mat-form-field>
                 }
             } @else {
@@ -112,7 +111,6 @@
                             matInput
                             formControlName="companyName"
                             type="text"
-                            [placeholder]="('atLeastThreeCharacters' | transloco) + '...'"
                             (input)="showCompanyList()"
                         />
                     </mat-form-field>
@@ -134,6 +132,10 @@
                         </div>
                     }
 
+                    @if(companyName?.hasError('chatExists')) {
+                        <mat-error style="padding-left: 10px;">{{  "companyChatExists" | transloco }}</mat-error>
+                    }
+
                     <div class="selected-company">
                         {{ 'companySelected' | transloco }}:
                         <div class="selected-company-name">
@@ -145,10 +147,10 @@
         </form>
     </div>
     <div mat-dialog-actions class="buttons" align="end">
-        <button mat-flat-button color="primary" (click)="close()">{{"close" | transloco}}</button>
+        <button class="button" mat-flat-button (click)="close()">{{"close" | transloco}}</button>
         <button
             mat-flat-button
-            color="primary"
+            class="button"
             (click)="createChat()"
             [disabled]="
                 chatType() == chatConstants.chatType.personal

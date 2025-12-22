@@ -5,7 +5,19 @@ namespace Inovatec.WebSummit.InterfacesBL.ExternalSystems.Strapi
 {
     public interface IStrapiProxy
     {
+        Task<ActionResultResponse<PaginationResult<LectureFeedback>>> GetLectureFeedbacksAsync(string agendaId, int pageIndex, int pageSize);
+
+        Task<ActionResultResponse<LectureFeedback>> GetLectureFeedbackAsync(string feedbackId);
+
+        Task<ActionResultResponse<LectureFeedback>> SaveLectureFeedbacksAsync(LectureFeedbackDTO lectureFeedbackDTO);
+
+        Task<ActionResultResponse<string>> UpdateLectureFeedbackAsync(LectureFeedbackDTO lectureFeedbackDTO, string feedbackId);
+
+        Task<ActionResultResponse<string>> DeleteLectureFeedbackAsync(string feedbackId);
+
         Task<ActionResultResponse<List<NewsModel>>> GetNewsAsync();
+
+        Task<ActionResultResponse<AgendaModel>> GetLectureAsync(string lectureId);
 
         /// <summary>
         /// Retrieves a list of agendas from the external Strapi service for the specified language.
@@ -16,6 +28,8 @@ namespace Inovatec.WebSummit.InterfacesBL.ExternalSystems.Strapi
         /// or an json key indicating the reason for failure (e.g., "badRequest", "notFound", "unknownError").
         /// </returns>
         Task<ActionResultResponse<List<AgendaModel>>> GetAgendasAsync();
+
+        Task<ActionResultResponse<AgendaModel>> GetAgendaAsync(string agendaId);
 
         /// <summary>
         /// Fetches a sorted list of agenda items from the Strapi API based on query parameters.

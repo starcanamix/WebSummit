@@ -126,7 +126,12 @@ export class ChatMembersComponent implements OnInit {
         return profilePicture ? profilePicture : FileStorageConstants.defaultProfilePicture;
     }
 
-    addParticipant(participant: User) {
+    addParticipant(participant: User, event: Event) {
+        if (this.participants().findIndex((p) => p.id == participant.id) != -1) {
+            if(event) event.stopPropagation();
+            return;
+        }
+
         if (this.participants().findIndex((p) => p.id == participant.id) != -1) return;
         this.isLoading.set(true);
 

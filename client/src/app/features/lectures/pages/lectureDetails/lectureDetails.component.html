@@ -1,0 +1,156 @@
+<main id="main">
+    @if(lectureLoaded() && lecture()) {
+        <div class="lecture-info">
+            <div class="presInfo">
+                <div class="pres-image-wrapper">
+                    <h1 class="presTitle">{{ 'presenter' | transloco }}</h1>
+                    <img class="presPhoto" [src]="getPresenterPicture()" />
+                </div>
+                <div class="pres-info-wrapper">
+                    <h1 class="presenter">{{ lecture()!.presenter }}</h1>
+                    <p class="about-presenter">{{ 'aboutPresenter' | transloco }}</p>
+                    <mat-divider></mat-divider>
+                    @if (lecture()!.about_Presenter) {
+                        <p class="about">{{ lecture()!.about_Presenter}}</p>
+                    } @else {
+                        <p class="about noInfo">{{"noInfo" | transloco}}</p>
+                    }
+                </div>
+            </div>
+            <div class="otherInfo">
+                <div class="otherDetails">
+                    <div class="otherHeader">
+                        <div class="lectureHeader">
+                            <div class="lecture-name-wrapper">
+                                <h2 class="lecture-name">{{ lecture()!.title }}</h2>
+                                @if(isLoggedIn() && isCurrentTimeGreaterThan(lecture()!.event_Time_Start)) {
+                                    @if(isUserParticipant(lecture()!)) {
+                                    <button
+                                        matButton="outlined"
+                                        class="unregButton button"
+                                        (click)="
+                                            removeOnLecture(
+                                                lecture()!.title,
+                                                lecture()!.documentId,
+                                                lecture()!.participants
+                                            )
+                                        "
+                                    >
+                                        <mat-icon class="icon">cancel</mat-icon>
+                                        {{ 'unregister' | transloco }}
+                                    </button>
+                                    } @else {
+                                        <button
+                                            matButton="filled"
+                                            class="regButton button"
+                                            (click)="
+                                                registerOnLecture(
+                                                    lecture()!.title,
+                                                    lecture()!.documentId,
+                                                    lecture()!.participants
+                                                )
+                                            "
+                                        >
+                                        <mat-icon>person_add</mat-icon>
+                                        {{ 'register' | transloco }}
+                                    </button>
+                                    }
+                                }
+                            </div>
+
+                            <div class="bottomDetails">
+                                <div class="time">
+                                    <mat-icon class="icon">schedule</mat-icon>
+                                    <p>{{ lecture()!.event_Time_Start | date : dateFormat }}</p>
+                                    <p>
+                                        {{ lecture()!.event_Time_Start | date : timeFormat }} -
+                                        {{ lecture()!.event_Time_End | date : timeFormat }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <mat-divider></mat-divider>
+                    </div>
+                    <p class="desc">{{ lecture()!.description }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="lecture-feedbacks">
+            @if(isCurrentTimeGreaterThan(lecture()!.event_Time_End) && !isLoadingFeedbacks()) {
+                <div class="feedbacks-header">
+                    <div class="feedbacks-title-wrapper">
+                        <h1 class="feedbacks-title">{{"lectureReviews" | transloco}}</h1>
+                        <mat-icon class="add-review" (click)="openReviewForm(feedbackFormMode.Create)">add</mat-icon>
+                    </div>
+                    <div class="score-wrapper">
+                        @if(feedbacks().length > 0) {
+                            <div class="score-label">{{"rating" | transloco}}:</div>
+                            <span class="score">{{ lecture()!.averageRating }} / 5</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="all-feedbacks">
+                @if(feedbacks().length == 0) {
+                    <div class="no-reviews">{{"noReviews" | transloco}}</div>
+                }
+                @for (feedback of feedbacks(); track feedback.id) {
+                    <div class="feedback">
+                        <div class="feedback-header">
+                            <div class="user-info">
+                                <img [src]="getUserPicture(feedback.user!.profilePicture)" class="pfp" />
+                                <div class="user-name">
+                                    {{ feedback.user?.firstName + ' ' + feedback.user?.lastName }}
+                                </div>
+                            </div>
+                            @if (currentUserId == feedback.user?.id) {
+                                <mat-icon class="menu-button" [matMenuTriggerFor]="menu">more_vert</mat-icon>
+                            }
+                            <div class="feedback-menu">
+                                <mat-menu class="feedback-options" #menu="matMenu" xPosition="before">
+                                    <button mat-menu-item class="edit-review" (click)="openReviewForm(feedbackFormMode.Edit, feedback)">
+                                        <mat-icon>edit</mat-icon>{{ 'edit' | transloco }}
+                                    </button>
+                                    <button mat-menu-item class="chat-option" (click)="deleteReview(feedback.documentId)">
+                                        <mat-icon>delete</mat-icon>{{ 'delete' | transloco }}
+                                    </button>
+                            </mat-menu>
+                            </div>
+                        </div>
+                        @if(feedback.comment && feedback.comment != "") {
+                            <div class="feedback-desc">{{ feedback.comment}}</div>
+                        } @else {
+                            <div class="no-comment">{{("noComment" | transloco)}}</div>
+                        }
+                        <div class="feedback-footer">
+                            <div class="rating-wrapper">
+                                {{"rating" | transloco}}: <span class="rating">{{ feedback.rating }} </span>/ 5
+                            </div>
+                            <div class="date-wrapper">
+                                <div class="date">
+                                    {{ getUpdatedDate(feedback) | date: dateFormat}}
+                                </div>
+                                <div class="date-time">
+                                    {{ getUpdatedDate(feedback) | date: timeFormat}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                </div>
+
+                <div class="pag-wrapper">
+                    <mat-paginator id="pag"
+                        [length]="feedbackCount()"
+                        [pageSize]="10"
+                        [pageSizeOptions]="[5, 10, 25]"
+                        [pageIndex]="pageIndex() - 1"
+                        (page)="onPageChange($event)"
+                        [disabled]="isLoading()" />
+                </div>
+            } @else {
+                <mat-spinner class="spinner" diameter="50"></mat-spinner>
+            }
+        </div>
+    }
+</main>
