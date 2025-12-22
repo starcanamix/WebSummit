@@ -1,9 +1,11 @@
 ﻿using Inovatec.WebSummit.InterfacesUI;
 using Inovatec.WebSummit.Models.Request.Chat;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Inovatec.WebSummit.Controllers
 {
+    [Authorize]
     [Route("api/chat")]
     [ApiController]
     public class ChatController : ControllerBase

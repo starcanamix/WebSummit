@@ -5,7 +5,6 @@ using Inovatec.WebSummit.InterfacesBL.ExternalSystems.Strapi;
 using Inovatec.WebSummit.Models.ExternalSystems.Strapi;
 using Inovatec.WebSummit.Models.ViewModels;
 using System.Net;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace Inovatec.WebSummit.BL.ExternalSystems.Strapi
 {
@@ -16,6 +15,7 @@ namespace Inovatec.WebSummit.BL.ExternalSystems.Strapi
         private const string GetAgendaEndpoint = "agendas?fields=title,description,event_time_start,event_time_end,about_presenter,presenter,isLecture&populate[participants][fields]=user_id&populate[picture][populate]&sort=event_time_start";
         private const string GetAgendaSortedEndpoint = "agendas?fields=title,description,event_time_start,event_time_end,presenter,about_presenter,isLecture&populate[participants][fields]=user_id&populate[picture][populate]&filters[isLecture][$eq]=true";
         private const string GetAgendaBaseURL = "agendas";
+        private const string GetNewsEndpoint = "news?populate=picture";
         private const string GetDaysAndPresentersEndpoint = "agendas?fields=event_time_start,presenter,isLecture&filters[isLecture][$eq]=true";
 
         #endregion
@@ -57,6 +57,35 @@ namespace Inovatec.WebSummit.BL.ExternalSystems.Strapi
                 arr.Data = null;
                 arr.Errors = responseArr.Errors;
             }
+
+            return arr;
+        }
+
+        public async Task<ActionResultResponse<List<NewsModel>>> GetNewsAsync()
+        {
+            Func<string?, Task<HttpResponseMessage?>> requestFunc = (jwt) =>
+                ExternalServiceHttpCommunication.SendRequestAsync(
+                    $"{ConfigProvider.StrapiUrl}/{GetNewsEndpoint}",
+                    HttpMethod.Get,
+                    GetAuthHeader(jwt)
+                );
+
+            ActionResultResponse<string> responseArr = await HandleResponseWithRetryAsync(requestFunc);
+            ActionResultResponse<List<NewsModel>> arr = new ActionResultResponse<List<NewsModel>>();
+
+            if (responseArr.Success)
+            {
+                arr.Success = true;
+                arr.Data = JsonHelper.DeserializeObject<StrapiResponse<List<NewsModel>>>(responseArr.Data!).Data;
+            }
+            else
+            {
+                arr.Success = false;
+                arr.Data = null;
+                arr.Errors = responseArr.Errors;
+            }
+
+            Console.WriteLine(arr.Data);
 
             return arr;
         }

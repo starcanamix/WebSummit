@@ -15,7 +15,9 @@ import { NavigationService } from '../../../../core/services/navigation.service'
 
 @Component({
     selector: 'app-homePage.component',
-    imports: [SharedImportsModule],
+    imports: [
+        SharedImportsModule,
+    ],
     templateUrl: './homePage.component.html',
     styleUrl: './homePage.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -32,8 +34,7 @@ export class HomePageComponent implements OnInit {
     readonly timeFormat = environment.dateFormats.time;
 
     agenda: AgendaDTO[] | null | undefined;
-
-    scrollToSection(): void {
+    scrollToSection() {
         const element = document.getElementById('agenda');
         if (element) {
             element.scrollIntoView({ behavior: 'smooth' });

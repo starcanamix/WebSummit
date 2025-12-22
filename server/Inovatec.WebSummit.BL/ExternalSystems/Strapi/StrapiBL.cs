@@ -19,6 +19,11 @@ namespace Inovatec.WebSummit.BL.ExternalSystems.Strapi
 
         #region Implementations
 
+        public async Task<ActionResultResponse<List<NewsModel>>> GetNewsAsync()
+        {
+            return await _proxy.GetNewsAsync();
+        }
+
         public async Task<ActionResultResponse<List<AgendaModel>>> GetAgendasAsync()
         {
             return await _proxy.GetAgendasAsync();

@@ -178,6 +178,7 @@
     "typeMessage": "Type a message",
     "atLeastThreeCharacters": "Enter at least 3 characters...",
     "chatHubNotConnected": "Chat hub not connected. Dialog closed.",
+    "news": "News",
     "notifications": "Notifications",
     "markAllAsRead": "Mark all as read",
     "latest": "Latest",

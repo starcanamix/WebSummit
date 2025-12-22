@@ -1,0 +1,10 @@
+<div class="dialog-container">
+    <h2 class="title">{{this.data.news.title}}</h2>
+    <div class="content">
+        <div class="description">{{this.data.news.description}}</div>
+    </div>
+    <div mat-dialog-actions class="buttons" align="end">
+        <div class="date">{{ data.news.publishTime | date: 'dd.MM.yyyy' }}</div>
+        <button mat-flat-button (click)="close()">{{ "close" | transloco }}</button>
+    </div>
+</div>

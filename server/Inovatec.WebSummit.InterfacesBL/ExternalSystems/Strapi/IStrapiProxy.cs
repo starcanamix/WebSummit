@@ -5,6 +5,8 @@ namespace Inovatec.WebSummit.InterfacesBL.ExternalSystems.Strapi
 {
     public interface IStrapiProxy
     {
+        Task<ActionResultResponse<List<NewsModel>>> GetNewsAsync();
+
         /// <summary>
         /// Retrieves a list of agendas from the external Strapi service for the specified language.
         /// </summary>
